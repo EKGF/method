@@ -31,16 +31,3 @@
 <urn:method:abbreviations> a ga:CollectorUse ; ga:collectorType ga:AbbreviationFileCollector; ga:source "abbreviations.txt" .
 
 <urn:method:profile> ga:umbrella <https://ekgf.org/ontology/grapharch/theme/ekgf#umbrella> .
-<https://ekgf.org/ontology/grapharch/theme/ekgf#umbrella> ga:umbrellaMember <https://ekgf.org/ontology/grapharch/theme/ekgf#member-method>, <https://ekgf.org/ontology/grapharch/theme/ekgf#member-catalog>, <https://ekgf.org/ontology/grapharch/theme/ekgf#member-maturity>, <https://ekgf.org/ontology/grapharch/theme/ekgf#member-principles> .
-<https://ekgf.org/ontology/grapharch/theme/ekgf#member-method> a ga:UmbrellaMember ; dct:title "Method" ; ga:order 5 ;
-    dct:description "The Use Case Tree Method for designing and delivering enterprise knowledge graphs" ;
-    ga:url "https://ekgf.org/method/" ; ga:repository <https://github.com/EKGF/method> .
-<https://ekgf.org/ontology/grapharch/theme/ekgf#member-catalog> a ga:UmbrellaMember ; dct:title "Catalog" ; ga:order 6 ;
-    dct:description "A catalog of enterprise knowledge graph use cases" ;
-    ga:url "https://ekgf.org/catalog/use-case/client-360/" ; ga:repository <https://github.com/EKGF/catalog> .
-<https://ekgf.org/ontology/grapharch/theme/ekgf#member-maturity> a ga:UmbrellaMember ; dct:title "Maturity Model" ; ga:order 7 ;
-    dct:description "Assess and advance enterprise knowledge graph maturity" ;
-    ga:url "https://ekgf.org/maturity/" ; ga:repository <https://github.com/EKGF/maturity> .
-<https://ekgf.org/ontology/grapharch/theme/ekgf#member-principles> a ga:UmbrellaMember ; dct:title "Principles" ; ga:order 8 ;
-    dct:description "The principles behind enterprise knowledge graphs" ;
-    ga:url "https://ekgf.org/principles/principle/#10-principles" ; ga:repository <https://github.com/EKGF/principles> .
