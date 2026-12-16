@@ -20,7 +20,7 @@ grapharch:
   feature_sections:
     - use-case-tree-method-flow
     - what-the-method-makes-possible
-    - plan-build-run
+    - plan--build--run
     - choose-the-path-that-matches-your-role
     - explore-the-method
 ---
