@@ -35,7 +35,7 @@ different approach.
 
 ## The EKG Difference
 
-### [Distributed by Design](https://principles.ekgf.org/principle/03-distributed/)
+### [Distributed by Design](https://ekgf.org/principles/principle/03-distributed/)
 
 An EKG is not a single monolithic graph. It can consist of **many
 knowledge graphs**, each of which can have their own versions of

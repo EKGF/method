@@ -29,7 +29,7 @@ schema_type: "HowTo"
 Perform an assessment of the current and desired state of maturity of
 the organization as it relates to the selected scope of the use case
 tree in terms of business, data, technology and other organizational
-maturity topics, based on [EKG Maturity](https://maturity.ekgf.org).
+maturity topics, based on [EKG Maturity](https://ekgf.org/maturity/).
 This is primarily about the ”non-functional requirements”, ensuring
 successful implementations of enterprise wide use cases.
 
@@ -38,7 +38,7 @@ organization to leverage the potential of the Enterprise Knowledge
 Graph.
 
 The evaluation---based on
-[EKG Maturity](https://maturity.ekgf.org)---considers four capability
+[EKG Maturity](https://ekgf.org/maturity/)---considers four capability
 domains of your enterprise (business, data, technology and
 organizational capabilities) to provide you with an EKG that matches
 your business objectives.
@@ -52,7 +52,7 @@ each of the capabilities that are documented in the EKG Maturity
 model.
 
 At a very high level, we've defined
-"[Purposeful Business Themes](https://principles.ekgf.org/theme/)"
+"[Purposeful Business Themes](https://ekgf.org/principles/theme/)"
 where each theme is a collection of desired "outcomes". Each of these
 outcomes can be mapped to the Dimensions that we defined per
 Capability in the Maturity Model.
@@ -61,7 +61,7 @@ For instance, you have identified "KYC Use Case", a highly regulatory
 use case in the financial industry, what's the coverage level of
 ontologies, so that we can deliver on the outcomes defined as part of
 the business purpose
-"[Manage Risk & Compliance](https://principles.ekgf.org/theme/manage-risk-and-compliance/)".
+"[Manage Risk & Compliance](https://ekgf.org/principles/theme/manage-risk-and-compliance/)".
 
 Concentrate on producing a gap analysis that addresses your
 requirements---i.e. when use of controls is a _non-functional
@@ -75,7 +75,7 @@ understand limitations and interdependencies across the enterprise (by
 line of business and by key shared activities).
 
 Use the
-[Maturity Model for the EKG (EKG Maturity)](https://maturity.ekgf.org)
+[Maturity Model for the EKG (EKG Maturity)](https://ekgf.org/maturity/)
 as a framework for creating a baseline assessment and as a basis for
 _continuous evaluation_ and _continuous improvement_.
 

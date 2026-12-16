@@ -162,7 +162,7 @@ customer data from any source through semantic relationships (see
 **Business Value:** Improved customer experience, reduced churn,
 increased cross-selling, better personalization.
 
-[:octicons-arrow-right-24: Learn more on the EKG Catalog](https://catalog.ekgf.org/use-case/client-360/)
+[:octicons-arrow-right-24: Learn more on the EKG Catalog](https://ekgf.org/catalog/use-case/client-360/)
 
 ### Enterprise Fraud Detection
 
@@ -176,7 +176,7 @@ detection across the entire enterprise data landscape.
 **Business Value:** Reduced fraud losses, regulatory compliance,
 improved security posture.
 
-[:octicons-arrow-right-24: Learn more on the EKG Catalog](https://catalog.ekgf.org/use-case/fraud-detection/)
+[:octicons-arrow-right-24: Learn more on the EKG Catalog](https://ekgf.org/catalog/use-case/fraud-detection/)
 
 ### Enterprise Risk & Compliance Management
 
@@ -190,7 +190,7 @@ relationships (see [Capture Knowledge](capture-knowledge.md)).
 **Business Value:** Reduced regulatory fines, faster compliance
 reporting, proactive risk management.
 
-[:octicons-arrow-right-24: Learn more on the EKG Catalog](https://catalog.ekgf.org/use-case/risk-management/)
+[:octicons-arrow-right-24: Learn more on the EKG Catalog](https://ekgf.org/catalog/use-case/risk-management/)
 
 ### Supply Chain Management
 
@@ -203,7 +203,7 @@ visibility and optimization across the entire supply network.
 **Business Value:** Reduced costs, improved resilience, faster
 response to disruptions.
 
-[:octicons-arrow-right-24: Learn more on the EKG Catalog](https://catalog.ekgf.org/use-case/supply-chain-management/)
+[:octicons-arrow-right-24: Learn more on the EKG Catalog](https://ekgf.org/catalog/use-case/supply-chain-management/)
 
 ### Data Privacy & Governance
 
@@ -218,7 +218,7 @@ model and query these relationships automatically (see
 **Business Value:** Reduced regulatory fines, improved customer trust,
 automated compliance reporting.
 
-[:octicons-arrow-right-24: Learn more on the EKG Catalog](https://catalog.ekgf.org/use-case/data-privacy-governance/)
+[:octicons-arrow-right-24: Learn more on the EKG Catalog](https://ekgf.org/catalog/use-case/data-privacy-governance/)
 
 ### Recommendation Engine / Interest Graph
 
@@ -232,7 +232,7 @@ real-time recommendation generation.
 **Business Value:** Increased engagement, higher conversion rates,
 improved user experience.
 
-[:octicons-arrow-right-24: Learn more on the EKG Catalog](https://catalog.ekgf.org/use-case/recommendation-engine/)
+[:octicons-arrow-right-24: Learn more on the EKG Catalog](https://ekgf.org/catalog/use-case/recommendation-engine/)
 
 ### Enterprise-Spanning Regulatory Reports
 
@@ -253,7 +253,7 @@ components—regulatory reporting capabilities can be built
 incrementally from reusable components, enabling rapid adaptation to
 changing regulatory requirements.
 
-[:octicons-arrow-right-24: Learn more on the EKG Catalog](https://catalog.ekgf.org/use-case/regulatory-reports/)
+[:octicons-arrow-right-24: Learn more on the EKG Catalog](https://ekgf.org/catalog/use-case/regulatory-reports/)
 
 ### Digital Twin of Technology and Data Landscape
 
@@ -274,7 +274,7 @@ The ability to build such comprehensive capabilities from reusable,
 tested components is unique to EKG when following the Use Case Tree
 Method completely.
 
-[:octicons-arrow-right-24: Learn more on the EKG Catalog](https://catalog.ekgf.org/use-case/digital-twin/)
+[:octicons-arrow-right-24: Learn more on the EKG Catalog](https://ekgf.org/catalog/use-case/digital-twin/)
 
 ### Complex Construction Project Quotations
 
@@ -302,7 +302,7 @@ provides the structured, validated knowledge foundation, while GenAI
 accelerates knowledge extraction and generation, with EKG serving as
 the critical guardrail to ensure reliability.
 
-[:octicons-arrow-right-24: Learn more on the EKG Catalog](https://catalog.ekgf.org/use-case/construction-project-quotations/)
+[:octicons-arrow-right-24: Learn more on the EKG Catalog](https://ekgf.org/catalog/use-case/construction-project-quotations/)
 
 ## The Competitive Moat
 

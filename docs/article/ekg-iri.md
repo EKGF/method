@@ -20,7 +20,7 @@ An EKG IRI is an HTTPS-based[^https] _Internationalised Resource Identifier (IRI
 that forms the primary identifier of an object[^object] in the EKG.
 
 According to the first---and most important---of the ten principles 
-of the EKGF, [Principle 1: Identity](https://principles.ekgf.org/principle/01-identity):
+of the EKGF, [Principle 1: Identity](https://ekgf.org/principles/principle/01-identity):
 
 _Any EKG IRI is [universally unique](ekg-id.md#universally-unique), 
 [opaque](ekg-id.md#opaque), [permanent](ekg-id.md#permanent), 
@@ -46,7 +46,7 @@ the UUID v4 standard (a random number), it can also be based on other standards:
 - SHA-128+ (hash based)
 - Web DID (but only when opaque)
 
-See also [Principle 1: Identity](https://principles.ekgf.org/principle/01-identity).
+See also [Principle 1: Identity](https://ekgf.org/principles/principle/01-identity).
 
 [^https]: Many RDF datasets are still using `http://*` URLs for their identifiers
 rather than `https://*` URLs. This is not secure, proliferation of such URLs across

@@ -61,8 +61,8 @@ business outcomes within the Use Case Tree_
     ### Strategic Context
 
     - **Business identity and strategy**: What is our
-      [business identity](https://maturity.ekgf.org/pillar/business/background-and-intro/#business-identity)?
-      Our [mission and strategy](https://maturity.ekgf.org/pillar/business/capability-area/strategy-actuation/)?
+      [business identity](https://ekgf.org/maturity/pillar/business/background-and-intro/#business-identity)?
+      Our [mission and strategy](https://ekgf.org/maturity/pillar/business/capability-area/strategy-actuation/)?
       What do we do all this for (besides being profitable)? What are
       the long-term objectives we are going to achieve?
 
@@ -74,7 +74,7 @@ business outcomes within the Use Case Tree_
     - **Capability assessment**: How do we
       [Assess](../../process/plan/assess.md) all our organization's
       capabilities, as specified in the
-      [Maturity Model for the Enterprise Knowledge Graph (EKG Maturity)](https://maturity.ekgf.org),
+      [Maturity Model for the Enterprise Knowledge Graph (EKG Maturity)](https://ekgf.org/maturity/),
       related to our own EKG and how they match with our ambitions to
       implement our strategic use cases?
 
@@ -432,7 +432,7 @@ business outcomes within the Use Case Tree_
 
         6. **Datasets**
             - Identify existing datasets or develop new
-              [_Self-describing datasets_ (SDDs)](https://principles.ekgf.org/vocab/sdd)
+              [_Self-describing datasets_ (SDDs)](https://ekgf.org/principles/vocab/sdd)
         7. **Ontologies**
             - Map the given [Concepts](../concept/index.md) to the
               right Ontologies
