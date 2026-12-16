@@ -122,7 +122,7 @@ approach.
 ## Personas
 
 The EKG CoE involves various
-[personas](https://maturity.ekgf.org/intro/personas/) with different
+[personas](https://ekgf.org/maturity/intro/personas/) with different
 skills and responsibilities:
 
 - **[EKG Architect][arch]** — Designs the technical and semantic
@@ -134,14 +134,14 @@ skills and responsibilities:
 - **[EKG Champion][champ]** — Advocates for EKG adoption across the
   organization
 
-See the [EKG Maturity Model Personas](https://maturity.ekgf.org/intro/personas/)
+See the [EKG Maturity Model Personas](https://ekgf.org/maturity/intro/personas/)
 for the full list of personas involved in EKG initiatives.
 
-[arch]: https://maturity.ekgf.org/intro/personas/ekg-architect/
-[ont]: https://maturity.ekgf.org/intro/personas/ontologist/
-[ke]: https://maturity.ekgf.org/intro/personas/knowledge-engineer/
-[ds]: https://maturity.ekgf.org/intro/personas/data-steward/
-[champ]: https://maturity.ekgf.org/intro/personas/ekg-champion/
+[arch]: https://ekgf.org/maturity/intro/personas/ekg-architect/
+[ont]: https://ekgf.org/maturity/intro/personas/ontologist/
+[ke]: https://ekgf.org/maturity/intro/personas/knowledge-engineer/
+[ds]: https://ekgf.org/maturity/intro/personas/data-steward/
+[champ]: https://ekgf.org/maturity/intro/personas/ekg-champion/
 
 ## Success Factors
 

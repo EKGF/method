@@ -4,7 +4,7 @@ summary: The Plan Phase
 authors:
   - Jacobus Geluk
 date: 2021-01-01
-some_url: https://method.ekgf.org/process/plan/
+some_url: https://ekgf.org/method/process/plan/
   - navigation
 description: >-
   Think big, start small, rinse, repeat, accelerate. Learn the Plan phase of

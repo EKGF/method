@@ -13,10 +13,6 @@ concurrency:
   group: method-pages-${{ github.ref }}
   cancel-in-progress: true
 
-env:
-  # Includes centered feature sections and canonical UML tab links.
-  GRAPHARCH_REVISION: 78938c986f68ba9b2fe21353075546e263686139
-
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -29,28 +25,14 @@ jobs:
           path: method
           persist-credentials: false
 
-      - name: Check out the pinned GraphArch generator
-        uses: actions/checkout@v7
+      - name: Install the latest verified GraphArch release
+        id: grapharch
+        uses: EKGF/grapharch/.github/actions/grapharch@latest
         with:
-          repository: EKGF/grapharch
-          ref: ${{ env.GRAPHARCH_REVISION }}
-          path: grapharch-tool
-          persist-credentials: false
+          mode: install
 
-      - name: Set up Rust
-        uses: actions-rust-lang/setup-rust-toolchain@v2
-        with:
-          rust-src-dir: grapharch-tool
-
-      - name: Install native compiler dependencies
-        run: sudo apt-get update && sudo apt-get install -y clang libclang-dev pkg-config libssl-dev poppler-utils
-
-      - name: Set up PlantUML
-        uses: ./grapharch-tool/.github/actions/setup-plantuml
-
-      - name: Build GraphArch
-        working-directory: grapharch-tool
-        run: cargo build --locked --release --bin grapharch
+      - name: Install PDF inspection tools
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
 
       - name: Generate the Method site and PDF
         working-directory: method
@@ -70,9 +52,9 @@ jobs:
             exit 1
           fi
           GRAPHARCH_REPOSITORY_PROFILES="$policy" \
-            make docs-build GRAPHARCH=../grapharch-tool/target/release/grapharch
+            make docs-build GRAPHARCH="${{ steps.grapharch.outputs.binary-path }}"
 
-      - name: Verify the site layout and package the custom domain
+      - name: Verify the site layout for ekgf.org/method/
         working-directory: method
         run: |
           site=output/grapharch/method
@@ -92,10 +74,9 @@ jobs:
           test -f "$site/concept/use-case/ontology/index.html" &&
           test -f "$site/repository/index.html" &&
           test ! -e "$site/code" &&
-          pdf=$(find "$site" -maxdepth 1 -name '*ekg-method*.pdf') &&
+          pdf=$(find "$site" -maxdepth 1 -name '*method*.pdf') &&
           pdftotext -f 1 -l 1 "$pdf" cover.txt &&
           grep -Fx 'Use Case Tree Method' cover.txt &&
-          cp CNAME "$site/CNAME" &&
           cp docs/robots.txt "$site/robots.txt"
 
       - name: Retain the site for review and deployment

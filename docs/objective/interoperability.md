@@ -8,7 +8,7 @@ authors:
 date: 2022-06-23
 date_published: "2022-06-23"
 letter_prefix: "A"
-some_url: https://method.ekgf.org/objective/interoperability/
+some_url: https://ekgf.org/method/objective/interoperability/
 description: >-
   Learn how to achieve enterprise-wide interoperability using the Use
   Case Tree Method. Practical guide to semantic standards, data

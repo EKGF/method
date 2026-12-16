@@ -123,7 +123,7 @@ schema_type: "HowTo"
           is the internal organization’s readiness and level of maturity in a
           number of areas that require focus.
           Perform a solid [maturity assessment](../plan/assess.md).
-    5. A [structured method](https://method.ekgf.org) is required that covers
+    5. A [structured method](https://ekgf.org/method/) is required that covers
        all areas, from strategy and idea inception to capturing the right 
        business outcomes and requirements all the way to delivering a 
        use case in production and supporting it during its life cycle.

@@ -83,7 +83,7 @@ implement in the long term. Such as true Client 360, Customer
 Analytics, Enterprise Fraud Detection, real-time Enterprise Risk &
 Compliance Management, Supply Chain Management, Recommendation Engine
 / Interest Graph and many others (see
-[catalog](https://catalog.ekgf.org)).
+[catalog](https://ekgf.org/catalog/)).
 
 Depending on how ambitious your use case tree is designed, the EKGF
 claims that only an EKG can realistically implement those strategic
@@ -94,14 +94,14 @@ use cases.
 The most common and generic reasons for EKG are:
 
 - Achieve a whole new level---or league---of
-  _[strategic use cases](https://catalog.ekgf.org/use-case/strategic-use-cases/)_,
+  _[strategic use cases](https://ekgf.org/catalog/use-case/strategic-use-cases/)_,
   i.e. use cases that cannot be done (properly) today, improving:
   - Operational efficiency e.g. automation, cost containment,
     digitalisation & resiliency
   - Control & Oversight e.g. regulatory compliance & governance
     automation
   - Business Innovation e.g.
-    [Client 360](https://catalog.ekgf.org/use-case/client-360/),
+    [Client 360](https://ekgf.org/catalog/use-case/client-360/),
     improved customer experience & product/market insight
   - Organizational capability (no better wat to address "insoluble
     problems”)
@@ -162,5 +162,5 @@ unstructured data such as text and numerous volumes of documents.
   implemented in the EKG
 - **[Ontology](../concept/ontology.md)** - Semantic models that define
   meaning in the EKG
-- **[Maturity Model](https://maturity.ekgf.org)** - Assessing EKG maturity
+- **[Maturity Model](https://ekgf.org/maturity/)** - Assessing EKG maturity
   levels

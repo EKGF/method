@@ -76,10 +76,10 @@ data.
 Conduct interactive workshops with senior stakeholders to explore the
 realities of becoming a ”data-centric” organization.
 Concentrate on the key [EKG
-principles](https://principles.ekgf.org/principle/#__tabbed_1_2)
-of [identity](https://principles.ekgf.org/principle/01-identity/),
+principles](https://ekgf.org/principles/principle/#__tabbed_1_2)
+of [identity](https://ekgf.org/principles/principle/01-identity/),
 [precision of
-meaning](https://principles.ekgf.org/principle/02-meaning/), reuse and
+meaning](https://ekgf.org/principles/principle/02-meaning/), reuse and
 scalability.
 Apply state-of-the-art architectural thinking to craft a revised
 strategy,
@@ -92,10 +92,10 @@ landscape.
 The envision-phase covers topics that are of interest to
 representatives
 of all four capability domains
-([Business](https://maturity.ekgf.org/pillar/#__tabbed_1_1),
-[Data](https://maturity.ekgf.org/pillar/#__tabbed_1_3),
-[Technology](https://maturity.ekgf.org/pillar/#__tabbed_1_4) and
-[Organization](https://maturity.ekgf.org/pillar/#__tabbed_1_2))
+([Business](https://ekgf.org/maturity/pillar/#__tabbed_1_1),
+[Data](https://ekgf.org/maturity/pillar/#__tabbed_1_3),
+[Technology](https://ekgf.org/maturity/pillar/#__tabbed_1_4) and
+[Organization](https://ekgf.org/maturity/pillar/#__tabbed_1_2))
 but focuses on the benefits for the business as a whole.
 
 - Executive Management (Business-side and CDO, CIO, CTO, CRO, CFO or
@@ -146,7 +146,7 @@ be
 
 Key Paradigm Changes (in non-technical business terms) such as:
 
-- [*Open World*](https://principles.ekgf.org/principle/04-open-world/)
+- [*Open World*](https://ekgf.org/principles/principle/04-open-world/)
 vs *Closed World*
   - “*Multiple versions of the truth*” (MVOT) vs [“*Single version of
     the truth*”

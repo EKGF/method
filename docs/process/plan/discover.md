@@ -55,7 +55,7 @@ requirements, [stories](../../concept/story/index.md) and
 [workflows](../../concept/workflow.md). These are aligned as a set of
 visual roadmaps to be used to create onward business cases. The team
 leverages the
-[knowledge graph maturity model](https://maturity.ekgf.org) to
+[knowledge graph maturity model](https://ekgf.org/maturity/) to
 help frame each deliverable in terms of staged business capabilities.
 
 ## Audience

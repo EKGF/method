@@ -18,7 +18,7 @@ Develop and standardize the Use Case Tree (UCT) framework to facilitate the stru
 
 ## Scope
 
-The Use Case Tree Workgroup builds upon the methodologies established by the former Method Workgroup (active between 2019 and 2022). This initiative seeks to advance the use case tree model, emphasizing modularity, reusability, and interoperability. A key objective is to establish a central registry on [https://method.ekgf.org](https://method.ekgf.org) where reusable, production-ready use cases—akin to packages on pypi.org or npmjs.org—can be shared and adopted across enterprises. 
+The Use Case Tree Workgroup builds upon the methodologies established by the former Method Workgroup (active between 2019 and 2022). This initiative seeks to advance the use case tree model, emphasizing modularity, reusability, and interoperability. A key objective is to establish a central registry on [https://ekgf.org/method/](https://ekgf.org/method/) where reusable, production-ready use cases—akin to packages on pypi.org or npmjs.org—can be shared and adopted across enterprises. 
 
 Each use case represents a scoped, agreed-upon set of business requirements, effectively serving as a "contract with the business" that specifies information demands. This aligns with a data economy or data marketplace paradigm, where the use cases reflect the demand side of the business’s information needs, while the supply side is represented by data products, enabling a balanced and dynamic exchange between data suppliers and consumers.
 

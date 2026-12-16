@@ -1,8 +1,8 @@
-# Site Review & Recommendations for method.ekgf.org
+# Site Review & Recommendations for ekgf.org/method/
 
 **Review Date:** January 2025  
 **Reviewer:** AI Assistant  
-**Site:** https://method.ekgf.org
+**Site:** https://ekgf.org/method/
 
 ## Executive Summary
 

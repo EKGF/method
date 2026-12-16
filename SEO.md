@@ -1,4 +1,4 @@
-# SEO Improvement Plan for method.ekgf.org
+# SEO Improvement Plan for ekgf.org/method/
 
 ## Current Situation Analysis
 
@@ -97,7 +97,7 @@ date_published: "2022-06-23"  # Use actual publication date
 **Actions**:
 
 - Link from main EKGF site (ekgf.org)
-- Link from related sites (principles.ekgf.org, maturity.ekgf.org)
+- Link from related sites (ekgf.org/principles/, ekgf.org/maturity/)
 - Share on LinkedIn/Twitter with links
 - Submit to relevant directories
 - Guest posts on related blogs
