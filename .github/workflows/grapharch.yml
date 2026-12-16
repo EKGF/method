@@ -76,8 +76,7 @@ jobs:
           test ! -e "$site/code" &&
           pdf=$(find "$site" -maxdepth 1 -name '*method*.pdf') &&
           pdftotext -f 1 -l 1 "$pdf" cover.txt &&
-          grep -Fx 'Use Case Tree Method' cover.txt &&
-          cp docs/robots.txt "$site/robots.txt"
+          grep -Fx 'Use Case Tree Method' cover.txt
 
       - name: Retain the site for review and deployment
         uses: actions/upload-pages-artifact@v5
