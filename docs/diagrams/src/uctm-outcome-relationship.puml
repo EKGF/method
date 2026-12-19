@@ -5,15 +5,15 @@ hide members
 
 class "UseCase" as UseCase [[/concept/use-case/#ontology]]
 class "Outcome" as Outcome [[/concept/outcome/#ontology]]
-class "OutcomeStereotype" as OutcomeStereotype [[/concept/outcome/outcome-stereotype/#ontology]]
+class "OutcomeStereoType" as OutcomeStereoType [[/concept/outcome/outcome-stereotype/#ontology]]
 class "OutcomeRelationship" as OutcomeRelationship [[/concept/outcome/outcome-relationship/#ontology]]
 
 ' Outcome has optional stereotype
-Outcome "0..1" --> "1" OutcomeStereotype : outcome:stereotype
+Outcome "0..*" --> "0..1" OutcomeStereoType : outcome:stereotype
 
 ' Links
-OutcomeRelationship "0..*" --> "1" UseCase : :useCase
-OutcomeRelationship "0..*" --> "1" Outcome : :targetOutcome
+OutcomeRelationship "0..*" --> "1" UseCase : outcome:useCase
+OutcomeRelationship "0..*" --> "1" Outcome : outcome:targetOutcome
 
 @enduml
 

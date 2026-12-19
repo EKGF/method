@@ -11,6 +11,6 @@ class "DataElementConcept" as DataElementConcept [[/concept/concept/#ontology]]
 ConceptManifestation <|-- TechnicalManifestation
 
 ' Ownership
-DataElementConcept "1" *-- "0..*" TechnicalManifestation : :hasManifestation
+DataElementConcept "1" *-- "0..*" TechnicalManifestation : ekg-concept:hasManifestation
 
 @enduml

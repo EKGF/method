@@ -7,27 +7,27 @@ class "WorkflowDefinition" as WorkflowDefinition [[/concept/workflow/#ontology]]
 class "UseCase" as UseCase [[/concept/use-case/#ontology]]
 class "Story" as Story [[/concept/story/#ontology]]
 class "Outcome" as Outcome [[/concept/outcome/#ontology]]
-class "OutcomeStereotype" as OutcomeStereotype [[/concept/outcome/outcome-stereotype/#ontology]]
+class "OutcomeStereoType" as OutcomeStereoType [[/concept/outcome/outcome-stereotype/#ontology]]
 class "DataElementConcept" as DataElementConcept [[/concept/concept/#ontology]]
-class "StoryConceptRelationship" as StoryConceptRelationship [[/concept/concept/story-concept-relationship/#ontology]]
+class "StoryConceptUsage" as StoryConceptUsage [[/concept/concept/story-concept-usage/#ontology]]
 
 ' Other resources point to UseCase (typical KG modeling style)
-WorkflowDefinition "0..*" --> "1" UseCase : :useCase
+WorkflowDefinition "0..*" --* "1" UseCase : part of
 
 ' Use Case Tree structure
 UseCase "0..*" --* "0..1" UseCase : use-case:partOf
 UseCase "0..*" --> "0..*" UseCase : use-case:usedIn
 
 ' Steps (relationship-object implied)
-WorkflowDefinition --> Story : :steps
+WorkflowDefinition "0..*" --> "0..*" Story : steps
 
 ' Outcome has optional stereotype
-Outcome "0..1" --> "1" OutcomeStereotype : outcome:stereotype
+Outcome "0..*" --> "0..1" OutcomeStereoType : outcome:stereotype
 
 ' Stories link to outcomes and concepts
-Story --> Outcome : :contributesTo
-Story "0..*" --> "1" StoryConceptRelationship : :storyConcept
-StoryConceptRelationship --> DataElementConcept : :concept
+Story --> Outcome : story:contributesTo
+Story "1" *-- "0..*" StoryConceptUsage : story:hasConceptUsage
+StoryConceptUsage "0..*" --> "1" DataElementConcept : ekg-concept:hasConcept
 
 @enduml
 

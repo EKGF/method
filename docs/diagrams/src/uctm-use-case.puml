@@ -4,11 +4,11 @@ top to bottom direction
 hide members
 
 class "UseCase" as UseCase [[/concept/use-case/#ontology]]
-class "UseCaseStereotype" as UseCaseStereotype [[/concept/use-case/use-case-stereotype/]]
+class "UseCaseStereoType" as UseCaseStereoType [[/concept/use-case/use-case-stereotype/]]
 class "Story" as Story [[/concept/story/#ontology]]
 class "WorkflowDefinition" as WorkflowDefinition [[/concept/workflow/#ontology]]
 class "Outcome" as Outcome [[/concept/outcome/#ontology]]
-class "OutcomeStereotype" as OutcomeStereotype [[/concept/outcome/outcome-stereotype/#ontology]]
+class "OutcomeStereoType" as OutcomeStereoType [[/concept/outcome/outcome-stereotype/#ontology]]
 class "OutcomeRelationship" as OutcomeRelationship [[/concept/outcome/outcome-relationship/#ontology]]
 class "ConceptSet" as ConceptSet [[/concept/concept/concept-vocabulary/#ontology]]
 class "DataElementConcept" as DataElementConcept [[/concept/concept/#ontology]]
@@ -16,7 +16,7 @@ class "ConceptManifestation" as ConceptManifestation [[/concept/term/#ontology]]
 class "BusinessTerm" as BusinessTerm [[/concept/term/business-term/#ontology]]
 class "TechnicalManifestation" as TechnicalManifestation [[/concept/term/technical-term/#ontology]]
 class "Persona" as Persona [[/concept/persona/#ontology]]
-class "StoryConceptRelationship" as StoryConceptRelationship [[/concept/concept/story-concept-relationship/#ontology]]
+class "StoryConceptUsage" as StoryConceptUsage [[/concept/concept/story-concept-usage/#ontology]]
 class "PersonaTaxonomy" as PersonaTaxonomy [[/concept/persona/persona-taxonomy/#ontology]]
 class "UseCaseInvolvement" as UseCaseInvolvement [[/concept/persona/use-case-involvement/#ontology]]
 
@@ -26,10 +26,10 @@ ConceptManifestation <|-- TechnicalManifestation
 
 ' Other resources point to UseCase (typical KG modeling style)
 Story "0..*" --* "1" UseCase : story:partOfUseCase
-WorkflowDefinition "0..*" --> "1" UseCase : :useCase
-UseCase "1" --> "0..*" ConceptSet : ekg-concept:ownsConceptSet
-OutcomeRelationship "0..*" --> "1" UseCase : :useCase
-PersonaTaxonomy "0..1" --> "1" UseCase : :useCase
+WorkflowDefinition "0..*" --* "1" UseCase : part of
+UseCase "1" *-- "0..*" ConceptSet : ekg-concept:ownsConceptSet
+OutcomeRelationship "0..*" --> "1" UseCase : outcome:useCase
+PersonaTaxonomy "0..1" --> "1" UseCase : taxonomy of
 UseCaseInvolvement "0..*" --> "1" Persona : persona:involvedPersona
 UseCaseInvolvement "0..*" --> "1" UseCase : persona:useCase
 
@@ -38,21 +38,21 @@ UseCase "0..*" --* "0..1" UseCase : use-case:partOf
 UseCase "0..*" --> "0..*" UseCase : use-case:usedIn
 
 ' Local ownership / containment
-DataElementConcept "1" *-- "0..*" ConceptManifestation : :hasManifestation
-DataElementConcept "0..1" --> "1" BusinessTerm : :preferredBusinessTerm
+DataElementConcept "1" *-- "0..*" ConceptManifestation : ekg-concept:hasManifestation
+DataElementConcept "0..1" --> "1" BusinessTerm : ekg-concept:preferredBusinessTerm
 DataElementConcept "0..*" --> "0..*" ConceptSet : ekg-concept:inConceptSet
 
 ' Other key relationships
-UseCase "0..*" --> "0..1" UseCaseStereotype : use-case:hasStereoType
-Outcome "0..1" --> "1" OutcomeStereotype : outcome:stereotype
-OutcomeRelationship --> Outcome : :targetOutcome
+UseCase "0..*" --> "0..1" UseCaseStereoType : use-case:hasStereoType
+Outcome "0..*" --> "0..1" OutcomeStereoType : outcome:stereotype
+OutcomeRelationship "0..*" --> "1" Outcome : outcome:targetOutcome
 
 ' Usage (high-level)
-Story --> Persona : :playedBy
-Story --> Outcome : :contributesTo
-Story "0..*" --> "1" StoryConceptRelationship : :storyConcept
-StoryConceptRelationship --> DataElementConcept : :concept
-WorkflowDefinition --> Story : steps
+Story --> Persona : story:playedBy
+Story --> Outcome : story:contributesTo
+Story "1" *-- "0..*" StoryConceptUsage : story:hasConceptUsage
+StoryConceptUsage "0..*" --> "1" DataElementConcept : ekg-concept:hasConcept
+WorkflowDefinition "0..*" --> "0..*" Story : steps
 
 ' Personas belong to a PersonaTaxonomy (SKOS concept scheme)
 Persona --> PersonaTaxonomy : skos:inScheme

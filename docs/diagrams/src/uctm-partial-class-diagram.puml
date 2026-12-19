@@ -4,11 +4,11 @@ top to bottom direction
 hide members
 
 class "UseCase" as UseCase [[/concept/use-case/#ontology]]
-class "UseCaseStereotype" as UseCaseStereotype [[/concept/use-case/use-case-stereotype/]]
+class "UseCaseStereoType" as UseCaseStereoType [[/concept/use-case/use-case-stereotype/]]
 class "Story" as Story [[/concept/story/#ontology]]
 class "WorkflowDefinition" as WorkflowDefinition [[/concept/workflow/#ontology]]
 class "Outcome" as Outcome [[/concept/outcome/#ontology]]
-class "OutcomeStereotype" as OutcomeStereotype [[/concept/outcome/outcome-stereotype/#ontology]]
+class "OutcomeStereoType" as OutcomeStereoType [[/concept/outcome/outcome-stereotype/#ontology]]
 class "OutcomeRelationship" as OutcomeRelationship [[/concept/outcome/outcome-relationship/#ontology]]
 class "DataElementConcept" as DataElementConcept [[/concept/concept/#ontology]]
 class "ConceptSet" as ConceptSet [[/concept/concept/concept-vocabulary/#ontology]]
@@ -16,33 +16,33 @@ class "ConceptManifestation" as ConceptManifestation [[/concept/term/#ontology]]
 class "BusinessTerm" as BusinessTerm [[/concept/term/business-term/#ontology]]
 class "TechnicalManifestation" as TechnicalManifestation [[/concept/term/technical-term/#ontology]]
 class "Persona" as Persona [[/concept/persona/#ontology]]
-class "StoryConceptRelationship" as StoryConceptRelationship [[/concept/concept/story-concept-relationship/#ontology]]
+class "StoryConceptUsage" as StoryConceptUsage [[/concept/concept/story-concept-usage/#ontology]]
 
 ' Ownership / composition (part-of)
 UseCase "1" *-- "0..*" Story : story:partOfUseCase <
-UseCase "1" *-- "0..*" WorkflowDefinition : owns
+UseCase "1" *-- "0..*" WorkflowDefinition : part of <
 UseCase "0..*" --* "0..1" UseCase : use-case:partOf
 UseCase "0..*" --> "0..*" UseCase : use-case:usedIn
-DataElementConcept "1" *-- "0..*" ConceptManifestation : owns
+DataElementConcept "1" *-- "0..*" ConceptManifestation : ekg-concept:hasManifestation
 
 ' Inheritance
 ConceptManifestation <|-- BusinessTerm
 ConceptManifestation <|-- TechnicalManifestation
 
 ' Relationships
-UseCase "0..*" --> "0..1" UseCaseStereotype : use-case:hasStereoType
-Outcome "0..1" --> "1" OutcomeStereotype : hasStereotype
-UseCase "0..*" --> "0..*" OutcomeRelationship : outcome:outcomeLink
-OutcomeRelationship --> Outcome : targetOutcome
-UseCase "0..*" --> "0..*" ConceptSet : references/owns
+UseCase "0..*" --> "0..1" UseCaseStereoType : use-case:hasStereoType
+Outcome "0..*" --> "0..1" OutcomeStereoType : outcome:stereotype
+UseCase "1" --> "0..*" OutcomeRelationship : outcome:outcomeLink
+OutcomeRelationship "0..*" --> "1" Outcome : outcome:targetOutcome
+UseCase "1" *-- "0..*" ConceptSet : ekg-concept:ownsConceptSet
 DataElementConcept "0..*" --> "0..*" ConceptSet : ekg-concept:inConceptSet
 
 ' Usage
 Story --> Persona : story:playedBy
 Story --> Outcome : story:contributesTo
-Story --> StoryConceptRelationship : story:relatedConcept
-StoryConceptRelationship --> DataElementConcept: story:concept
-WorkflowDefinition --> Story : workflow:firstStep
+Story "1" *-- "0..*" StoryConceptUsage : story:hasConceptUsage
+StoryConceptUsage "0..*" --> "1" DataElementConcept : ekg-concept:hasConcept
+WorkflowDefinition "0..*" --> "0..*" Story : steps
 
 @enduml
 

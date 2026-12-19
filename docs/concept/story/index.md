@@ -97,7 +97,9 @@ of a Use Case and the Outcome it contributes to_
     - **Concept usage (relationship-object)**
         - Model the relationship between a Story and a Concept as a **relationship-object**
           (not a direct link), because it carries meaning about *how* the Concept is used.
-        - The relationship-object defines a usage type, for example:
+        - This is the
+          [Story Concept Usage](../concept/story-concept-usage.md). It
+          has a usage type, for example:
             - **Input Concept** — required/mandatory input parameter (or optional)
             - **Output Concept** — definition of the output (often a shape/compound object)
             - **Dependent Concept** — referenced in filters/constraints (e.g., SQL/SPARQL `WHERE`)

@@ -12,6 +12,42 @@ RETIRED = re.compile(
     r"isPartOf|isUsedIn|is-part-of|is-used-in|use-case:ownsConceptSet|usecase:stereotype"
 )
 
+# The EKGF ontology terms that the diagrams use. Check a term in
+# https://github.com/EKGF/ekg-ontologies before adding it.
+ONTOLOGY_TERMS = {
+    "ekg-concept:hasConcept",
+    "ekg-concept:hasManifestation",
+    "ekg-concept:inConceptSet",
+    "ekg-concept:ownsConceptSet",
+    "ekg-concept:preferredBusinessTerm",
+    "outcome:outcomeLink",
+    "outcome:stereotype",
+    "outcome:targetOutcome",
+    "outcome:useCase",
+    "owl:imports",
+    "persona:involvedPersona",
+    "persona:isSubPersonaOf",
+    "persona:useCase",
+    "sbe:given",
+    "sbe:hasScenario",
+    "sbe:then",
+    "sbe:when",
+    "skos:broader",
+    "skos:inScheme",
+    "story:contributesTo",
+    "story:hasConceptUsage",
+    "story:implementedBy",
+    "story:partOfUseCase",
+    "story:playedBy",
+    "use-case:hasStereoType",
+    "use-case:partOf",
+    "use-case:usedIn",
+}
+REPLACED_CLASSES = re.compile(
+    r"StoryConceptRelationship|Story/Concept Relationship|story-concept-relationship"
+    r"|StoryTestScenario|\*\*Expectation\*\*|class .Expectation|(?:Outcome|UseCase)Stereotype"
+)
+
 
 def words(page: str) -> str:
     return " ".join((DOCS / page).read_text().split())
@@ -24,6 +60,25 @@ def words(page: str) -> str:
 )
 def test_retired_relationship_names_are_gone(path: Path) -> None:
     assert not RETIRED.findall(path.read_text())
+
+
+def test_diagram_links_are_ontology_terms_or_plain_words() -> None:
+    used = set()
+    for path in sorted(DIAGRAMS.glob("*.puml")):
+        for line in path.read_text().splitlines():
+            link = re.match(r".*(?:--|<\|-).* : (.+)$", line)
+            if link:
+                used.update(re.findall(r"[\w-]*:\w+", link[1]))
+    assert used == ONTOLOGY_TERMS
+
+
+@pytest.mark.parametrize(
+    "path",
+    [*sorted(DOCS.rglob("*.md")), *sorted(DIAGRAMS.glob("*.puml"))],
+    ids=lambda path: str(path.relative_to(DOCS)),
+)
+def test_replaced_class_names_are_gone(path: Path) -> None:
+    assert not REPLACED_CLASSES.findall(path.read_text())
 
 
 def test_diagrams_show_exclusive_parts_as_composition() -> None:

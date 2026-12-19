@@ -1,0 +1,15 @@
+@startuml
+!include ../include/themes/light.puml
+top to bottom direction
+hide members
+
+class "Story" as Story [[/concept/story/#ontology]]
+class "DataElementConcept" as DataElementConcept [[/concept/concept/#ontology]]
+class "StoryConceptUsage" as StoryConceptUsage [[/concept/concept/story-concept-usage/#ontology]]
+
+' Usage
+Story "1" *-- "0..*" StoryConceptUsage : story:hasConceptUsage
+StoryConceptUsage "0..*" --> "1" DataElementConcept : ekg-concept:hasConcept
+
+@enduml
+

@@ -15,12 +15,12 @@ ConceptManifestation <|-- BusinessTerm
 ConceptManifestation <|-- TechnicalManifestation
 
 ' Ownership
-DataElementConcept "1" *-- "0..*" ConceptManifestation : :hasManifestation
-DataElementConcept "0..1" --> "1" BusinessTerm : :preferredBusinessTerm
+DataElementConcept "1" *-- "0..*" ConceptManifestation : ekg-concept:hasManifestation
+DataElementConcept "0..1" --> "1" BusinessTerm : ekg-concept:preferredBusinessTerm
 
 ' Shared concepts are grouped into sets used by use cases
 DataElementConcept "0..*" --> "0..*" ConceptSet : ekg-concept:inConceptSet
-UseCase "1" --> "0..*" ConceptSet : ekg-concept:ownsConceptSet
+UseCase "1" *-- "0..*" ConceptSet : ekg-concept:ownsConceptSet
 
 ' Use Case Tree structure
 UseCase "0..*" --* "0..1" UseCase : use-case:partOf

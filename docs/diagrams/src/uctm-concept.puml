@@ -10,26 +10,26 @@ class "TechnicalManifestation" as TechnicalManifestation [[/concept/term/technic
 class "ConceptSet" as ConceptSet [[/concept/concept/concept-vocabulary/#ontology]]
 class "UseCase" as UseCase [[/concept/use-case/#ontology]]
 class "Story" as Story [[/concept/story/#ontology]]
-class "StoryConceptRelationship" as StoryConceptRelationship [[/concept/concept/story-concept-relationship/#ontology]]
+class "StoryConceptUsage" as StoryConceptUsage [[/concept/concept/story-concept-usage/#ontology]]
 
 ' Manifestation specializations
 ConceptManifestation <|-- BusinessTerm
 ConceptManifestation <|-- TechnicalManifestation
 
 ' Manifestations
-DataElementConcept "1" *-- "0..*" ConceptManifestation : :hasManifestation
-DataElementConcept "0..1" --> "1" BusinessTerm : :preferredBusinessTerm
+DataElementConcept "1" *-- "0..*" ConceptManifestation : ekg-concept:hasManifestation
+DataElementConcept "0..1" --> "1" BusinessTerm : ekg-concept:preferredBusinessTerm
 
 ' Vocabularies
 DataElementConcept "0..*" --> "0..*" ConceptSet : ekg-concept:inConceptSet
-UseCase "1" --> "0..*" ConceptSet : ekg-concept:ownsConceptSet
+UseCase "1" *-- "0..*" ConceptSet : ekg-concept:ownsConceptSet
 
 ' Use Case Tree structure
 UseCase "0..*" --* "0..1" UseCase : use-case:partOf
 UseCase "0..*" --> "0..*" UseCase : use-case:usedIn
 
 ' Usage
-Story "0..*" --> "1" StoryConceptRelationship : :storyConcept
-StoryConceptRelationship --> DataElementConcept : :concept
+Story "1" *-- "0..*" StoryConceptUsage : story:hasConceptUsage
+StoryConceptUsage "0..*" --> "1" DataElementConcept : ekg-concept:hasConcept
 
 @enduml

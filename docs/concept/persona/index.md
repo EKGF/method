@@ -330,7 +330,9 @@ or entities — involved in a Use Case, defined using business language_
           something must be recorded about this Persona in this Use
           Case, such as a security role.
 
-    - **Participation in Stories (relationship-object)**
-        - Stories reference Personas in the “Who” part.
-        - Model the connection via a relationship-object if you need to capture context such as
-          role, responsibility, entitlement, or provenance.
+    - **Participation in Stories**
+        - Stories reference Personas in the “Who” part, via
+          `story:playedBy`.
+        - A Story has exactly one Persona. To record a role,
+          responsibility or entitlement, use the
+          [Use Case Involvement](use-case-involvement.md).
