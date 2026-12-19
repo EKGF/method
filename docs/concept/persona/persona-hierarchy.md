@@ -27,7 +27,8 @@ the Use Cases above it_
     A [Persona](index.md) takes part in a
     [Use Case](../use-case/index.md) by playing its
     [Stories](../story/index.md). The Stories say what the Persona is
-    for.
+    for. If the Persona is an Agent, it sees these
+    [Stories as the Tools it can use](../story/index.md#stories-as-tools-for-agents).
 
     A Persona Hierarchy orders the Personas of a Use Case from general
     to specific. Think of it as the "cast of characters" for that Use
@@ -89,7 +90,8 @@ the Use Cases above it_
     is therefore visible in every Use Case below it at once.
 
     The Stories complete the picture. Which Stories someone can play
-    follows from their Personas and all the more general ones.
+    follows from their Personas and all the more general ones. For an
+    Agent, the result is its list of Tools.
 
     ## Reusable Personas Bubble Up
 

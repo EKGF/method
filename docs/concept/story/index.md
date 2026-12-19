@@ -32,6 +32,10 @@ of a Use Case and the Outcome it contributes to_
     It captures what someone needs to accomplish, expressed in
     their own language.
 
+    That "someone" is a [Persona](../persona/index.md): a person, a
+    system or an Agent. An Agent sees its Stories as the Tools it can
+    use.
+
 === "Data & Tech Audience"
 
     "User Stories" start out as plain English sentences that,
@@ -40,6 +44,25 @@ of a Use Case and the Outcome it contributes to_
     end user of a system or application — is responsible for
     explaining to the people who need to deliver that system
     what the system is supposed to do.
+
+    ## Stories as Tools for Agents
+
+    If the Persona is an Agent, the Agent sees its Stories as the
+    Tools it can use. The Story already holds what a Tool needs:
+
+    | Tool | Story |
+    | --- | --- |
+    | Name | The slug, such as `score-application` |
+    | Description | The definition, and the Outcome it contributes to |
+    | Parameters | The Input Concepts |
+    | Result | The Output Concepts |
+    | Who may use it | The Persona that plays the Story |
+
+    So there is no separate list of Tools to design and maintain. An
+    Agent gets the Stories of its own Persona and of every more
+    general one in the
+    [Persona Hierarchy](../persona/persona-hierarchy.md), and no
+    others. People and Agents work with the same Stories.
 
 === "Ontology"
 
