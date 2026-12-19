@@ -46,9 +46,11 @@ about that combination_
 
     ## Three Ways to Relate a Persona to a Use Case
 
-    - **Direct link**: Says only that the Persona is involved.
     - **Through a Story**: The Persona plays a
-      [Story](../story/index.md) that is part of the Use Case.
+      [Story](../story/index.md) that is part of the Use Case. This is
+      the usual way.
+    - **Direct link**: The Persona is involved but plays no Story,
+      such as a Director who never uses the system.
     - **Use Case Involvement**: A relationship object, for when
       something must be recorded about this Persona in this Use Case.
 

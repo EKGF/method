@@ -320,7 +320,10 @@ or entities — involved in a Use Case, defined using business language_
 
     - **Involvement in Use Cases**
         - A Persona can be involved in **zero or more** Use Cases.
-        - Link them directly, or through a
+        - The usual link is a Story: a Persona is involved in every
+          Use Case whose Stories it plays.
+        - Link them directly only when the Persona plays no Story.
+        - Add a
           **[Use Case Involvement](use-case-involvement.md)** when
           something must be recorded about this Persona in this Use
           Case, such as a security role.

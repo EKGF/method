@@ -24,22 +24,49 @@ the Use Cases above it_
 
     ## What is a Persona Hierarchy?
 
-    Each [Use Case](../use-case/index.md) can define its own
-    [Personas](index.md). It also inherits the Personas of every Use
-    Case above it in the [Use Case Tree](../use-case-tree.md).
+    A [Persona](index.md) takes part in a
+    [Use Case](../use-case/index.md) by playing its
+    [Stories](../story/index.md). The Stories say what the Persona is
+    for.
 
-    Together they form one hierarchy, from general to specific. Think
-    of it as the "cast of characters" for that Use Case.
+    A Persona Hierarchy orders the Personas of a Use Case from general
+    to specific. Think of it as the "cast of characters" for that Use
+    Case.
 
-    For example, the company defines Employee and System, and Lending
-    adds Reviewer, a kind of Employee. Loan Approval, which is part of
-    Lending, then plugs in two Personas of its own:
+    For example, Loan Approval is part of Lending, which is part of
+    the company:
 
-    - Employee (company)
+    | Persona | Plays the Story | In the Use Case |
+    | --- | --- | --- |
+    | Employee | Report a conflict of interest | Company |
+    | Reviewer, an Employee | Review an application | Lending |
+    | Senior Reviewer, a Reviewer | Approve a large loan | Loan Approval |
+    | System | Record an audit trail | Company |
+    | Scoring Model, a System | Score an application | Loan Approval |
+
+    ## Who Can Play a Story
+
+    A Story names the Persona that is needed **at least**. A more
+    specific Persona can play it too.
+
+    A Senior Reviewer can therefore also review an application and
+    report a conflict of interest. A Reviewer cannot approve a large
+    loan.
+
+    ## Where Personas Come From
+
+    Each Persona is defined in one Use Case. A Use Case can use its
+    own Personas and those of every Use Case above it in the
+    [Use Case Tree](../use-case-tree.md):
+
+    - Employee (Company)
         - Reviewer (Lending)
             - **Senior Reviewer** (Loan Approval)
-    - System (company)
+    - System (Company)
         - **Scoring Model** (Loan Approval)
+
+    Loan Approval has plugged its own two Personas, in bold, into
+    different parts of the tree that it inherits.
 
     ## Why it Matters
 
@@ -60,6 +87,9 @@ the Use Cases above it_
     run time from two facts: which Use Case owns a Persona, and which
     more general Persona it belongs under. A change high in the tree
     is therefore visible in every Use Case below it at once.
+
+    The Stories complete the picture. Which Stories someone can play
+    follows from their Personas and all the more general ones.
 
     ## Reusable Personas Bubble Up
 
@@ -87,6 +117,30 @@ the Use Cases above it_
         We're not prescribing a full OWL ontology here. These are
         minimal facts you can use to build your own ontology, schema,
         or graph model.
+
+    ### Stories
+
+    - **Played by a Persona**: Each [Story](../story/index.md) names
+      one Persona, via `story:playedBy`. Because the Story is part of
+      a Use Case, the Persona is involved in that Use Case.
+    - **At least this Persona**: Every sub-persona can play the Story
+      too.
+    - **Available Persona**: The Persona of a Story must be owned or
+      inherited by the Use Case of that Story.
+
+    This query finds the Stories that `ex:seniorReviewer` can play:
+
+    ```sparql
+    PREFIX persona: <https://ekgf.org/ontology/persona#>
+    PREFIX story: <https://ekgf.org/ontology/story#>
+    PREFIX ex: <https://example.org/>
+
+    SELECT DISTINCT ?story ?useCase WHERE {
+        ex:seniorReviewer persona:isSubPersonaOf* ?required .
+        ?story story:playedBy ?required ;
+            story:partOfUseCase ?useCase .
+    }
+    ```
 
     ### Ownership
 
@@ -119,4 +173,6 @@ the Use Cases above it_
 
     The EKGF
     [Persona Ontology](https://github.com/EKGF/ekg-ontologies/blob/main/ekgf-persona.ttl)
-    defines these terms and the shapes that check them.
+    and
+    [Story Ontology](https://github.com/EKGF/ekg-ontologies/blob/main/ekgf-story.ttl)
+    define these terms and the shapes that check them.
