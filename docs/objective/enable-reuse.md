@@ -181,13 +181,18 @@ below summarises their relationship within the Use Case Tree Method.
 2. **Publish via the UCT:** register components as packages with clear
    ownership, metadata, and dependency relationships.
 
-3. **Govern for trust:** validate with SHACL, record provenance,
+3. **Do not clone, do not share ownership:** when a second use case
+   needs the same story,
+   [define a new use case](../concept/story/relationships.md#relationship-to-use-cases)
+   around that story and use it in both.
+
+4. **Govern for trust:** validate with SHACL, record provenance,
    enforce entitlements and lifecycle policies.
 
-4. **Discover and compose:** make all reusable artifacts searchable
+5. **Discover and compose:** make all reusable artifacts searchable
    and connectable across domains and teams.
 
-5. **Measure reuse:** track adoption, version dependencies, and impact
+6. **Measure reuse:** track adoption, version dependencies, and impact
    metrics to sustain continuous improvement.
 
 ## Related Objectives

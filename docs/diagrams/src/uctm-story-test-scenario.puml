@@ -4,18 +4,16 @@ top to bottom direction
 hide members
 
 class "Story" as Story [[/concept/story/#ontology]]
-class "StoryTestScenario" as StoryTestScenario [[/concept/story/test-scenarios/#ontology]]
+class "Scenario" as Scenario [[/concept/story/test-scenarios/#ontology]]
 class "State" as State
-class "Expectation" as Expectation
+class "StoryRequest" as StoryRequest
 
 ' Scenario ownership
-Story "1" --> "0..*" StoryTestScenario : :testScenario
+Story "1" --> "0..*" Scenario : sbe:hasScenario
 
 ' Given-When-Then
-StoryTestScenario --> State : :given
-StoryTestScenario --> Expectation : :then
-
-' Expectation specializations
-Expectation <|-- State
+Scenario --> State : sbe:given
+Scenario --> StoryRequest : sbe:when
+Scenario --> State : sbe:then
 
 @enduml

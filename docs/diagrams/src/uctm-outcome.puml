@@ -4,24 +4,24 @@ top to bottom direction
 hide members
 
 class "Outcome" as Outcome [[/concept/outcome/#ontology]]
-class "OutcomeStereotype" as OutcomeStereotype [[/concept/outcome/outcome-stereotype/#ontology]]
+class "OutcomeStereoType" as OutcomeStereoType [[/concept/outcome/outcome-stereotype/#ontology]]
 class "UseCase" as UseCase [[/concept/use-case/#ontology]]
 class "Story" as Story [[/concept/story/#ontology]]
 class "OutcomeRelationship" as OutcomeRelationship [[/concept/outcome/outcome-relationship/#ontology]]
 
 ' Outcome has optional stereotype
-Outcome "0..1" --> "1" OutcomeStereotype : outcome:stereotype
+Outcome "0..*" --> "0..1" OutcomeStereoType : outcome:stereotype
 
 ' Outcome linkage (relationship-object)
-OutcomeRelationship "0..*" --> "1" UseCase : :useCase
-OutcomeRelationship --> Outcome : :targetOutcome
+OutcomeRelationship "0..*" --> "1" UseCase : outcome:useCase
+OutcomeRelationship "0..*" --> "1" Outcome : outcome:targetOutcome
 
 ' Use Case Tree structure
-UseCase "0..*" --> "0..1" UseCase : :isPartOf
-UseCase "0..*" --> "0..*" UseCase : :isUsedIn
+UseCase "0..*" --* "0..1" UseCase : use-case:partOf
+UseCase "0..*" --> "0..*" UseCase : use-case:usedIn
 
 ' Stories reference outcomes as "why"
-Story --> Outcome : :contributesTo
+Story --> Outcome : story:contributesTo
 
 @enduml
 

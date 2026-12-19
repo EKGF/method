@@ -75,7 +75,7 @@ of a Use Case and the Outcome it contributes to_
 
     - **Structured statement (who / what / why)**
         - A Story should capture:
-            - **Who**: a reference to a Persona (or persona-like Concept),
+            - **Who**: a reference to a Persona,
               named `playedBy` — a Story is
               [played by](../persona/index.md#where-the-word-comes-from)
               a Persona, and the caller must **have** that Persona to
@@ -86,13 +86,20 @@ of a Use Case and the Outcome it contributes to_
               rather than merely having one
 
     - **Owned by a Use Case**
-        - A Story is **part-of** a Use Case: the Use Case **owns** the Story.
+        - A Story is **part of exactly one** Use Case, which **owns**
+          the Story.
+        - When another Use Case needs the same Story, do not clone or
+          share the Story. Create a
+          [new Use Case](relationships.md#relationship-to-use-cases)
+          around it and reuse that.
         - If the owning Use Case is deleted, its Stories are deleted as well.
 
     - **Concept usage (relationship-object)**
         - Model the relationship between a Story and a Concept as a **relationship-object**
           (not a direct link), because it carries meaning about *how* the Concept is used.
-        - The relationship-object defines a usage type, for example:
+        - This is the
+          [Story Concept Usage](../concept/story-concept-usage.md). It
+          has a usage type, for example:
             - **Input Concept** — required/mandatory input parameter (or optional)
             - **Output Concept** — definition of the output (often a shape/compound object)
             - **Dependent Concept** — referenced in filters/constraints (e.g., SQL/SPARQL `WHERE`)

@@ -2,10 +2,10 @@
 description: >-
   A relationship object that defines how a Story uses a specific
   Concept (e.g., as input, output, or dependent). Learn how
-  Story/Concept Relationships enable precise data traceability in the
+  Story Concept Usages enable precise data traceability in the
   Use Case Tree Method.
 keywords:
-  - story concept relationship
+  - story concept usage
   - concept usage
   - input concept
   - output concept
@@ -14,7 +14,7 @@ keywords:
 schema_type: "Article"
 ---
 
-# Story/Concept Relationship
+# Story Concept Usage
 
 <!--summary-start-->
 
@@ -25,8 +25,8 @@ or dependent)_
 
 === "Business & Management Audience"
 
-    ## What is a Story/Concept Relationship?
-    A **Story/Concept Relationship** explains how a
+    ## What is a Story Concept Usage?
+    A **Story Concept Usage** explains how a
     [Story](../story/index.md) interacts with a
     [Data Element Concept](index.md), or Concept for short.
     Different Stories can reuse the same Concept while their
@@ -55,7 +55,7 @@ or dependent)_
 
     <span id="ontology"></span>
 
-    --8<-- "fragment/uctm-diagram-story-concept-relationship.md"
+    --8<-- "fragment/uctm-diagram-story-concept-usage.md"
 
     ## Facts
 
@@ -65,11 +65,17 @@ or dependent)_
         minimal facts you can use to build your own ontology, schema,
         or graph model.
 
-    ### Story/Concept Relationship
-    - **Opaque universally unique identifier**: A UUID representing this specific relationship instance.
-    - **Source Story**: A reference to the [Story](../story/index.md) that owns this relationship.
-    - **Target Concept**: A reference to the [Concept](index.md) being used.
-    - **Usage Type**: One of `Input`, `Output`, or `Dependent`.
+    ### Story Concept Usage
+    - **Ontology term**: `story:StoryConceptUsage` in the EKGF
+      [Story Ontology](https://github.com/EKGF/ekg-ontologies/blob/main/ekgf-story.ttl).
+    - **Opaque universally unique identifier**: A UUID representing this specific usage.
+    - **Source Story**: A reference to the [Story](../story/index.md) that owns this usage, via
+      `story:hasConceptUsage`.
+    - **Target Concept**: A reference to the [Concept](index.md) being
+      used, via `ekg-concept:hasConcept`.
+    - **Usage Type**: One of `story:StoryInput`,
+      `story:StoryOutput`, or `story:StoryDependent`.
 
     ### Ownership
-    - **Owned by Story**: A Story/Concept Relationship is part-of a Story. If the Story is deleted, the relationship object is deleted.
+    - **Owned by Story**: A Story Concept Usage is part of one Story.
+      If the Story is deleted, its usages are deleted too.

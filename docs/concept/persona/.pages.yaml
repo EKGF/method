@@ -1,4 +1,5 @@
 title: Persona
 nav:
   - index.md
-  - Persona Taxonomy: persona-taxonomy.md
+  - Persona Hierarchy: persona-hierarchy.md
+  - Use Case Involvement: use-case-involvement.md

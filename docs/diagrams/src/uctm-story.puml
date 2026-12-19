@@ -7,53 +7,53 @@ class "Story" as Story [[/concept/story/#ontology]]
 class "UseCase" as UseCase [[/concept/use-case/#ontology]]
 class "Persona" as Persona [[/concept/persona/#ontology]]
 class "Outcome" as Outcome [[/concept/outcome/#ontology]]
-class "OutcomeStereotype" as OutcomeStereotype [[/concept/outcome/outcome-stereotype/#ontology]]
+class "OutcomeStereoType" as OutcomeStereoType [[/concept/outcome/outcome-stereotype/#ontology]]
 class "DataElementConcept" as DataElementConcept [[/concept/concept/#ontology]]
 class "ConceptSet" as ConceptSet [[/concept/concept/concept-vocabulary/#ontology]]
 class "ConceptManifestation" as ConceptManifestation [[/concept/term/#ontology]]
 class "BusinessTerm" as BusinessTerm [[/concept/term/business-term/#ontology]]
 class "TechnicalManifestation" as TechnicalManifestation [[/concept/term/technical-term/#ontology]]
 class "WorkflowDefinition" as WorkflowDefinition [[/concept/workflow/#ontology]]
-class "StoryConceptRelationship" as StoryConceptRelationship [[/concept/concept/story-concept-relationship/#ontology]]
+class "StoryConceptUsage" as StoryConceptUsage [[/concept/concept/story-concept-usage/#ontology]]
 class "StoryImplementation" as StoryImplementation [[/concept/story/implementation/#ontology]]
-class "StoryTestScenario" as StoryTestScenario [[/concept/story/test-scenarios/#ontology]]
+class "Scenario" as Scenario [[/concept/story/test-scenarios/#ontology]]
 
 ' Manifestation specializations
 ConceptManifestation <|-- BusinessTerm
 ConceptManifestation <|-- TechnicalManifestation
 
 ' Other resources point to UseCase (typical KG modeling style)
-Story "0..*" --> "1" UseCase : :useCase
+Story "0..*" --* "1" UseCase : story:partOfUseCase
 
 ' Use Case Tree structure
-UseCase "0..*" --> "0..1" UseCase : :isPartOf
-UseCase "0..*" --> "0..*" UseCase : :isUsedIn
+UseCase "0..*" --* "0..1" UseCase : use-case:partOf
+UseCase "0..*" --> "0..*" UseCase : use-case:usedIn
 
 ' Outcome has optional stereotype
-Outcome "0..1" --> "1" OutcomeStereotype : outcome:stereotype
+Outcome "0..*" --> "0..1" OutcomeStereoType : outcome:stereotype
 
 ' Story structure
-Story --> Persona : :playedBy
-Story --> Outcome : :contributesTo
+Story --> Persona : story:playedBy
+Story --> Outcome : story:contributesTo
 
 ' Concept set ownership
-UseCase "1" *-- "0..*" ConceptSet : use-case:ownsConceptSet
+UseCase "1" *-- "0..*" ConceptSet : ekg-concept:ownsConceptSet
 DataElementConcept "0..*" --> "0..*" ConceptSet : ekg-concept:inConceptSet
 
 ' Shared meaning used by stories
-Story "0..*" --> "1" StoryConceptRelationship : :storyConcept
-StoryConceptRelationship --> DataElementConcept : :concept
-DataElementConcept "1" *-- "0..*" ConceptManifestation : :hasManifestation
-DataElementConcept "0..1" --> "1" BusinessTerm : :preferredBusinessTerm
+Story "1" *-- "0..*" StoryConceptUsage : story:hasConceptUsage
+StoryConceptUsage "0..*" --> "1" DataElementConcept : ekg-concept:hasConcept
+DataElementConcept "1" *-- "0..*" ConceptManifestation : ekg-concept:hasManifestation
+DataElementConcept "0..1" --> "1" BusinessTerm : ekg-concept:preferredBusinessTerm
 
 ' Implementation
-Story "1" --> "0..*" StoryImplementation : :implementation
+Story "1" --> "0..*" StoryImplementation : story:implementedBy
 
 ' Test scenarios
-Story "1" --> "0..*" StoryTestScenario : :testScenario
+Story "1" --> "0..*" Scenario : sbe:hasScenario
 
 ' Workflow participation
-WorkflowDefinition --> Story : :steps
+WorkflowDefinition "0..*" --> "0..*" Story : steps
 
 @enduml
 

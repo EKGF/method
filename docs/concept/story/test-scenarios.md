@@ -162,66 +162,60 @@ input values, and the expected result_
         These are minimal facts you can use to build your
         own ontology, schema, or graph model.
 
-    ### StoryTestScenario
+    ### Scenario
+
+    - **Ontology term**
+        - `sbe:Scenario` in the EKGF
+          [Specification by Example Ontology](https://github.com/EKGF/ekg-ontologies/blob/main/ekgf-specification-by-example.ttl).
 
     - **Opaque universally unique identifier**
-        - A StoryTestScenario must have an **opaque**,
+        - A Scenario must have an **opaque**,
           **universally unique** identifier.
         - Prefer a random identifier such as
           **UUIDv4**.
 
     - **Belongs to exactly one Story**
-        - A StoryTestScenario must reference exactly one
-          [Story](index.md) via a `:testScenario`
-          relationship.
-        - A Story can have **0..\*** StoryTestScenarios.
+        - A Scenario must reference exactly one
+          [Story](index.md) via a `sbe:validates`
+          relationship, the inverse of `sbe:hasScenario`.
+        - A Story can have **0..\*** Scenarios.
 
     - **Description**
-        - A StoryTestScenario should have a
+        - A Scenario should have a
           human-readable description of the situation
           it verifies.
 
     - **Given (initial state)**
-        - A StoryTestScenario must reference a
+        - A Scenario must reference a
           **State** — a set of datasets that define the
           initial graph before the story runs.
 
     - **When (input values)**
-        - A StoryTestScenario must specify input values
+        - A Scenario must have a **StoryRequest**,
+          with input values
           for each input
           [Concept](../concept/index.md) that the
           Story requires.
 
     - **Then (expected result)**
-        - A StoryTestScenario must reference an
-          **Expectation**, which takes one of two
-          forms:
-            - **State** — an expected output graph
-              (for update stories / transform rules)
-            - **StoryOutputs** — expected output
-              values matching the defined output
-              concepts (for query stories)
+        - A Scenario must reference a **State** that
+          describes what is expected:
+            - for update stories and transform rules, the
+              expected output graph
+            - for query stories, the expected output values
+              for the defined output concepts
 
     ### State
 
-    - A **State** is a set of named datasets (graphs)
-      representing a snapshot of the world.
-    - Used as both the **given** (initial state) and,
-      for update stories, as the **then** (expected
-      output state).
-
-    ### Expectation
-
-    - **Expectation** is the base type for the expected
-      result of a test scenario.
-    - It has two specializations:
-        - **State** — the expected output graph
-        - **StoryOutputs** — the expected output values
+    - A **State** is a set of graphs and datasets that
+      describes one situation.
+    - It is used both as the **given** (initial state) and
+      as the **then** (expected state).
 
     ### Cardinality
 
-    - A Story can have **0..\*** StoryTestScenarios
-    - A StoryTestScenario belongs to exactly **1** Story
+    - A Story can have **0..\*** Scenarios
+    - A Scenario belongs to exactly **1** Story
 
 ## See also
 

@@ -11,6 +11,6 @@ class "DataElementConcept" as DataElementConcept [[/concept/concept/#ontology]]
 ConceptManifestation <|-- BusinessTerm
 
 ' Ownership
-DataElementConcept "1" *-- "0..*" BusinessTerm : :hasManifestation
+DataElementConcept "1" *-- "0..*" BusinessTerm : ekg-concept:hasManifestation
 
 @enduml

@@ -323,7 +323,7 @@ consistency across use cases_
 
     [Stories](../story/index.md) use Concepts from vocabularies
     through
-    [Story/Concept Relationships](story-concept-relationship.md).
+    [Story Concept Usages](story-concept-usage.md).
     When associating Concepts to a Story as **InputConcept**,
     **OutputConcept**, or **DependentConcept**, the available
     Concepts come from:
@@ -449,7 +449,7 @@ consistency across use cases_
           (read-only) access to ancestor Concept
           Vocabularies
         - This is not a stored relationship but derived
-          from the `:isPartOf` hierarchy of Use Cases
+          from the `partOf` hierarchy of Use Cases
 
     ### EKG ontology example
 
@@ -489,7 +489,7 @@ consistency across use cases_
 ## See Also
 
 - [Concept](index.md) — The base concept that vocabularies contain
-- [Story/Concept Relationship](story-concept-relationship.md) — How
+- [Story Concept Usage](story-concept-usage.md) — How
   stories use concepts
 - [Use Case](../use-case/index.md) — How use cases relate to
   vocabularies

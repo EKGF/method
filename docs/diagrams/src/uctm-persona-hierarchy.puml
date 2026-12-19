@@ -1,0 +1,18 @@
+@startuml
+!include ../include/themes/light.puml
+top to bottom direction
+hide members
+
+class "Persona" as Persona [[/concept/persona/#ontology]]
+class "UseCase" as UseCase [[/concept/use-case/#ontology]]
+
+' A use case owns personas
+Persona "0..*" --* "0..1" UseCase : persona:partOfUseCase
+
+' Personas plug into more general ones, also inherited ones
+Persona "0..*" --> "0..*" Persona : persona:isSubPersonaOf
+
+' Use cases inherit the personas of their ancestors
+UseCase "0..*" --* "0..1" UseCase : use-case:partOf
+
+@enduml

@@ -69,9 +69,10 @@ or entities — involved in a Use Case, defined using business language_
 
     ## Reuse Across Use Cases
 
-    Many Personas are involved in multiple use cases and are
-    grouped together in **persona taxonomies**.
-    These taxonomies are defined in [ontologies](../ontology.md) with
+    Many Personas are involved in multiple use cases.
+    A use case can define its own Personas and inherits those of the
+    use cases above it. Together they form one
+    [**persona hierarchy**](persona-hierarchy.md), with
     "machine-readable meaning" that enables algorithms to understand
     the actual context and act upon it.
 
@@ -198,10 +199,12 @@ or entities — involved in a Use Case, defined using business language_
 
     ### Ontology-Based Definition
 
-    Technically (or ontologically), a **Persona is just another
-    [Concept](../concept/index.md)** — tied to ontology-defined classes that
-    can inherit from other Persona types.
-    This fundamental equivalence enables:
+    A **Persona** has a machine-readable definition of its own. It is
+    a type of player, not a [Concept](../concept/index.md): a Concept
+    is a data element. A Concept such as "Reviewer Name" can still
+    describe something about a Persona.
+
+    This enables:
 
     - **Inheritance relationships** — Personas can be organized in
       hierarchies (e.g., "Signator Power Pursuant to Commercial
@@ -211,28 +214,20 @@ or entities — involved in a Use Case, defined using business language_
     - **Reuse** — Personas defined once can be used across multiple
       use cases
 
-    ### Concept Vocabulary and Reuse
+    ### Own and Inherited Personas
 
-    Each [Use Case](../use-case/index.md) can have its own vocabulary of
-    concepts, including Personas.
-    However, use cases also **inherit or borrow** concepts from
-    higher-level or otherwise related use cases in the
+    Each [Use Case](../use-case/index.md) can define its own Personas
+    and inherits those of every use case above it in the
     [Use Case Tree](../use-case-tree.md) (UCT).
 
-    This approach enables:
+    - **Own Personas** — Defined in the use case, specific to its
+      domain
+    - **Inherited Personas** — Defined higher in the tree, once for
+      all use cases below
+    - **Merged at run time** — A use case can plug its own Personas
+      into any part of the tree it inherits
 
-    - **Local vocabulary** — Use cases can define concepts
-      (including Personas) specific to their domain
-    - **Inheritance** — Lower-level use cases inherit concepts from
-      their parent use cases in the UCT hierarchy
-    - **Borrowing** — Use cases can reference and reuse concepts
-      from related use cases, even if they're not direct ancestors
-    - **Consistency** — Common concepts (like standard Personas) are
-      defined once and reused, ensuring consistency across the
-      enterprise
-
-    Since Personas are Concepts, they follow the same reuse and
-    inheritance patterns as any other concept in the Use Case Tree Method.
+    See [Persona Hierarchy](persona-hierarchy.md) for how this works.
 
     ### Beyond Active Users
 
@@ -316,14 +311,23 @@ or entities — involved in a Use Case, defined using business language_
     - **Persona inheritance (optional)**
         - Personas can be related via `isSubPersonaOf` for hierarchical organization.
 
-    - **Persona taxonomy membership (required)**
-        - Personas are `skos:Concept`.
-        - Every Persona is a member of exactly one **PersonaTaxonomy** (a `skos:ConceptScheme`)
-          via `skos:inScheme`.
-        - Each Use Case can have **zero or one PersonaTaxonomy** that provides the scheme for
-          Personas used in that Use Case.
+    - **Owned by a Use Case (optional)**
+        - A Persona is owned by **at most one** Use Case, via
+          `persona:partOfUseCase`.
+        - The Use Cases below the owner inherit the Persona, and can
+          plug their own Personas into it. See
+          [Persona Hierarchy](persona-hierarchy.md).
 
-    - **Participation in Stories (relationship-object)**
-        - Stories reference Personas in the “Who” part.
-        - Model the connection via a relationship-object if you need to capture context such as
-          role, responsibility, entitlement, or provenance.
+    - **Involvement in Use Cases**
+        - A Persona can be involved in **zero or more** Use Cases.
+        - Link them directly, or through a
+          **[Use Case Involvement](use-case-involvement.md)** when
+          something must be recorded about this Persona in this Use
+          Case, such as a security role.
+
+    - **Participation in Stories**
+        - Stories reference Personas in the “Who” part, via
+          `story:playedBy`.
+        - A Story has exactly one Persona. To record a role,
+          responsibility or entitlement, use the
+          [Use Case Involvement](use-case-involvement.md).

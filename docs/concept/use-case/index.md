@@ -267,8 +267,8 @@ business outcomes within the Use Case Tree_
       business processes
     - **Concepts** link to **Ontologies** that provide the semantic
       foundation
-    - **Use Cases** relate to each other via **is-part-of** (ownership hierarchy)
-      and **is-used-in** (dependency/reuse)
+    - **Use Cases** relate to each other via **partOf** (ownership hierarchy)
+      and **usedIn** (dependency/reuse)
     - All components are versioned, tested, and governed together as
       part of the Use Case
 
@@ -420,7 +420,7 @@ business outcomes within the Use Case Tree_
             - High level but agreed, metrics-based estimates
         5. **Tree Structure**
             - Break-down into existing or non-existing sub-use cases
-              (using `is-part-of` for ownership or `is-used-in` for reuse)
+              (using `partOf` for ownership or `usedIn` for reuse)
             - Priority is to look up in the tree, not down, and define
               the longer-term "strategic use cases" as well
 
@@ -687,8 +687,8 @@ business outcomes within the Use Case Tree_
           Case** (inherited) and capture *how the child contributes*
           to that desired Outcome.
 
-    - **Relationship: is-part-of (hierarchy and ownership)**
-        - A Use Case can be **part of exactly one** other Use Case
+    - **Relationship: `partOf` (hierarchy and ownership)**
+        - A Use Case can be **part of at most one** other Use Case
           (zero or one cardinality).
         - If a Use Case is part of another, it is a **child-use
           case** (or **sub-use case**).
@@ -697,8 +697,12 @@ business outcomes within the Use Case Tree_
         - This is the only relationship that implies **ownership**:
           the parent Use Case owns its
           child-use cases.
+        - If the parent is deleted, its child-use cases are deleted
+          as well.
+        - In a drawing of the tree, this is the **vertical**
+          relationship.
 
-    - **Relationship: is-used-in (dependency and reuse)**
+    - **Relationship: `usedIn` (dependency and reuse)**
         - A Use Case can be **used in zero or many** other Use Cases
           (zero to many cardinality).
         - Use cases that are "used in" others are generally treated
@@ -707,12 +711,16 @@ business outcomes within the Use Case Tree_
         - This relationship enables cross-tree dependencies and
           identifies reusable building blocks that serve multiple
           business areas.
+        - If the referring Use Case is deleted, the Use Case that is
+          used in it stays.
+        - In a drawing of the tree, this is the **horizontal**
+          relationship, across branches.
 
     !!! note "Colloquial Parents"
-        Use cases referred to via either `is-part-of` or `is-used-in`
+        Use cases referred to via either `partOf` or `usedIn`
         are colloquially known as **parent use cases**. In this
         sense, a Use Case can have multiple parents, but only the
-        one linked via `is-part-of` is the "REAL" parent that owns it.
+        one linked via `partOf` is the "REAL" parent that owns it.
 
     - **Use Case stereotype (optional, organization-defined)**
         - A Use Case can have a **[Use Case Stereotype](use-case-stereotype.md)**.
@@ -723,7 +731,8 @@ business outcomes within the Use Case Tree_
           in the local language without changing the underlying model.
         - Organizations can define **any number** of stereotypes and
           how they interrelate, including constraints like “allowed
-          parent stereotypes” and “allowed child stereotypes”.
+          parent stereotypes” and “allowed child stereotypes”, which
+          stereotypes can be a root, and which can have Stories.
         - Common examples include Business Capability Area, Business
           Capability Domain, Data Domain, Technical Capability,
           Application, and API Service.
@@ -732,9 +741,11 @@ business outcomes within the Use Case Tree_
           [Use Case Stereotype](use-case-stereotype.md) page.
 
     - **Stories (optional, owned)**
-        - A Use Case can have **zero or more Stories**.
+        - A Use Case can have **zero or more Stories**, unless its
+          stereotype opts out of Stories.
         - The relationship is **part-of**: the Use Case **owns** its
-          Stories.
+          Stories. A Story has
+          [exactly one Use Case](../story/relationships.md#relationship-to-use-cases).
         - If the Use Case is deleted, its owned Stories are deleted
           as well.
 
@@ -747,12 +758,21 @@ business outcomes within the Use Case Tree_
         - If the Use Case is deleted, its owned workflow definitions
           are deleted as well.
 
-    - **Persona taxonomy (optional, SKOS scheme)**
-        - A Use Case can have **zero or one PersonaTaxonomy**.
-        - A PersonaTaxonomy is a `skos:ConceptScheme` that groups the Personas relevant for the
-          Use Case.
-        - Personas are `skos:Concept`  and are members of exactly one PersonaTaxonomy via
-          `skos:inScheme`.
+    - **Persona involvement (optional, relationship-object)**
+        - A Use Case can involve **zero or more Personas**.
+        - Use a
+          **[Use Case Involvement](../persona/use-case-involvement.md)**
+          to record something about one Persona in this Use Case, such
+          as a security role in a deployment.
+
+    - **Personas (optional, owned and inherited)**
+        - A Use Case can own **zero or more Personas**, and inherits
+          the Personas of every Use Case above it.
+        - It can plug its own Personas into any part of the
+          [Persona Hierarchy](../persona/persona-hierarchy.md) it
+          inherits.
+        - If the Use Case is deleted, its own Personas are deleted as
+          well.
 
     - **Concept vocabularies (optional, mixed)**
         - A Use Case can have **zero or more relationships** to Concept Vocabularies.

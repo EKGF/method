@@ -164,8 +164,9 @@ in the Enterprise Knowledge Graph_
 
     - **Implements exactly one Story**
         - A Story Implementation must reference exactly one
-          [Story](index.md) via an `:implements`
-          relationship.
+          [Story](index.md) via a
+          `story:implementationOf` relationship, the inverse
+          of `story:implementedBy`.
         - A Story can have **0..\*** Story Implementations.
 
     - **Name**
