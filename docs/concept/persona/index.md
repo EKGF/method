@@ -258,6 +258,10 @@ or entities — involved in a Use Case, defined using business language_
     This structure links Personas to business requirements in a
     clear, testable way.
 
+    A Persona can also be an Agent, such as an AI agent that scores
+    loan applications. The Agent sees its
+    [Stories as the Tools it can use](../story/index.md#stories-as-tools-for-agents).
+
     ## Persona Inheritance
 
     Personas support inheritance through the `isSubPersonaOf`
