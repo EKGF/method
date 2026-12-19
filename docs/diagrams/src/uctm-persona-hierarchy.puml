@@ -4,7 +4,12 @@ top to bottom direction
 hide members
 
 class "Persona" as Persona [[/concept/persona/#ontology]]
+class "Story" as Story [[/concept/story/#ontology]]
 class "UseCase" as UseCase [[/concept/use-case/#ontology]]
+
+' Personas take part in a use case by playing its stories
+Story "0..*" --> "1" Persona : story:playedBy
+Story "0..*" --* "1" UseCase : story:partOfUseCase
 
 ' A use case owns personas
 Persona "0..*" --* "0..1" UseCase : persona:partOfUseCase

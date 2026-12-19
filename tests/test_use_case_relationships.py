@@ -124,6 +124,15 @@ def test_personas_are_owned_and_inherited_without_a_container() -> None:
     assert "put together at run time" in text
 
 
+def test_persona_hierarchy_leads_with_stories() -> None:
+    text = words("concept/persona/persona-hierarchy.md")
+    assert text.index("by playing its [Stories]") < text.index("defined in")
+    assert "at least" in text
+    diagram = (DIAGRAMS / "uctm-persona-hierarchy.puml").read_text()
+    assert "story:playedBy" in diagram
+    assert "story:partOfUseCase" in diagram
+
+
 def test_persona_involvement_has_a_page_and_a_diagram() -> None:
     name = "use-case-involvement"
     assert f"{name}.md" in (DOCS / "concept/persona/.pages.yaml").read_text()
