@@ -133,6 +133,15 @@ def test_persona_hierarchy_leads_with_stories() -> None:
     assert "story:partOfUseCase" in diagram
 
 
+def test_an_agent_sees_stories_as_tools() -> None:
+    for path in (
+        "concept/story/index.md",
+        "concept/persona/index.md",
+        "concept/persona/persona-hierarchy.md",
+    ):
+        assert "Stories as the Tools it can use" in words(path), path
+
+
 def test_persona_involvement_has_a_page_and_a_diagram() -> None:
     name = "use-case-involvement"
     assert f"{name}.md" in (DOCS / "concept/persona/.pages.yaml").read_text()
