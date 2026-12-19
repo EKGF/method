@@ -6,16 +6,14 @@ hide members
 class "Persona" as Persona [[/concept/persona/#ontology]]
 class "Story" as Story [[/concept/story/#ontology]]
 class "UseCase" as UseCase [[/concept/use-case/#ontology]]
-class "PersonaTaxonomy" as PersonaTaxonomy [[/concept/persona/persona-taxonomy/#ontology]]
 class "UseCaseInvolvement" as UseCaseInvolvement [[/concept/persona/use-case-involvement/#ontology]]
 
 ' Personas show up in stories ("playedBy") which are owned by a use case
 Story --> Persona : story:playedBy
 Story "0..*" --* "1" UseCase : story:partOfUseCase
 
-' Personas belong to a PersonaTaxonomy (SKOS concept scheme)
-Persona --> PersonaTaxonomy : skos:inScheme
-PersonaTaxonomy "0..1" --> "1" UseCase : taxonomy of
+' A use case owns personas, and inherits those of its ancestors
+Persona "0..*" --* "0..1" UseCase : persona:partOfUseCase
 
 ' Identified involvement in a use case (relationship-object)
 UseCaseInvolvement "0..*" --> "1" Persona : persona:involvedPersona
@@ -26,7 +24,7 @@ UseCase "0..*" --* "0..1" UseCase : use-case:partOf
 UseCase "0..*" --> "0..*" UseCase : use-case:usedIn
 
 ' Persona inheritance (optional)
-Persona --> Persona : persona:isSubPersonaOf / skos:broader
+Persona "0..*" --> "0..*" Persona : persona:isSubPersonaOf
 
 @enduml
 

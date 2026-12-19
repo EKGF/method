@@ -27,13 +27,12 @@ ONTOLOGY_TERMS = {
     "owl:imports",
     "persona:involvedPersona",
     "persona:isSubPersonaOf",
+    "persona:partOfUseCase",
     "persona:useCase",
     "sbe:given",
     "sbe:hasScenario",
     "sbe:then",
     "sbe:when",
-    "skos:broader",
-    "skos:inScheme",
     "story:contributesTo",
     "story:hasConceptUsage",
     "story:implementedBy",
@@ -111,6 +110,18 @@ def test_stereotype_page_documents_each_option() -> None:
         "story:canHaveStories",
     ):
         assert option in text
+
+
+def test_personas_are_owned_and_inherited_without_a_container() -> None:
+    for path in [*DOCS.rglob("*.md"), *DIAGRAMS.glob("*.puml")]:
+        text = path.read_text()
+        assert not re.search(r"persona[- ]?taxonom", text, re.IGNORECASE), path
+        if path.parent.name == "persona":
+            assert "skos:" not in text, path
+    text = words("concept/persona/persona-hierarchy.md")
+    assert "plug its own Personas into any part of the tree" in text
+    assert "persona:partOfUseCase" in text
+    assert "put together at run time" in text
 
 
 def test_persona_involvement_has_a_page_and_a_diagram() -> None:

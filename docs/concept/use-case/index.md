@@ -765,12 +765,14 @@ business outcomes within the Use Case Tree_
           to record something about one Persona in this Use Case, such
           as a security role in a deployment.
 
-    - **Persona taxonomy (optional, SKOS scheme)**
-        - A Use Case can have **zero or one PersonaTaxonomy**.
-        - A PersonaTaxonomy is a `skos:ConceptScheme` that groups the Personas relevant for the
-          Use Case.
-        - Personas are `skos:Concept`  and are members of exactly one PersonaTaxonomy via
-          `skos:inScheme`.
+    - **Personas (optional, owned and inherited)**
+        - A Use Case can own **zero or more Personas**, and inherits
+          the Personas of every Use Case above it.
+        - It can plug its own Personas into any part of the
+          [Persona Hierarchy](../persona/persona-hierarchy.md) it
+          inherits.
+        - If the Use Case is deleted, its own Personas are deleted as
+          well.
 
     - **Concept vocabularies (optional, mixed)**
         - A Use Case can have **zero or more relationships** to Concept Vocabularies.

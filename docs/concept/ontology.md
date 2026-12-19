@@ -193,8 +193,8 @@ supply (Data Products) in the data economy_
       concepts that link to ontologies
     - **[Data Products](data-product.md)** — Data products specify
       which ontologies their datasets conform to
-    - **[Personas](persona/index.md)** — Personas are Concepts that link
-      to ontology classes, enabling semantic definition
+    - **[Personas](persona/index.md)** — Personas have definitions in
+      ontologies, which enable inheritance and semantic reasoning
 
     This integration ensures that ontologies are not isolated
     specifications but part of a cohesive, semantic model of the

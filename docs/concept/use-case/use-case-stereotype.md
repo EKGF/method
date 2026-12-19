@@ -291,7 +291,7 @@ Stereotypes) associated with it.
 
 ### Use Case Stereotype vs. Persona Type
 
-[Persona Taxonomy](../persona/persona-taxonomy.md) categorizes "who"
+A [Persona Hierarchy](../persona/persona-hierarchy.md) categorizes "who"
 interacts with use cases. Use Case Stereotypes categorize the use
 cases themselves. These are complementary categorizations:
 
@@ -398,5 +398,5 @@ Ensure your Use Case Tree management tools support:
 - [Use Case Tree](../use-case-tree.md) — How use cases are organized
 - [Outcome Stereotype](../outcome/outcome-stereotype.md) —
   Categorizing outcomes
-- [Persona Taxonomy](../persona/persona-taxonomy.md) — Categorizing
+- [Persona Hierarchy](../persona/persona-hierarchy.md) — Organizing
   personas

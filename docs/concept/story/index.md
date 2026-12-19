@@ -75,7 +75,7 @@ of a Use Case and the Outcome it contributes to_
 
     - **Structured statement (who / what / why)**
         - A Story should capture:
-            - **Who**: a reference to a Persona (or persona-like Concept),
+            - **Who**: a reference to a Persona,
               named `playedBy` — a Story is
               [played by](../persona/index.md#where-the-word-comes-from)
               a Persona, and the caller must **have** that Persona to

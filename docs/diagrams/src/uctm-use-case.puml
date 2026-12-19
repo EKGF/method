@@ -17,7 +17,6 @@ class "BusinessTerm" as BusinessTerm [[/concept/term/business-term/#ontology]]
 class "TechnicalManifestation" as TechnicalManifestation [[/concept/term/technical-term/#ontology]]
 class "Persona" as Persona [[/concept/persona/#ontology]]
 class "StoryConceptUsage" as StoryConceptUsage [[/concept/concept/story-concept-usage/#ontology]]
-class "PersonaTaxonomy" as PersonaTaxonomy [[/concept/persona/persona-taxonomy/#ontology]]
 class "UseCaseInvolvement" as UseCaseInvolvement [[/concept/persona/use-case-involvement/#ontology]]
 
 ' Manifestation specializations
@@ -29,7 +28,7 @@ Story "0..*" --* "1" UseCase : story:partOfUseCase
 WorkflowDefinition "0..*" --* "1" UseCase : part of
 UseCase "1" *-- "0..*" ConceptSet : ekg-concept:ownsConceptSet
 OutcomeRelationship "0..*" --> "1" UseCase : outcome:useCase
-PersonaTaxonomy "0..1" --> "1" UseCase : taxonomy of
+Persona "0..*" --* "0..1" UseCase : persona:partOfUseCase
 UseCaseInvolvement "0..*" --> "1" Persona : persona:involvedPersona
 UseCaseInvolvement "0..*" --> "1" UseCase : persona:useCase
 
@@ -53,9 +52,6 @@ Story --> Outcome : story:contributesTo
 Story "1" *-- "0..*" StoryConceptUsage : story:hasConceptUsage
 StoryConceptUsage "0..*" --> "1" DataElementConcept : ekg-concept:hasConcept
 WorkflowDefinition "0..*" --> "0..*" Story : steps
-
-' Personas belong to a PersonaTaxonomy (SKOS concept scheme)
-Persona --> PersonaTaxonomy : skos:inScheme
 
 @enduml
 
