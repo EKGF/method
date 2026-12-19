@@ -15,8 +15,8 @@ class "StoryConceptRelationship" as StoryConceptRelationship [[/concept/concept/
 WorkflowDefinition "0..*" --> "1" UseCase : :useCase
 
 ' Use Case Tree structure
-UseCase "0..*" --> "0..1" UseCase : :isPartOf
-UseCase "0..*" --> "0..*" UseCase : :isUsedIn
+UseCase "0..*" --* "0..1" UseCase : use-case:partOf
+UseCase "0..*" --> "0..*" UseCase : use-case:usedIn
 
 ' Steps (relationship-object implied)
 WorkflowDefinition --> Story : :steps

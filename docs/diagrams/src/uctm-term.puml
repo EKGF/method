@@ -20,10 +20,10 @@ DataElementConcept "0..1" --> "1" BusinessTerm : :preferredBusinessTerm
 
 ' Shared concepts are grouped into sets used by use cases
 DataElementConcept "0..*" --> "0..*" ConceptSet : ekg-concept:inConceptSet
-UseCase "1" --> "0..*" ConceptSet : use-case:ownsConceptSet
+UseCase "1" --> "0..*" ConceptSet : ekg-concept:ownsConceptSet
 
 ' Use Case Tree structure
-UseCase "0..*" --> "0..1" UseCase : :isPartOf
-UseCase "0..*" --> "0..*" UseCase : :isUsedIn
+UseCase "0..*" --* "0..1" UseCase : use-case:partOf
+UseCase "0..*" --> "0..*" UseCase : use-case:usedIn
 
 @enduml

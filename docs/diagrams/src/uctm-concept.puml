@@ -22,11 +22,11 @@ DataElementConcept "0..1" --> "1" BusinessTerm : :preferredBusinessTerm
 
 ' Vocabularies
 DataElementConcept "0..*" --> "0..*" ConceptSet : ekg-concept:inConceptSet
-UseCase "1" --> "0..*" ConceptSet : use-case:ownsConceptSet
+UseCase "1" --> "0..*" ConceptSet : ekg-concept:ownsConceptSet
 
 ' Use Case Tree structure
-UseCase "0..*" --> "0..1" UseCase : :isPartOf
-UseCase "0..*" --> "0..*" UseCase : :isUsedIn
+UseCase "0..*" --* "0..1" UseCase : use-case:partOf
+UseCase "0..*" --> "0..*" UseCase : use-case:usedIn
 
 ' Usage
 Story "0..*" --> "1" StoryConceptRelationship : :storyConcept

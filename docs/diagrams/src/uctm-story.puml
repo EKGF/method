@@ -23,11 +23,11 @@ ConceptManifestation <|-- BusinessTerm
 ConceptManifestation <|-- TechnicalManifestation
 
 ' Other resources point to UseCase (typical KG modeling style)
-Story "0..*" --> "1" UseCase : :useCase
+Story "0..*" --* "1" UseCase : story:partOfUseCase
 
 ' Use Case Tree structure
-UseCase "0..*" --> "0..1" UseCase : :isPartOf
-UseCase "0..*" --> "0..*" UseCase : :isUsedIn
+UseCase "0..*" --* "0..1" UseCase : use-case:partOf
+UseCase "0..*" --> "0..*" UseCase : use-case:usedIn
 
 ' Outcome has optional stereotype
 Outcome "0..1" --> "1" OutcomeStereotype : outcome:stereotype
@@ -37,7 +37,7 @@ Story --> Persona : :playedBy
 Story --> Outcome : :contributesTo
 
 ' Concept set ownership
-UseCase "1" *-- "0..*" ConceptSet : use-case:ownsConceptSet
+UseCase "1" *-- "0..*" ConceptSet : ekg-concept:ownsConceptSet
 DataElementConcept "0..*" --> "0..*" ConceptSet : ekg-concept:inConceptSet
 
 ' Shared meaning used by stories

@@ -19,10 +19,10 @@ class "Persona" as Persona [[/concept/persona/#ontology]]
 class "StoryConceptRelationship" as StoryConceptRelationship [[/concept/concept/story-concept-relationship/#ontology]]
 
 ' Ownership / composition (part-of)
-UseCase "1" *-- "0..*" Story : owns
+UseCase "1" *-- "0..*" Story : story:partOfUseCase <
 UseCase "1" *-- "0..*" WorkflowDefinition : owns
-UseCase "0..1" *-- "0..*" UseCase : is-part-of
-UseCase "0..*" o-- "0..*" UseCase : is-used-in
+UseCase "0..*" --* "0..1" UseCase : use-case:partOf
+UseCase "0..*" --> "0..*" UseCase : use-case:usedIn
 DataElementConcept "1" *-- "0..*" ConceptManifestation : owns
 
 ' Inheritance
@@ -30,9 +30,9 @@ ConceptManifestation <|-- BusinessTerm
 ConceptManifestation <|-- TechnicalManifestation
 
 ' Relationships
-UseCase "0..1" --> "1" UseCaseStereotype : hasStereotype
+UseCase "0..*" --> "0..1" UseCaseStereotype : use-case:hasStereoType
 Outcome "0..1" --> "1" OutcomeStereotype : hasStereotype
-UseCase "0..*" --> "0..*" OutcomeRelationship : outcomeLink
+UseCase "0..*" --> "0..*" OutcomeRelationship : outcome:outcomeLink
 OutcomeRelationship --> Outcome : targetOutcome
 UseCase "0..*" --> "0..*" ConceptSet : references/owns
 DataElementConcept "0..*" --> "0..*" ConceptSet : ekg-concept:inConceptSet

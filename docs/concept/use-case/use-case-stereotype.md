@@ -35,7 +35,8 @@ Use Case Stereotypes serve several important purposes:
 
 2. **Structural Guidance** — Stereotypes can define rules about how
    use cases relate to each other, including constraints like "allowed
-   parent stereotypes" and "allowed child stereotypes"
+   parent stereotypes" and "allowed child stereotypes", which
+   stereotypes can be a root, and which can have Stories
 
 3. **Domain Boundaries** — Stereotypes help clarify the scope and
    level of abstraction for different parts of the Use Case Tree
@@ -69,6 +70,13 @@ stereotypes can relate to each other:
   parent of this type?
 - **Allowed child stereotypes** — What types of use cases can be
   children of this type?
+- **Root** — Can this type be a root, which is a use case without a
+  parent? If you name the stereotypes that can be a root, every other
+  use case without a parent is an error. This finds use cases that
+  were never given a place in the tree.
+- **Stories** — Can this type have
+  [Stories](../story/index.md)? By default it can. Opt out for types
+  that only group other use cases.
 
 These constraints help maintain consistency and prevent structural
 errors in the Use Case Tree.
@@ -238,7 +246,7 @@ For each stereotype, document:
 Use Case Stereotypes work within the fundamental structure of the Use
 Case Tree:
 
-### is-part-of (Ownership)
+### partOf (Ownership)
 
 Stereotypes don't change the ownership relationship. A child use case
 is still **owned** by its parent, regardless of their stereotypes. The
@@ -249,11 +257,12 @@ relationships are valid.
 
 > A "Business Capability" (child) can only be part of a "Business
 > Capability Domain" (parent). This constraint is enforced by the
-> stereotypes, but the underlying relationship is still `is-part-of`.
+> stereotypes, but the underlying relationship is still `partOf`.
 
-### is-used-in (Reuse)
+### usedIn (Reuse)
 
-Stereotypes can define constraints on reuse relationships as well. For
+You can agree on rules for reuse relationships as well. The EKGF
+ontologies have no property for these, so state them yourself. For
 example, you might specify that a "Data Domain" can be used in any use
 case, but a "Business Capability" can only be used in other "Business
 Capability" use cases.
@@ -320,21 +329,46 @@ cases themselves. These are complementary categorizations:
 
 ### Validation
 
-Implement validation rules to enforce stereotype constraints:
+State the constraints as data, so that every tool applies the same
+rules. The EKGF
+[Use Case Ontology](https://github.com/EKGF/ekg-ontologies/blob/main/ekgf-use-case.ttl)
+and
+[Story Ontology](https://github.com/EKGF/ekg-ontologies/blob/main/ekgf-story.ttl)
+define a property for each constraint, and SHACL shapes that check it:
 
-```python
-def validate_parent_child_stereotypes(parent, child):
-    """
-    Validate that a child use case stereotype is allowed
-    under a parent use case stereotype.
-    """
-    allowed_children = STEREOTYPE_RULES[parent.stereotype]['allowed_children']
+| Property of the stereotype | Meaning |
+| --- | --- |
+| `use-case:allowedChildStereoType` | What can be a direct child |
+| `use-case:allowedParentStereoType` | What can be the parent |
+| `use-case:canBeRoot` | Whether it can be a root |
+| `story:canHaveStories` | Whether it can have Stories |
 
-    if child.stereotype not in allowed_children:
-        raise ValidationError(
-            f"A '{child.stereotype}' cannot be a child of '{parent.stereotype}'"
-        )
+For example:
+
+```turtle
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix use-case: <https://ekgf.org/ontology/use-case#> .
+@prefix story: <https://ekgf.org/ontology/story#> .
+@prefix ex: <https://example.org/> .
+
+ex:Enterprise a use-case:UseCaseStereoType ;
+    rdfs:label "Enterprise"@en ;
+    use-case:canBeRoot true .
+
+ex:CapabilityArea a use-case:UseCaseStereoType ;
+    rdfs:label "Capability Area"@en ;
+    use-case:allowedChildStereoType ex:CapabilityDomain ;
+    story:canHaveStories false .
+
+ex:CapabilityDomain a use-case:UseCaseStereoType ;
+    rdfs:label "Capability Domain"@en ;
+    use-case:allowedParentStereoType ex:CapabilityArea .
 ```
+
+A stereotype without a constraint is free: it can have any child, any
+parent and Stories. Roots work differently. As soon as one stereotype
+has `use-case:canBeRoot true`, every other use case without a parent
+is rejected, including one without a stereotype.
 
 ### Migration
 

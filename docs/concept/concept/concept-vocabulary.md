@@ -449,7 +449,7 @@ consistency across use cases_
           (read-only) access to ancestor Concept
           Vocabularies
         - This is not a stored relationship but derived
-          from the `:isPartOf` hierarchy of Use Cases
+          from the `partOf` hierarchy of Use Cases
 
     ### EKG ontology example
 

@@ -17,8 +17,8 @@ OutcomeRelationship "0..*" --> "1" UseCase : :useCase
 OutcomeRelationship --> Outcome : :targetOutcome
 
 ' Use Case Tree structure
-UseCase "0..*" --> "0..1" UseCase : :isPartOf
-UseCase "0..*" --> "0..*" UseCase : :isUsedIn
+UseCase "0..*" --* "0..1" UseCase : use-case:partOf
+UseCase "0..*" --> "0..*" UseCase : use-case:usedIn
 
 ' Stories reference outcomes as "why"
 Story --> Outcome : :contributesTo

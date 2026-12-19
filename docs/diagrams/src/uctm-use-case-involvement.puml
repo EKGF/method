@@ -1,0 +1,14 @@
+@startuml
+!include ../include/themes/light.puml
+top to bottom direction
+hide members
+
+class "Persona" as Persona [[/concept/persona/#ontology]]
+class "UseCase" as UseCase [[/concept/use-case/#ontology]]
+class "UseCaseInvolvement" as UseCaseInvolvement [[/concept/persona/use-case-involvement/#ontology]]
+
+' Links
+UseCaseInvolvement "0..*" --> "1" Persona : persona:involvedPersona
+UseCaseInvolvement "0..*" --> "1" UseCase : persona:useCase
+
+@enduml

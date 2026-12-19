@@ -13,7 +13,7 @@ class "StoryConceptRelationship" as StoryConceptRelationship [[/concept/concept/
 DataElementConcept "0..*" --> "0..*" ConceptSet : ekg-concept:inConceptSet
 
 ' Use Case owns concept sets
-UseCase "1" *-- "0..*" ConceptSet : use-case:ownsConceptSet
+UseCase "1" *-- "0..*" ConceptSet : ekg-concept:ownsConceptSet
 
 ' Stories use concepts
 Story "0..*" --> "1" StoryConceptRelationship : :storyConcept

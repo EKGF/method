@@ -86,7 +86,12 @@ of a Use Case and the Outcome it contributes to_
               rather than merely having one
 
     - **Owned by a Use Case**
-        - A Story is **part-of** a Use Case: the Use Case **owns** the Story.
+        - A Story is **part of exactly one** Use Case, which **owns**
+          the Story.
+        - When another Use Case needs the same Story, do not clone or
+          share the Story. Create a
+          [new Use Case](relationships.md#relationship-to-use-cases)
+          around it and reuse that.
         - If the owning Use Case is deleted, its Stories are deleted as well.
 
     - **Concept usage (relationship-object)**

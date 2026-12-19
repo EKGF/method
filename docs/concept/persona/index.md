@@ -323,6 +323,13 @@ or entities — involved in a Use Case, defined using business language_
         - Each Use Case can have **zero or one PersonaTaxonomy** that provides the scheme for
           Personas used in that Use Case.
 
+    - **Involvement in Use Cases**
+        - A Persona can be involved in **zero or more** Use Cases.
+        - Link them directly, or through a
+          **[Use Case Involvement](use-case-involvement.md)** when
+          something must be recorded about this Persona in this Use
+          Case, such as a security role.
+
     - **Participation in Stories (relationship-object)**
         - Stories reference Personas in the “Who” part.
         - Model the connection via a relationship-object if you need to capture context such as
