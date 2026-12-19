@@ -175,9 +175,9 @@ input values, and the expected result_
           **UUIDv4**.
 
     - **Belongs to exactly one Story**
-        - A Scenario must reference exactly one
-          [Story](index.md) via a `sbe:validates`
-          relationship, the inverse of `sbe:hasScenario`.
+        - A Scenario must belong to exactly one
+          [Story](index.md), which links to it via
+          `sbe:hasScenario`.
         - A Story can have **0..\*** Scenarios.
 
     - **Description**

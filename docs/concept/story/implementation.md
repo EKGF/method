@@ -163,10 +163,9 @@ in the Enterprise Knowledge Graph_
         - Prefer a random identifier such as **UUIDv4**.
 
     - **Implements exactly one Story**
-        - A Story Implementation must reference exactly one
-          [Story](index.md) via a
-          `story:implementationOf` relationship, the inverse
-          of `story:implementedBy`.
+        - A Story Implementation must belong to exactly one
+          [Story](index.md), which links to it via
+          `story:implementedBy`.
         - A Story can have **0..\*** Story Implementations.
 
     - **Name**

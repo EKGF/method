@@ -32,7 +32,7 @@ ConceptManifestation <|-- TechnicalManifestation
 ' Relationships
 UseCase "0..*" --> "0..1" UseCaseStereoType : use-case:hasStereoType
 Outcome "0..*" --> "0..1" OutcomeStereoType : outcome:stereotype
-UseCase "1" --> "0..*" OutcomeRelationship : outcome:outcomeLink
+OutcomeRelationship "0..*" --> "1" UseCase : outcome:useCase
 OutcomeRelationship "0..*" --> "1" Outcome : outcome:targetOutcome
 UseCase "1" *-- "0..*" ConceptSet : ekg-concept:ownsConceptSet
 DataElementConcept "0..*" --> "0..*" ConceptSet : ekg-concept:inConceptSet
