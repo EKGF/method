@@ -17,12 +17,10 @@ updates:
           - "minor"
           - "patch"
     commit-message:
-      prefix: "build(deps)"
+      prefix: "build"
       include: "scope"
     labels:
       - "dependencies"
-      - "npm"
-      - "automated"
 
   # Maintain GitHub Actions
   - package-ecosystem: "github-actions"
@@ -36,4 +34,4 @@ updates:
       include: "scope"
     labels:
       - "dependencies"
-      - "github-actions"
+      - "github_actions"
