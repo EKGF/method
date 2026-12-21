@@ -126,8 +126,8 @@ language, code, data, metadata or schemas_
           `urn:uuid:550e8400-e29b-41d4-a716-446655440000`
 
     - **Belongs to a Concept**
-        - A manifestation links to its `DataElementConcept` through
-          `ekg-concept:concept`, the inverse of `hasManifestation`.
+        - A `DataElementConcept` links to its manifestations through
+          `ekg-concept:hasManifestation`.
         - A Concept can have zero or more manifestations.
         - The same real-world token may appear as separate
           manifestations when two Concepts intentionally do not mean

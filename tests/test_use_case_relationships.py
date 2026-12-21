@@ -20,7 +20,6 @@ ONTOLOGY_TERMS = {
     "ekg-concept:inConceptSet",
     "ekg-concept:ownsConceptSet",
     "ekg-concept:preferredBusinessTerm",
-    "outcome:outcomeLink",
     "outcome:stereotype",
     "outcome:targetOutcome",
     "outcome:useCase",
@@ -59,6 +58,16 @@ def words(page: str) -> str:
 )
 def test_retired_relationship_names_are_gone(path: Path) -> None:
     assert not RETIRED.findall(path.read_text())
+
+
+@pytest.mark.parametrize("path", sorted(DOCS.rglob("*.md")), ids=lambda p: p.name)
+def test_ontology_links_have_one_direction(path: Path) -> None:
+    text = path.read_text()
+    assert not re.search(
+        r"outcome:outcomeLink|implementationOf|sbe:validates|concept:concept\b"
+        r"|the inverse of",
+        " ".join(text.split()),
+    )
 
 
 def test_diagram_links_are_ontology_terms_or_plain_words() -> None:
