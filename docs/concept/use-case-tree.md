@@ -33,9 +33,9 @@ organizes everything the enterprise does.
 At its core, the Use Case Tree breaks down strategic business
 capabilities into smaller, reusable building blocks called **use
 cases**. Strategic use cases such as
-"[Enterprise Risk Management](https://ekgf.org/catalog/use-case/risk-management/)"
-or "[Client 360](https://ekgf.org/catalog/use-case/client-360/)" are
-decomposed into smaller use cases that can be implemented
+"[Enterprise Risk Management](https://ekgf.org/catalog/uc/use-case/risk-management/)"
+or "[Client 360](https://ekgf.org/catalog/uc/business-capability-area/client-360/)"
+are decomposed into smaller use cases that can be implemented
 incrementally.
 
 Each use case in the tree acts as a **semantic package** — a module,

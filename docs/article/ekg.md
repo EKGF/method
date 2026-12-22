@@ -94,14 +94,14 @@ use cases.
 The most common and generic reasons for EKG are:
 
 - Achieve a whole new level---or league---of
-  _[strategic use cases](https://ekgf.org/catalog/use-case/strategic-use-cases/)_,
+  _[strategic use cases](https://ekgf.org/catalog/#strategic-use-cases)_,
   i.e. use cases that cannot be done (properly) today, improving:
   - Operational efficiency e.g. automation, cost containment,
     digitalisation & resiliency
   - Control & Oversight e.g. regulatory compliance & governance
     automation
   - Business Innovation e.g.
-    [Client 360](https://ekgf.org/catalog/use-case/client-360/),
+    [Client 360](https://ekgf.org/catalog/uc/business-capability-area/client-360/),
     improved customer experience & product/market insight
   - Organizational capability (no better wat to address "insoluble
     problems”)
