@@ -17,6 +17,13 @@ schema_type: Article
 This section contains in-depth articles on Enterprise Knowledge Graph
 concepts, architecture, and methodology.
 
+## What others say about the method
+
+- **[Why AI agents and organizations fail without shared context](missing-context-excess-process.md)**
+  — Marcel Fröhlich, Director Services at
+  [eccenca](https://eccenca.com/) and EKGF co-chair, on two failure
+  modes, and why every part of an ontology should answer to a use case
+
 ## Architecture
 
 - **[Distributed EKG Architecture](distributed-ekg.md)** — How an EKG
