@@ -36,6 +36,14 @@ of a Use Case and the Outcome it contributes to_
     system or an Agent. An Agent sees its Stories as the Tools it can
     use.
 
+    ## Story Stereotypes
+
+    A Story can have a [Story Stereotype](story-stereotype.md) that
+    says what it is mainly for: a **Query**, an **Update**, a
+    **Transformation Rule**, a **Validation Rule**, or a purpose that
+    your organization defines itself. It is optional, and it says
+    nothing about how the Story is implemented.
+
 === "Data & Tech Audience"
 
     "User Stories" start out as plain English sentences that,
@@ -116,6 +124,11 @@ of a Use Case and the Outcome it contributes to_
           [new Use Case](relationships.md#relationship-to-use-cases)
           around it and reuse that.
         - If the owning Use Case is deleted, its Stories are deleted as well.
+
+    - **Story stereotype (optional)**
+        - A Story can have **zero or one**
+          [Story Stereotype](story-stereotype.md), named
+          `hasStereoType`, that classifies its primary purpose.
 
     - **Concept usage (relationship-object)**
         - Model the relationship between a Story and a Concept as a **relationship-object**

@@ -1,0 +1,20 @@
+@startuml
+!include ../include/themes/light.puml
+top to bottom direction
+hide members
+
+class "Story" as Story [[/concept/story/#ontology]]
+class "StoryStereoType" as StoryStereoType [[/concept/story/story-stereotype/]]
+class "StoryImplementation" as StoryImplementation [[/concept/story/implementation/#ontology]]
+class "UseCase" as UseCase [[/concept/use-case/#ontology]]
+
+' Story has optional stereotype
+Story "0..*" --> "0..1" StoryStereoType : story:hasStereoType
+
+' Each story belongs to one use case
+Story "0..*" --* "1" UseCase : story:partOfUseCase
+
+' How the story is delivered, independent of its stereotype
+Story "1" --> "0..*" StoryImplementation : story:implementedBy
+
+@enduml

@@ -34,6 +34,7 @@ ONTOLOGY_TERMS = {
     "sbe:when",
     "story:contributesTo",
     "story:hasConceptUsage",
+    "story:hasStereoType",
     "story:implementedBy",
     "story:partOfUseCase",
     "story:playedBy",

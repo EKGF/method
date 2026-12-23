@@ -80,6 +80,8 @@ Graph:
   domain concepts that need to be understood and modeled
 - **[Workflows](../workflow.md)** — Stories are executed as
   steps within workflows
+- **[Story Stereotypes](story-stereotype.md)** — A Story can
+  have one stereotype that says what it is mainly for
 
 This integration ensures that Stories are not isolated
 requirements but part of a cohesive, semantic model of the

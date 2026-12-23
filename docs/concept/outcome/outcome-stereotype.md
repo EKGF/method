@@ -408,6 +408,12 @@ Goals, Objectives, KPIs, and Success Criteria_
     - An "Application" (Use Case Stereotype) might have "Success
       Criteria" and "Definitions of Done" (Outcome Stereotypes)
 
+    ## Relationship to Story Stereotypes
+
+    [Story Stereotypes](../story/story-stereotype.md) categorize what
+    a story is for, such as a query or a validation rule. Outcome
+    Stereotypes categorize the outcome that the story contributes to.
+
 === "Ontology"
 
     --8<-- "fragment/uctm-diagram-outcome-stereotype.md"
@@ -501,3 +507,5 @@ Goals, Objectives, KPIs, and Success Criteria_
 - [Use Case Stereotype](../use-case/use-case-stereotype.md) —
   Categorizing use cases
 - [Story](../story/index.md) — How stories deliver outcomes
+- [Story Stereotype](../story/story-stereotype.md) — Categorizing
+  stories
