@@ -23,5 +23,3 @@ _Continuously improve, deliver small increments frequently_
 ## Approach
 
 ## Outputs
-
-

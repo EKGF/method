@@ -57,7 +57,10 @@ service levels to support your mission-critical use cases.
 
 ## Audience
 
-TODO
+- Production Department and other operational teams
+- Members of the [EKG CoE](../../article/coe.md)
+- Owners of the upstream and downstream systems that connect to the
+  EKG
 
 ## Approach
 

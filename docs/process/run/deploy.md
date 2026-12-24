@@ -17,7 +17,8 @@ schema_type: "HowTo"
 # Deploy
 
 <!--summary-start-->
-_Fully automated deployments as Infrastructure-as-Code using Continuous Deployment principles_
+_Fully automated deployments as Infrastructure-as-Code using
+Continuous Deployment principles_
 <!--summary-end-->
 
 ## Audience

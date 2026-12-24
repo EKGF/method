@@ -35,6 +35,9 @@ jobs:
       - name: Install Markdown tools
         run: pnpm install --frozen-lockfile
 
+      - name: Lint the Markdown
+        run: pnpm lint:md
+
       - name: Test the content
         run: uv run --no-project --with pytest --with markdown --with rdflib python -m pytest tests
 

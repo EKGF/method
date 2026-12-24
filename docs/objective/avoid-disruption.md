@@ -44,7 +44,7 @@ It grows. More teams depend on it. More integrations. More data flows.
 
 Then it hits the wall.
 
-Not a technology wall—the technology could scale further. A *political*
+Not a technology wall—the technology could scale further. A _political_
 wall. Nobody dares change anything anymore because nobody can oversee
 the impact. Too many parties might be disrupted. Too many stakeholders
 to consult. Too many approval processes.
@@ -68,7 +68,7 @@ that helps one team can blindside another:
 - "Improved" API response breaks an integration nobody told you about
 
 This happens to every large system. Every knowledge graph project. Every
-enterprise platform. It *always* goes like this.
+enterprise platform. It _always_ goes like this.
 
 Unless you organize it properly.
 
@@ -108,7 +108,7 @@ continuous deployment setup. No surprises in production. When you change
 something, you know immediately what breaks—and you know before it reaches
 anyone.
 
-This isn't just technical scalability. It's *organizational* scalability.
+This isn't just technical scalability. It's _organizational_ scalability.
 The Use Case Tree method is designed for infinite scale—not by ignoring
 the political and governance challenges, but by making them visible and
 manageable.

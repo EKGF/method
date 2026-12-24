@@ -125,10 +125,12 @@ organizational structures, roles and responsibilities, policies,
 agreements and other aspects of ensuring and monitoring
 interoperability at national and EU levels.”_
 
+<!-- markdownlint-disable MD013 -->
 <figure markdown>
   ![interoperability governance](../assets/interoperability-governance.png){ width="700" }
   <figcaption>Fig 1: Interoperability Governance</figcaption>
 </figure>
+<!-- markdownlint-enable MD013 -->
 
 ### Legal interoperability
 
@@ -181,8 +183,8 @@ interoperability at multiple layers:
   different parts of the organization align processes and expectations
 - **Technical interoperability** — Standard interfaces and data products
   enable system integration
-- **Legal interoperability** — Compliance capabilities built into the EKG
-  help navigate regulatory requirements
+- **Legal interoperability** — Compliance capabilities built into the
+  EKG help navigate regulatory requirements
 
 The result: silos that actually work together. Not through mandate, but
 through shared semantic infrastructure.

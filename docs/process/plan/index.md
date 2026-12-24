@@ -27,18 +27,28 @@ schema_type: "HowTo"
 
 [//]: # (??? note "Rationale")
 
-In most large organizations, there are many ways to justify a migration to a more data-centric and less
-siloed operation. There are countless use cases where a more data-centric and "holistic" approach could
-be extremely beneficial. Starting with EKG requires planning and preparation. Think big, start small. 
-Start with the right use case, the right business case, the right team, prepare for success.
-Establishing an EKG can be seen as a journey, it's generally not something that can be done in "three
-months", even though---with the right amount of planning and preparation---the first use case that can
-be delivered can be done in such a short time-frame, it should fit in a larger vision and strategy. Proper
+In most large organizations, there are many ways to justify a
+migration to a more data-centric and less
+siloed operation. There are countless use cases where a more
+data-centric and "holistic" approach could
+be extremely beneficial. Starting with EKG requires planning and
+preparation. Think big, start small.
+Start with the right use case, the right business case, the right
+team, prepare for success.
+Establishing an EKG can be seen as a journey, it's generally not
+something that can be done in "three
+months", even though---with the right amount of planning and
+preparation---the first use case that can
+be delivered can be done in such a short time-frame, it should fit in
+a larger vision and strategy. Proper
 expectation management is key.
 
-Since EKG brings in many new "paradigms", it is crucial to have proper expectation management in place,
-all relevant stakeholders in the given scope need to understand what it is that you're trying to achieve,
-what the longer-term vision behind it is, agree on that vision, whereby the first use cases need to be
+Since EKG brings in many new "paradigms", it is crucial to have proper
+expectation management in place,
+all relevant stakeholders in the given scope need to understand what
+it is that you're trying to achieve,
+what the longer-term vision behind it is, agree on that vision,
+whereby the first use cases need to be
 very convincing and need to be delivered successfully.
 
 That's what this method is for. See also all other [objectives](../../objective/index.md).
@@ -47,7 +57,7 @@ That's what this method is for. See also all other [objectives](../../objective/
 
 <div class="grid cards" markdown>
 
-- :material-cached:{ .lg } __[Envision](envision.md)__
+- :material-cached:{ .lg } **[Envision](envision.md)**
 
     - shared EKG vision
     - why EKG is critical for long-term business health
@@ -55,7 +65,7 @@ That's what this method is for. See also all other [objectives](../../objective/
 
     [:octicons-arrow-right-24: Learn more](envision.md)
 
-- :material-cached:{ .lg } __[Discover](discover.md)__
+- :material-cached:{ .lg } **[Discover](discover.md)**
 
     - strategic use cases
     - initial use case tree
@@ -64,7 +74,7 @@ That's what this method is for. See also all other [objectives](../../objective/
 
     [:octicons-arrow-right-24: Learn more](discover.md)
 
-- :material-cached:{ .lg } __[Assess](assess.md)__
+- :material-cached:{ .lg } **[Assess](assess.md)**
 
     - current state
     - required next state
@@ -73,15 +83,17 @@ That's what this method is for. See also all other [objectives](../../objective/
 
     [:octicons-arrow-right-24: Learn more](assess.md)
 
-- :material-cached:{ .lg } __[Train](train.md)__
+- :material-cached:{ .lg } **[Train](train.md)**
 
-    Get everyone involved up to speed with all the fundamentals around EKG,
-    the various new paradigms and especially how EKG requires a number of
+    Get everyone involved up to speed with all the fundamentals around
+    EKG,
+    the various new paradigms and especially how EKG requires a number
+    of
     new ways of looking at various topics.
-    
+
     [:octicons-arrow-right-24: Learn more](train.md)
 
-- :material-cached:{ .lg } __[Chart](chart.md)__
+- :material-cached:{ .lg } **[Chart](chart.md)**
 
     - viable roadmap
     - business case

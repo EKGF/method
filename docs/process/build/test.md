@@ -25,5 +25,3 @@ _Add test scenarios, deliver full coverage_
 ## Approach
 
 ## Outputs
-
-
