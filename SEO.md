@@ -11,10 +11,12 @@ Based on Google Search Console data (16 months):
 
 ## Root Causes
 
-1. **Poor title optimization** - Titles like "A: Interoperability" aren't search-friendly
+1. **Poor title optimization** - Titles like "A: Interoperability"
+   aren't search-friendly
 2. **Missing freshness signals** - No `date_published` fields
 3. **Weak internal linking** - Limited "related content" sections
-4. **Low click-through potential** - Descriptions may not be compelling enough
+4. **Low click-through potential** - Descriptions may not be
+   compelling enough
 5. **Niche/technical content** - May not match broader search intent
 6. **Limited backlinks** - External sites likely not linking to content
 
@@ -27,7 +29,8 @@ Based on Google Search Console data (16 months):
 
 **Examples to fix**:
 
-- `objective/interoperability.md`: "A: Interoperability" → "Enterprise Interoperability with Knowledge Graphs"
+- `objective/interoperability.md`: "A: Interoperability" → "Enterprise
+  Interoperability with Knowledge Graphs"
 - Other objective pages with "A:", "B:", etc. prefixes
 
 ### 2. Add Date Published Fields (HIGH PRIORITY)
@@ -42,7 +45,9 @@ date_published: "2022-06-23"  # Use actual publication date
 ### 3. Improve Descriptions (MEDIUM PRIORITY)
 
 **Current**: "Enable interoperability across the enterprise..."
-**Better**: "Learn how to achieve enterprise-wide interoperability using the Use Case Tree Method. Practical guide to semantic standards and data integration."
+**Better**: "Learn how to achieve enterprise-wide interoperability
+using the Use Case Tree Method. Practical guide to semantic standards
+and data integration."
 
 **Guidelines**:
 
@@ -69,7 +74,7 @@ date_published: "2022-06-23"  # Use actual publication date
 ### 5. Optimize for Search Intent (MEDIUM PRIORITY)
 
 **Problem**: Content may be too technical/niche
-**Solution**: 
+**Solution**:
 
 - Add "What is..." sections for key concepts
 - Include "How to..." sections for processes
@@ -78,7 +83,7 @@ date_published: "2022-06-23"  # Use actual publication date
 ### 6. Internal Linking Strategy (HIGH PRIORITY)
 
 **Current**: Some internal links exist but not systematic
-**Action**: 
+**Action**:
 
 - Add 3-5 internal links per page
 - Link from high-traffic pages to important content
@@ -86,7 +91,7 @@ date_published: "2022-06-23"  # Use actual publication date
 
 ### 7. Content Freshness (MEDIUM PRIORITY)
 
-**Action**: 
+**Action**:
 
 - Add `date_modified` when content is updated
 - Consider a "Last updated" indicator
@@ -154,13 +159,16 @@ date_published: "2022-06-23"  # Use actual publication date
 ✅ Added date_published to all objective pages
 ✅ Improved homepage description to be more action-oriented
 ✅ Added date_published to `vocab/ekg.md`
-✅ Added related content sections to interoperability, composable-business, and ekg pages
+✅ Added related content sections to interoperability,
+composable-business, and ekg pages
 
 ## Easy Wins Completed ✅
 
-1. ✅ **Fixed all objective page titles** - All 13 pages now have search-friendly titles
+1. ✅ **Fixed all objective page titles** - All 13 pages now have
+   search-friendly titles
 2. ✅ **Improved homepage description** - More action-oriented and keyword-rich
-3. ✅ **Added date_published** - Added to all objective pages and key vocab pages
+3. ✅ **Added date_published** - Added to all objective pages and key
+   vocab pages
 
 ## Next Easy Wins (Do These Next)
 
@@ -182,4 +190,3 @@ date_published: "2022-06-23"  # Use actual publication date
    - Make them start with "Learn" or "Discover"
    - Ensure 150-160 characters
    - Make them more compelling
-

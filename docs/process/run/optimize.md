@@ -42,7 +42,11 @@ continuous basis.
 
 ## Audience
 
-TODO
+- Product owners and use case owners
+- Members of the [EKG CoE](../../article/coe.md)
+- Owners of the upstream and downstream systems that connect to the
+  EKG
+- PMO department
 
 ## Approach
 

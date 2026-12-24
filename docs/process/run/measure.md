@@ -17,7 +17,8 @@ schema_type: "HowTo"
 # Measure
 
 <!--summary-start-->
-_Measure technical and business performance, availability, vulnerability, quality, business outcomes_
+_Measure technical and business performance, availability,
+vulnerability, quality, business outcomes_
 <!--summary-end-->
 
 ## Audience

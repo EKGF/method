@@ -17,7 +17,8 @@ schema_type: "HowTo"
 # Design
 
 <!--summary-start-->
-TODO
+_Design the EKG Platform and the use cases it supports, and plan
+clearly defined deliverables_
 <!--summary-end-->
 
 Of course, no one can just start building use cases on a technology
