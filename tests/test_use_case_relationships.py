@@ -9,17 +9,17 @@ ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 DIAGRAMS = DOCS / "diagrams" / "src"
 RETIRED = re.compile(
-    r"isPartOf|isUsedIn|is-part-of|is-used-in|use-case:ownsConceptSet|usecase:stereotype"
+    r"isPartOf|isUsedIn|is-part-of|is-used-in|use-case:ownsDataElementSet|usecase:stereotype"
 )
 
 # The EKGF ontology terms that the diagrams use. Check a term in
 # https://github.com/EKGF/ekg-ontologies before adding it.
 ONTOLOGY_TERMS = {
-    "ekg-concept:hasConcept",
-    "ekg-concept:hasManifestation",
-    "ekg-concept:inConceptSet",
-    "ekg-concept:ownsConceptSet",
-    "ekg-concept:preferredBusinessTerm",
+    "ekg-data-element:dataElement",
+    "ekg-data-element:manifestation",
+    "ekg-data-element:inDataElementSet",
+    "ekg-data-element:ownsDataElementSet",
+    "ekg-data-element:preferredBusinessTerm",
     "outcome:stereotype",
     "outcome:targetOutcome",
     "outcome:useCase",
@@ -33,7 +33,7 @@ ONTOLOGY_TERMS = {
     "sbe:then",
     "sbe:when",
     "story:contributesTo",
-    "story:hasConceptUsage",
+    "story:dataElementUsage",
     "story:hasStereoType",
     "story:implementedBy",
     "story:partOfUseCase",

@@ -8,8 +8,8 @@ class "UseCase" as UseCase [[/concept/use-case/#ontology]]
 class "Story" as Story [[/concept/story/#ontology]]
 class "Outcome" as Outcome [[/concept/outcome/#ontology]]
 class "OutcomeStereoType" as OutcomeStereoType [[/concept/outcome/outcome-stereotype/#ontology]]
-class "DataElementConcept" as DataElementConcept [[/concept/concept/#ontology]]
-class "StoryConceptUsage" as StoryConceptUsage [[/concept/concept/story-concept-usage/#ontology]]
+class "DataElement" as DataElement [[/concept/concept/#ontology]]
+class "StoryDataElementUsage" as StoryDataElementUsage [[/concept/concept/story-concept-usage/#ontology]]
 
 ' Other resources point to UseCase (typical KG modeling style)
 WorkflowDefinition "0..*" --* "1" UseCase : part of
@@ -26,8 +26,8 @@ Outcome "0..*" --> "0..1" OutcomeStereoType : outcome:stereotype
 
 ' Stories link to outcomes and concepts
 Story --> Outcome : story:contributesTo
-Story "1" *-- "0..*" StoryConceptUsage : story:hasConceptUsage
-StoryConceptUsage "0..*" --> "1" DataElementConcept : ekg-concept:hasConcept
+Story "1" *-- "0..*" StoryDataElementUsage : story:dataElementUsage
+StoryDataElementUsage "0..*" --> "1" DataElement : ekg-data-element:dataElement
 
 @enduml
 

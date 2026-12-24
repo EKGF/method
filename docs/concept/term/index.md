@@ -1,38 +1,38 @@
 ---
 description: >-
-  A business or technical expression of a Data Element Concept, such
+  A business or technical expression of a Data Element, such
   as a business term, code identifier, query variable, schema
   resource or shape.
 keywords:
-  - concept manifestation
+  - data element manifestation
   - manifestation
   - business term
   - technical manifestation
-  - concept term
+  - data element term
   - EKG method
   - enterprise knowledge graph
 schema_type: "Article"
 ---
 
-# Concept manifestation
+# Data Element manifestation
 
 <!--summary-start-->
 
-_A business or technical expression of a Data Element Concept in
+_A business or technical expression of a Data Element in
 language, code, data, metadata or schemas_
 
 <!--summary-end-->
 
 === "Business & Management Audience"
 
-    ## What is a concept manifestation?
+    ## What is a data element manifestation?
 
-    A **Concept Manifestation** is a visible form of a
-    [Data Element Concept](../concept/index.md), or Concept for short.
-    Concepts are about meaning. Manifestations are how that meaning
+    A **Data Element Manifestation** is a visible form of a
+    [Data Element](../concept/index.md).
+    Data Elements are about meaning. Manifestations are how that meaning
     shows up.
 
-    A Concept can have many manifestations:
+    A Data Element can have many manifestations:
 
     - business names, synonyms, and abbreviations
     - labels used in documentation or user interfaces
@@ -40,7 +40,7 @@ language, code, data, metadata or schemas_
     - API field names and parameter names
     - ontology terms and validation shapes
 
-    The same Concept can be reused across contexts. Its
+    The same Data Element can be reused across contexts. Its
     manifestations give that shared meaning observable forms in
     different languages and systems.
 
@@ -56,13 +56,13 @@ language, code, data, metadata or schemas_
       ontologies, shapes, APIs, and source repositories.
 
     Treat both as manifestations because both need to be linked back
-    to the Concept.
+    to the Data Element.
 
 === "Data & Tech Audience"
 
     ## Expressions of a shared meaning
 
-    A manifestation expresses a Concept in a particular form.
+    A manifestation expresses a Data Element in a particular form.
     It can be:
 
     - a preferred business phrase
@@ -74,8 +74,8 @@ language, code, data, metadata or schemas_
     - a SKOS concept or concept scheme
 
     This lets the Knowledge Graph connect human language and technical
-    artifacts back to the same Concept without putting schema-specific
-    claims directly on the Concept.
+    artifacts back to the same Data Element without putting
+    schema-specific claims directly on the Data Element.
 
     A `ManifestationOccurrence` records evidence that a manifestation
     appears at a particular source location. Several occurrences can
@@ -98,8 +98,9 @@ language, code, data, metadata or schemas_
 
     ## Preferred manifestation
 
-    Concepts do not need to carry their own display labels. Instead,
-    a Concept can point at a preferred Business Term. Technical roles
+    Data Elements do not need to carry their own display labels.
+    Instead, a Data Element can point at a preferred Business Term.
+    Technical roles
     can also have preferred manifestations, such as the preferred API
     parameter or preferred SPARQL placeholder.
 
@@ -116,7 +117,7 @@ language, code, data, metadata or schemas_
         minimal facts you can use to build your own ontology, schema,
         or graph model.
 
-    ### ConceptManifestation
+    ### DataElementManifestation
 
     - **Opaque universally unique identifier**
         - A manifestation should have an opaque, universally unique
@@ -125,12 +126,13 @@ language, code, data, metadata or schemas_
           a URI:
           `urn:uuid:550e8400-e29b-41d4-a716-446655440000`
 
-    - **Belongs to a Concept**
-        - A `DataElementConcept` links to its manifestations through
-          `ekg-concept:hasManifestation`.
-        - A Concept can have zero or more manifestations.
+    - **Belongs to a Data Element**
+        - A `DataElement` links to its manifestations through
+          `ekg-data-element:manifestation`.
+        - A Data Element can have zero or more manifestations.
         - The same real-world token may appear as separate
-          manifestations when two Concepts intentionally do not mean
+          manifestations when two Data Elements intentionally do not
+          mean
           the same thing.
 
     - **Manifestation kind**

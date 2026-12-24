@@ -3,33 +3,33 @@
 top to bottom direction
 hide members
 
-class "DataElementConcept" as DataElementConcept [[/concept/concept/#ontology]]
-class "ConceptManifestation" as ConceptManifestation [[/concept/term/#ontology]]
+class "DataElement" as DataElement [[/concept/concept/#ontology]]
+class "DataElementManifestation" as DataElementManifestation [[/concept/term/#ontology]]
 class "BusinessTerm" as BusinessTerm [[/concept/term/business-term/#ontology]]
 class "TechnicalManifestation" as TechnicalManifestation [[/concept/term/technical-term/#ontology]]
-class "ConceptSet" as ConceptSet [[/concept/concept/concept-vocabulary/#ontology]]
+class "DataElementSet" as DataElementSet [[/concept/concept/concept-vocabulary/#ontology]]
 class "UseCase" as UseCase [[/concept/use-case/#ontology]]
 class "Story" as Story [[/concept/story/#ontology]]
-class "StoryConceptUsage" as StoryConceptUsage [[/concept/concept/story-concept-usage/#ontology]]
+class "StoryDataElementUsage" as StoryDataElementUsage [[/concept/concept/story-concept-usage/#ontology]]
 
 ' Manifestation specializations
-ConceptManifestation <|-- BusinessTerm
-ConceptManifestation <|-- TechnicalManifestation
+DataElementManifestation <|-- BusinessTerm
+DataElementManifestation <|-- TechnicalManifestation
 
 ' Manifestations
-DataElementConcept "1" *-- "0..*" ConceptManifestation : ekg-concept:hasManifestation
-DataElementConcept "0..1" --> "1" BusinessTerm : ekg-concept:preferredBusinessTerm
+DataElement "1" *-- "0..*" DataElementManifestation : ekg-data-element:manifestation
+DataElement "0..1" --> "1" BusinessTerm : ekg-data-element:preferredBusinessTerm
 
 ' Vocabularies
-DataElementConcept "0..*" --> "0..*" ConceptSet : ekg-concept:inConceptSet
-UseCase "1" *-- "0..*" ConceptSet : ekg-concept:ownsConceptSet
+DataElement "0..*" --> "0..*" DataElementSet : ekg-data-element:inDataElementSet
+UseCase "1" *-- "0..*" DataElementSet : ekg-data-element:ownsDataElementSet
 
 ' Use Case Tree structure
 UseCase "0..*" --* "0..1" UseCase : use-case:partOf
 UseCase "0..*" --> "0..*" UseCase : use-case:usedIn
 
 ' Usage
-Story "1" *-- "0..*" StoryConceptUsage : story:hasConceptUsage
-StoryConceptUsage "0..*" --> "1" DataElementConcept : ekg-concept:hasConcept
+Story "1" *-- "0..*" StoryDataElementUsage : story:dataElementUsage
+StoryDataElementUsage "0..*" --> "1" DataElement : ekg-data-element:dataElement
 
 @enduml

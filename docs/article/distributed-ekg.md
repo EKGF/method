@@ -82,7 +82,7 @@ requirements to formal ontology axioms:
 ```text
 Use Case
     └── Story
-        └── Data Element Concept
+        └── Data Element
             └── Technical Manifestation
                 └── Ontology Axiom
 ```
@@ -93,19 +93,18 @@ Each level in this chain serves a purpose:
    context and requirements
 2. **[Story](../concept/story/index.md)** — Captures specific
    scenarios and user needs
-3. **[Data Element Concept](../concept/concept/index.md)** — A shared
+3. **[Data Element](../concept/concept/index.md)** — A shared
    meaning reused across business and technical manifestations;
-   called a Concept for short
 4. **[Technical Manifestation](../concept/term/technical-term.md)** —
    The manifestation in code, data, and metadata
 5. **Ontology Axiom** — The formal semantic definition in OWL or SHACL
 
 ### Why Context Matters
 
-Different use cases may use different manifestations of the same
-Concept. Sales and compliance can reuse a Customer Concept while
-selecting different shapes, query variables or business terms.
-Create a separate Concept where needed, such as when the intended
+Different use cases may use different manifestations of the same Data
+Element. Sales and compliance can reuse a Customer Data Element while
+selecting different shapes, query variables or business terms. Create
+a separate Data Element where needed, such as when the intended
 meaning differs. A change of context alone does not require one.
 
 This flexibility ensures that:
@@ -127,17 +126,18 @@ OWL ontologies. The tree may contain:
 - **Production use cases** — Fully implemented and operational
 
 This is one of the key reasons why the Use Case Tree Method
-introduces the idea of **[Concepts](../concept/concept/index.md) of
-the Use Case**.
+introduces the idea of
+**[Data Elements](../concept/concept/index.md) of the Use Case**.
 
-## Concepts as shared meanings
+## Data Elements as shared meanings
 
-[Concepts](../concept/concept/index.md) identify reusable meanings
-that connect [Stories](../concept/story/index.md) to business and
-technical manifestations. The latter can reference OWL ontology
-axioms or SHACL shapes. Several use cases can share the same Concept.
+[Data Elements](../concept/concept/index.md) identify reusable
+meanings that connect [Stories](../concept/story/index.md) to business
+and technical manifestations. The latter can reference OWL ontology
+axioms or SHACL shapes. Several use cases can share the same Data
+Element.
 
-### Why Concepts, Not Direct Ontology Mapping?
+### Why Data Elements, Not Direct Ontology Mapping?
 
 If use cases mapped directly to ontology axioms, we would face
 several problems:
@@ -158,20 +158,20 @@ several problems:
    transferring data to and from it, you need to know exactly what's
    what.
 
-By introducing Concepts as an intermediate layer:
+By introducing Data Elements as an intermediate layer:
 
 - **Business language is preserved** — Stakeholders recognize their
   terminology
 - **Mapping can be deferred** — Ontology integration happens when
   appropriate
-- **Reuse is encouraged** — Use cases share Concepts wherever their
+- **Reuse is encouraged** — Use cases share Data Elements wherever their
   meanings agree and select the manifestations they need
-- **Evolution is supported** — Concepts can be refined as
+- **Evolution is supported** — Data Elements can be refined as
   understanding grows
 
 ### Context-Specific Operations
 
-Concepts provide the information needed to perform various
+Data Elements provide the information needed to perform various
 **context-specific operations** for each use case:
 
 - **Inbound mapping** — Transform data from source systems into EKG
@@ -179,7 +179,7 @@ Concepts provide the information needed to perform various
 - **Outbound mapping** — Transform EKG data into formats required by
   consuming systems
 - **Semantic alignment** — Ensure that different representations of
-  the same concept are understood as equivalent
+  the same data element are understood as equivalent
 - **Validation** — Apply context-appropriate validation rules that
   may differ from use case to use case
 - **KPI measurement** — Track performance metrics relevant to each
@@ -188,15 +188,15 @@ Concepts provide the information needed to perform various
   policies appropriate to each context
 
 All these operations are context-specific, defined by the use case
-that needs them. A concept like "Customer" may have different
+that needs them. A data element like "Customer" may have different
 validation rules, different KPIs, and different security constraints
 depending on whether it appears in a sales, compliance, or marketing
 use case.
 
 ### Context-Specific Testing
 
-Stories and their Concepts also drive **context-specific test
-scenarios**. Even when multiple use cases map their concepts to the
+Stories and their Data Elements also drive **context-specific test
+scenarios**. Even when multiple use cases map their data elements to the
 same generic ontology, each use case maintains its own test scenarios
 that validate the ontology from its particular angle.
 
@@ -251,8 +251,8 @@ The distributed, context-specific approach enables:
 
 - [Enterprise Knowledge Graph](ekg.md) — What an EKG is
 - [Ontology](../concept/ontology.md) — Formal specification of
-  concepts
-- [Data Element Concept](../concept/concept/index.md) — Reusable
+  data elements
+- [Data Element](../concept/concept/index.md) — Reusable
   meaning across business and technical manifestations
 - [Use Case](../concept/use-case/index.md) — Business capabilities in
   the EKG

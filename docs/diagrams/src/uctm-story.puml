@@ -8,19 +8,19 @@ class "UseCase" as UseCase [[/concept/use-case/#ontology]]
 class "Persona" as Persona [[/concept/persona/#ontology]]
 class "Outcome" as Outcome [[/concept/outcome/#ontology]]
 class "OutcomeStereoType" as OutcomeStereoType [[/concept/outcome/outcome-stereotype/#ontology]]
-class "DataElementConcept" as DataElementConcept [[/concept/concept/#ontology]]
-class "ConceptSet" as ConceptSet [[/concept/concept/concept-vocabulary/#ontology]]
-class "ConceptManifestation" as ConceptManifestation [[/concept/term/#ontology]]
+class "DataElement" as DataElement [[/concept/concept/#ontology]]
+class "DataElementSet" as DataElementSet [[/concept/concept/concept-vocabulary/#ontology]]
+class "DataElementManifestation" as DataElementManifestation [[/concept/term/#ontology]]
 class "BusinessTerm" as BusinessTerm [[/concept/term/business-term/#ontology]]
 class "TechnicalManifestation" as TechnicalManifestation [[/concept/term/technical-term/#ontology]]
 class "WorkflowDefinition" as WorkflowDefinition [[/concept/workflow/#ontology]]
-class "StoryConceptUsage" as StoryConceptUsage [[/concept/concept/story-concept-usage/#ontology]]
+class "StoryDataElementUsage" as StoryDataElementUsage [[/concept/concept/story-concept-usage/#ontology]]
 class "StoryImplementation" as StoryImplementation [[/concept/story/implementation/#ontology]]
 class "Scenario" as Scenario [[/concept/story/test-scenarios/#ontology]]
 
 ' Manifestation specializations
-ConceptManifestation <|-- BusinessTerm
-ConceptManifestation <|-- TechnicalManifestation
+DataElementManifestation <|-- BusinessTerm
+DataElementManifestation <|-- TechnicalManifestation
 
 ' Other resources point to UseCase (typical KG modeling style)
 Story "0..*" --* "1" UseCase : story:partOfUseCase
@@ -37,14 +37,14 @@ Story --> Persona : story:playedBy
 Story --> Outcome : story:contributesTo
 
 ' Concept set ownership
-UseCase "1" *-- "0..*" ConceptSet : ekg-concept:ownsConceptSet
-DataElementConcept "0..*" --> "0..*" ConceptSet : ekg-concept:inConceptSet
+UseCase "1" *-- "0..*" DataElementSet : ekg-data-element:ownsDataElementSet
+DataElement "0..*" --> "0..*" DataElementSet : ekg-data-element:inDataElementSet
 
 ' Shared meaning used by stories
-Story "1" *-- "0..*" StoryConceptUsage : story:hasConceptUsage
-StoryConceptUsage "0..*" --> "1" DataElementConcept : ekg-concept:hasConcept
-DataElementConcept "1" *-- "0..*" ConceptManifestation : ekg-concept:hasManifestation
-DataElementConcept "0..1" --> "1" BusinessTerm : ekg-concept:preferredBusinessTerm
+Story "1" *-- "0..*" StoryDataElementUsage : story:dataElementUsage
+StoryDataElementUsage "0..*" --> "1" DataElement : ekg-data-element:dataElement
+DataElement "1" *-- "0..*" DataElementManifestation : ekg-data-element:manifestation
+DataElement "0..1" --> "1" BusinessTerm : ekg-data-element:preferredBusinessTerm
 
 ' Implementation
 Story "1" --> "0..*" StoryImplementation : story:implementedBy
