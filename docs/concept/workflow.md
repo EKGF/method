@@ -367,7 +367,7 @@ Stories within a Use Case to achieve desired business Outcomes_
         - Model Steps as relationship-objects so you can capture ordering and execution semantics
           (sequence, branching/conditions, parallelism, retries, etc.).
 
-    - **Outcomes and concepts**
+    - **Outcomes and data elements**
         - Workflows are executed to achieve Outcomes (directly or via the Stories they orchestrate).
-        - Workflows use Concepts through the Use Case’s Concept Vocabularies and the Stories in
-          their steps.
+        - Workflows use Data Elements through the Use Case’s Data
+          Element Vocabularies and the Stories in their steps.

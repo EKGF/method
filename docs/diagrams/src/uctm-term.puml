@@ -3,24 +3,24 @@
 top to bottom direction
 hide members
 
-class "ConceptManifestation" as ConceptManifestation [[/concept/term/#ontology]]
+class "DataElementManifestation" as DataElementManifestation [[/concept/term/#ontology]]
 class "BusinessTerm" as BusinessTerm [[/concept/term/business-term/#ontology]]
 class "TechnicalManifestation" as TechnicalManifestation [[/concept/term/technical-term/#ontology]]
-class "DataElementConcept" as DataElementConcept [[/concept/concept/#ontology]]
-class "ConceptSet" as ConceptSet [[/concept/concept/concept-vocabulary/#ontology]]
+class "DataElement" as DataElement [[/concept/concept/#ontology]]
+class "DataElementSet" as DataElementSet [[/concept/concept/concept-vocabulary/#ontology]]
 class "UseCase" as UseCase [[/concept/use-case/#ontology]]
 
 ' Manifestation specializations
-ConceptManifestation <|-- BusinessTerm
-ConceptManifestation <|-- TechnicalManifestation
+DataElementManifestation <|-- BusinessTerm
+DataElementManifestation <|-- TechnicalManifestation
 
 ' Ownership
-DataElementConcept "1" *-- "0..*" ConceptManifestation : ekg-concept:hasManifestation
-DataElementConcept "0..1" --> "1" BusinessTerm : ekg-concept:preferredBusinessTerm
+DataElement "1" *-- "0..*" DataElementManifestation : ekg-data-element:manifestation
+DataElement "0..1" --> "1" BusinessTerm : ekg-data-element:preferredBusinessTerm
 
 ' Shared concepts are grouped into sets used by use cases
-DataElementConcept "0..*" --> "0..*" ConceptSet : ekg-concept:inConceptSet
-UseCase "1" *-- "0..*" ConceptSet : ekg-concept:ownsConceptSet
+DataElement "0..*" --> "0..*" DataElementSet : ekg-data-element:inDataElementSet
+UseCase "1" *-- "0..*" DataElementSet : ekg-data-element:ownsDataElementSet
 
 ' Use Case Tree structure
 UseCase "0..*" --* "0..1" UseCase : use-case:partOf

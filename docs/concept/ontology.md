@@ -148,17 +148,17 @@ supply (Data Products) in the data economy_
     - **Interoperability** — Different systems can share and reuse
       ontology definitions
 
-    ## Relationship to Concepts
+    ## Relationship to Data Elements
 
-    [Data Element Concepts](concept/index.md), called Concepts for
-    short, identify reusable meanings across business language and
+    [Data Elements](concept/index.md) identify reusable meanings across
+    business language and
     ontologies:
 
     - **Business language** — Business Term manifestations express
       the meanings in the language that the business uses
-    - **Ontology mapping** — Technical Manifestations link Concepts
+    - **Ontology mapping** — Technical Manifestations link Data Elements
       to ontology classes, properties and shapes
-    - **Multiple mappings** — A single concept can map to multiple
+    - **Multiple mappings** — A single data element can map to multiple
       ontologies, enabling integration across different standards
 
     This dual nature allows the EKG to address "the business" with

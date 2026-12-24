@@ -3,14 +3,14 @@
 top to bottom direction
 hide members
 
-class "ConceptManifestation" as ConceptManifestation [[/concept/term/#ontology]]
+class "DataElementManifestation" as DataElementManifestation [[/concept/term/#ontology]]
 class "BusinessTerm" as BusinessTerm [[/concept/term/business-term/#ontology]]
-class "DataElementConcept" as DataElementConcept [[/concept/concept/#ontology]]
+class "DataElement" as DataElement [[/concept/concept/#ontology]]
 
 ' Inheritance
-ConceptManifestation <|-- BusinessTerm
+DataElementManifestation <|-- BusinessTerm
 
 ' Ownership
-DataElementConcept "1" *-- "0..*" BusinessTerm : ekg-concept:hasManifestation
+DataElement "1" *-- "0..*" BusinessTerm : ekg-data-element:manifestation
 
 @enduml

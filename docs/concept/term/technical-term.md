@@ -1,6 +1,6 @@
 ---
 description: >-
-  A machine-facing Concept Manifestation in code, data, metadata,
+  A machine-facing Data Element Manifestation in code, data, metadata,
   queries, ontologies, shapes, taxonomies, APIs, or source
   repositories.
 keywords:
@@ -18,7 +18,7 @@ schema_type: "Article"
 <!--summary-start-->
 
 <!-- markdownlint-disable MD036 -->
-_A machine-facing Concept Manifestation in code, data, metadata,
+_A machine-facing Data Element Manifestation in code, data, metadata,
 queries, ontologies, shapes, taxonomies, APIs, or source repositories_
 <!-- markdownlint-enable MD036 -->
 
@@ -28,22 +28,23 @@ queries, ontologies, shapes, taxonomies, APIs, or source repositories_
 
     ## What is a technical manifestation?
 
-    A **Technical Manifestation** is how a
-    [Data Element Concept](../concept/index.md), or Concept for
-    short, appears in the digital landscape:
+    A **Technical Manifestation** is how a [Data
+    Element](../concept/index.md) appears in the digital landscape:
     code, databases, APIs, statements, ontologies, shapes, and source
     repositories.
 
     Business Terms focus on how people talk. Technical Manifestations
-    focus on how systems speak. Linking both to the same Concept gives
+    focus on how systems speak. Linking both to the same Data Element
+    gives
     traceability from business language to concrete implementation
     details.
 
     ## Why it matters
 
     - **Automated discovery**: repositories can be scanned for where
-      Concepts appear.
-    - **Impact analysis**: a Concept change can be traced to affected
+      Data Elements appear.
+    - **Impact analysis**: a Data Element change can be traced to
+      affected
       code, queries, columns, shapes, and ontology terms.
     - **Transparency**: business meaning is linked to the exact
       technical surfaces that implement it.
@@ -61,7 +62,7 @@ queries, ontologies, shapes, taxonomies, APIs, or source repositories_
     - API parameters and JSON field names
     - OWL classes, properties, individuals, and axioms
     - SHACL node shapes and property shapes
-    - SKOS concepts and concept schemes
+    - SKOS concepts and data element schemes
 
     ## Automated discovery
 
@@ -72,13 +73,13 @@ queries, ontologies, shapes, taxonomies, APIs, or source repositories_
 
     ## Semantic and validation artifacts
 
-    OWL and SHACL bindings are Technical Manifestations too. A Concept
-    should not directly say that it represents `hospital:Patient`.
-    Instead, it links to an `OWLClassManifestation` whose
-    `manifestationResource` is `hospital:Patient`.
+    OWL and SHACL bindings are Technical Manifestations too. A Data
+    Element should not directly say that it represents
+    `hospital:Patient`. Instead, it links to an `OWLClassManifestation`
+    whose `manifestationResource` is `hospital:Patient`.
 
     This separates the shared meaning from its representations and
-    lets one Concept have multiple ontology, shape, taxonomy, query
+    lets one Data Element have multiple ontology, shape, taxonomy, query
     and code manifestations across use cases and systems.
 
 === "Ontology"
@@ -96,7 +97,7 @@ queries, ontologies, shapes, taxonomies, APIs, or source repositories_
 
     ### TechnicalManifestation
 
-    - **Subclass of ConceptManifestation**
+    - **Subclass of DataElementManifestation**
         - All manifestation facts apply here.
     - **Literal value**
         - Use the exact token for variables, columns, identifiers,

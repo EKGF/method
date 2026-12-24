@@ -3,20 +3,20 @@
 top to bottom direction
 hide members
 
-class "DataElementConcept" as DataElementConcept [[/concept/concept/#ontology]]
-class "ConceptSet" as ConceptSet [[/concept/concept/concept-vocabulary/#ontology]]
+class "DataElement" as DataElement [[/concept/concept/#ontology]]
+class "DataElementSet" as DataElementSet [[/concept/concept/concept-vocabulary/#ontology]]
 class "UseCase" as UseCase [[/concept/use-case/#ontology]]
 class "Story" as Story [[/concept/story/#ontology]]
-class "StoryConceptUsage" as StoryConceptUsage [[/concept/concept/story-concept-usage/#ontology]]
+class "StoryDataElementUsage" as StoryDataElementUsage [[/concept/concept/story-concept-usage/#ontology]]
 
 ' Membership in concept sets
-DataElementConcept "0..*" --> "0..*" ConceptSet : ekg-concept:inConceptSet
+DataElement "0..*" --> "0..*" DataElementSet : ekg-data-element:inDataElementSet
 
 ' Use Case owns concept sets
-UseCase "1" *-- "0..*" ConceptSet : ekg-concept:ownsConceptSet
+UseCase "1" *-- "0..*" DataElementSet : ekg-data-element:ownsDataElementSet
 
 ' Stories use concepts
-Story "1" *-- "0..*" StoryConceptUsage : story:hasConceptUsage
-StoryConceptUsage "0..*" --> "1" DataElementConcept : ekg-concept:hasConcept
+Story "1" *-- "0..*" StoryDataElementUsage : story:dataElementUsage
+StoryDataElementUsage "0..*" --> "1" DataElement : ekg-data-element:dataElement
 
 @enduml
