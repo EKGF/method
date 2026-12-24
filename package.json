@@ -2,7 +2,7 @@
   "scripts": {
     "prepare": "husky",
     "lint": "pnpm run lint:md",
-    "lint:md": "markdownlint '**/*.md' --ignore node_modules --ignore .husky --ignore site --ignore LICENSE"
+    "lint:md": "markdownlint '**/*.md' --ignore node_modules --ignore .husky --ignore LICENSE"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",
