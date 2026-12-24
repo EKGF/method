@@ -3,6 +3,7 @@ nav:
   - index.md
   - What is a story?: what-is-a-story.md
   - Story structure: story-structure.md
+  - Story stereotype: story-stereotype.md
   - Why stories matter: why-stories-matter.md
   - Test scenarios: test-scenarios.md
   - Continuous testing: continuous-testing.md

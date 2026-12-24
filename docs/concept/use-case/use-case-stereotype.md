@@ -289,6 +289,12 @@ Both types of stereotypes can be used together. A "Business Capability
 Area" (Use Case Stereotype) might have "Goals" and "KPIs" (Outcome
 Stereotypes) associated with it.
 
+### Use Case Stereotype vs. Story Stereotype
+
+A [Story Stereotype](../story/story-stereotype.md) categorizes a
+single Story by its primary purpose, such as Query or Validation Rule.
+A Use Case Stereotype categorizes the Use Case that owns the Story.
+
 ### Use Case Stereotype vs. Persona Type
 
 A [Persona Hierarchy](../persona/persona-hierarchy.md) categorizes "who"
@@ -398,5 +404,7 @@ Ensure your Use Case Tree management tools support:
 - [Use Case Tree](../use-case-tree.md) — How use cases are organized
 - [Outcome Stereotype](../outcome/outcome-stereotype.md) —
   Categorizing outcomes
+- [Story Stereotype](../story/story-stereotype.md) — Categorizing
+  stories
 - [Persona Hierarchy](../persona/persona-hierarchy.md) — Organizing
   personas
