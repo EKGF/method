@@ -250,10 +250,10 @@ or entities — involved in a Use Case, defined using business language_
     Each Story specifies:
 
     - **Who** — The Persona (e.g., "As an Auditor...")
-    - **What** — The action or need (e.g., "...I need to get a
-      list of all current board members...")
+    - **What** — The action (e.g., "...I want to list the current
+      board members of a legal entity...")
     - **Why** — The business outcome (e.g., "...so that I can
-      Verify Stakeholders")
+      achieve Regulatory Compliance")
 
     This structure links Personas to business requirements in a
     clear, testable way.

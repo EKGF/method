@@ -75,7 +75,9 @@ Graph:
   of exactly one Use Case and defines part of its functional
   requirements
 - **[Outcomes](../outcome/index.md)** — The "why" part of a
-  Story links to business outcomes
+  Story is always an Outcome of its Use Case, or of a Use Case
+  above that one. See
+  [the sentence of a Story](story-structure.md#the-sentence-follows-from-the-facts)
 - **[Concepts](../concept/index.md)** — Stories reference
   domain concepts that need to be understood and modeled
 - **[Workflows](../workflow.md)** — Stories are executed as

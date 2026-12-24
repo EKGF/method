@@ -388,7 +388,9 @@ Goals, Objectives, KPIs, and Success Criteria_
     - **Key Results** — What measurable impact should this story have?
 
     Stories always include an outcome in their structure: "As a
-    [persona], I want to [action], so that [outcome]." The stereotype
+    [persona], I want to [action], so that I can achieve [outcome]."
+    That outcome belongs to the Use Case of the Story, or to a Use Case
+    above it. The stereotype
     clarifies the nature of that outcome.
 
     ## Relationship to Use Case Stereotypes
