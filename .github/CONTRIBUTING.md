@@ -8,7 +8,7 @@ Graph Forum (EKGF) projects!
 ### Prerequisites
 
 - GraphArch and PlantUML (see the [build instructions](../README.md))
-- Node.js (for dev tools)
+- Node.js and pnpm (for dev tools)
 - Git
 
 ### Setup
@@ -19,7 +19,7 @@ git clone <repo-url>
 cd <repo-name>
 
 # Install Node.js dev tools (commitlint, husky, markdownlint)
-npm install
+pnpm install
 ```
 
 ## Development Workflow
