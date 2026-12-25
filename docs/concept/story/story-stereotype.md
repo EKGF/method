@@ -63,22 +63,22 @@ The EKGF [Story Ontology][story-ontology] defines four stereotypes.
 
 The Story retrieves or presents information.
 
-> _As a Librarian, I need to see which books are overdue, so that I
-> can remind the borrowers_
+> _As a Librarian, I want to see which books are overdue, so that I
+> can achieve Operational Efficiency_
 
 ### Update
 
 The Story applies a change to data that someone explicitly asked for.
 
-> _As a Member, I need to change my postal address, so that my letters
-> reach me_
+> _As a Member, I want to change my postal address, so that I can
+> achieve Customer Satisfaction_
 
 ### Transformation Rule
 
 The Story derives or transforms data according to a rule.
 
-> _As a Billing Clerk, I need the total of each order to be calculated
-> from its order lines, so that I can send a correct invoice_
+> _As a Billing Clerk, I want to calculate the total of each order
+> from its order lines, so that I can achieve Customer Trust_
 
 This Story also has to retrieve the order lines, but that is not its
 primary purpose. It is a Transformation Rule, not a Query.
@@ -88,8 +88,8 @@ primary purpose. It is a Transformation Rule, not a Query.
 The Story assesses data against requirements, and reports whether the
 data conforms or what is wrong with it.
 
-> _As a Data Steward, I need to know which suppliers have no valid
-> country code, so that I can have them corrected_
+> _As a Data Steward, I want to find the suppliers without a valid
+> country code, so that I can achieve Regulatory Compliance_
 
 ## Defining Your Own
 

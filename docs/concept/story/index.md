@@ -61,7 +61,7 @@ of a Use Case and the Outcome it contributes to_
     | Tool | Story |
     | --- | --- |
     | Name | The slug, such as `score-application` |
-    | Description | The definition, and the Outcome it contributes to |
+    | Description | [The sentence of the Story](story-structure.md#the-sentence-follows-from-the-facts), and its comment if it has one |
     | Parameters | The Input Concepts |
     | Result | The Output Concepts |
     | Who may use it | The Persona that plays the Story |
@@ -95,14 +95,17 @@ of a Use Case and the Outcome it contributes to_
           `urn:uuid:550e8400-e29b-41d4-a716-446655440000`
 
     - **Business-friendly name**
-        - A Story should have a concise, human-readable name.
+        - A Story must have a concise, human-readable name that
+          starts with a verb and reads well after "I want to".
 
     - **Slug**
         - A Story should have a kebab-cased slug that is unique at least within the organization.
         - Example: `assess-risk-position`, `verify-stakeholders`
 
-    - **Business-focused definition**
-        - A Story must have a plain-language definition of what the user needs.
+    - **Comment (optional)**
+        - A Story can have a comment with what its sentence does not
+          say. The comment is not the description of the Story: that
+          follows from its Persona, its name and its Outcome.
 
     - **Structured statement (who / what / why)**
         - A Story should capture:
@@ -114,7 +117,8 @@ of a Use Case and the Outcome it contributes to_
             - **What**: the capability/action needed
             - **Why**: a reference to an Outcome (the intended business value),
               named `contributesTo` — the Story contributes to the Outcome
-              rather than merely having one
+              rather than merely having one. It is an Outcome of the
+              Use Case that owns the Story, or of a Use Case above it
 
     - **Owned by a Use Case**
         - A Story is **part of exactly one** Use Case, which **owns**

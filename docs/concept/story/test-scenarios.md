@@ -102,14 +102,15 @@ input values, and the expected result_
 
     ## Example
 
-    Consider a story _"As the Chief Risk Officer, I need
-    to know our current Risk Position against party B."_
+    Consider a story _"As a Chief Risk Officer, I want to see
+    our current risk position against a counterparty, so that
+    I can achieve Risk Mitigation."_
 
     A test scenario might look like:
 
     - **Given** — A graph containing party B, its
       contracts, and known exposures
-    - **When** — Invoke the story with `party = B`
+    - **When** — Invoke the story with `counterparty = B`
     - **Then** — The result contains the aggregated risk
       position matching the expected output
 

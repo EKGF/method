@@ -72,17 +72,17 @@ requirement_
 
     Examples of business outcomes include:
 
-    - **Risk Assessment** — "Assess the Risk" (from a risk
-      management use case)
-    - **Stakeholder Verification** — "Verify Stakeholders" (from an
-      audit use case)
+    - **Risk Mitigation** — "Find and address risks before they
+      become problems"
     - **Operational Efficiency** — "Reduce processing time by 50%"
-    - **Compliance** — "Ensure regulatory compliance"
+    - **Regulatory Compliance** — "Meet all reporting requirements"
+    - **Customer Trust** — "Show that we handle data with care"
     - **Customer Satisfaction** — "Improve customer experience"
 
     Notice how outcomes appear in [Stories](../story/index.md) as the "why"
-    part: "...so that I can Assess the Risk" or "...so that I can
-    Verify Stakeholders."
+    part: "...so that I can achieve Risk Mitigation" or "...so that
+    I can achieve Customer Trust." That part is always an Outcome of
+    the Use Case of the Story, or of a Use Case above it.
 
     ## Measuring Outcomes
 
@@ -108,8 +108,8 @@ requirement_
     An **Outcome** represents the business value or benefit that a
     [Use Case](../use-case/index.md) is designed to deliver. It is the "why"
     part of the [Story](../story/index.md) structure: "As a
-    [Persona](../persona/index.md), I need [capability], so that I can
-    [Outcome]."
+    [Persona](../persona/index.md), I want to [label of the Story], so
+    that I can achieve [Outcome]."
 
     Outcomes provide the business justification and success criteria
     for use cases, enabling alignment between business needs and
@@ -120,7 +120,8 @@ requirement_
     Outcomes are expressed in business language and typically follow
     patterns like:
 
-    - **Action-oriented** — "Assess the Risk", "Verify Stakeholders"
+    - **Action-oriented** — "Assess risks early", "Verify every
+      stakeholder"
     - **Benefit-focused** — "Reduce processing time", "Improve
       accuracy"
     - **Value-driven** — "Increase revenue", "Ensure compliance"
@@ -147,7 +148,8 @@ requirement_
 
     - **Who** — The Persona who needs the capability
     - **What** — The capability or action needed
-    - **Why** — The Outcome (the business benefit or purpose)
+    - **Why** — The Outcome (the business benefit or purpose), which
+      belongs to the Use Case of the Story or to one above it
 
     This structure ensures that every requirement is tied to a clear
     business outcome, preventing the implementation of features that
