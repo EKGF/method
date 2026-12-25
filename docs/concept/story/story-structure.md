@@ -35,16 +35,21 @@ Its sentence follows from these three:
 > As a **[Persona]**, I want to **[label of the Story]**, so that
 > I can achieve **[Outcome]**
 
-So nobody has to write that sentence, and it cannot say anything
-else than the facts do:
+So nobody has to write that sentence, and it says what the facts
+say:
 
 - **The label starts with a verb** and reads well after "I want
   to", such as "See our current risk position".
-- **The part after "so that" is always an Outcome**, never a free
-  reason. It is one of the Outcomes of the
+- **The part after "so that" always leads to an Outcome**, never
+  to a free reason. It is one of the Outcomes of the
   [Use Case](../use-case/index.md) that the Story is part of, or
   of any of the Use Cases above it in the
   [Use Case Tree](../use-case-tree.md).
+- **A Story can say what it adds to a broad Outcome.** Its own
+  phrase then follows "so that", and the Outcome comes after it:
+  "so that we spend less time on manual reviews (Operational
+  Efficiency)". See
+  [Outcome Contribution](../outcome/outcome-contribution.md).
 - **A comment is optional.** It is extra text for what the
   sentence does not say, such as which records count. It is not
   the description of the Story.

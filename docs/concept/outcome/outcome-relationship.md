@@ -30,6 +30,9 @@ contribution mapping_
     inherit an outcome from its parent and specify its own specific
     contribution to that goal.
 
+    The contribution of a Story is an
+    [Outcome Contribution](outcome-contribution.md).
+
     ## Why it Matters
     - **Traceability**: Shows exactly which use cases are responsible
       for delivering which business results.
