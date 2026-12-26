@@ -20,29 +20,29 @@ the Use Cases above it_
 
 <!--summary-end-->
 
-=== "Business & Management Audience"
+=== "Overview"
 
     ## What is a Persona Hierarchy?
 
-    A [Persona](index.md) takes part in a
-    [Use Case](../use-case/index.md) by playing its
+    A [Persona](index.md) takes part in a [Use
+    Case](../use-case/index.md) by playing its
     [Stories](../story/index.md). The Stories say what the Persona is
-    for. If the Persona is an Agent, it sees these
-    [Stories as the Tools it can use](../story/index.md#stories-as-tools-for-agents).
+    for. If the Persona is an Agent, it sees these [Stories as the
+    Tools it can use](../story/index.md#stories-as-tools-for-agents).
 
     A Persona Hierarchy orders the Personas of a Use Case from general
     to specific. Think of it as the "cast of characters" for that Use
     Case.
 
     For example, Loan Approval is part of Lending, which is part of
-    the company:
+    Banking:
 
     | Persona | Plays the Story | In the Use Case |
     | --- | --- | --- |
-    | Employee | Report a conflict of interest | Company |
+    | Employee | Report a conflict of interest | Banking |
     | Reviewer, an Employee | Review an application | Lending |
     | Senior Reviewer, a Reviewer | Approve a large loan | Loan Approval |
-    | System | Record an audit trail | Company |
+    | System | Record an audit trail | Banking |
     | Scoring Model, a System | Score an application | Loan Approval |
 
     ## Who Can Play a Story
@@ -60,10 +60,10 @@ the Use Cases above it_
     own Personas and those of every Use Case above it in the
     [Use Case Tree](../use-case-tree.md):
 
-    - Employee (Company)
+    - Employee (Banking)
         - Reviewer (Lending)
             - **Senior Reviewer** (Loan Approval)
-    - System (Company)
+    - System (Banking)
         - **Scoring Model** (Loan Approval)
 
     Loan Approval has plugged its own two Personas, in bold, into
@@ -80,19 +80,6 @@ the Use Cases above it_
     - **No side effects**: This changes nothing for the Use Cases
       above it or beside it.
 
-=== "Data & Tech Audience"
-
-    ## Put Together at Run Time
-
-    The hierarchy of a Use Case is not stored. It is put together at
-    run time from two facts: which Use Case owns a Persona, and which
-    more general Persona it belongs under. A change high in the tree
-    is therefore visible in every Use Case below it at once.
-
-    The Stories complete the picture. Which Stories someone can play
-    follows from their Personas and all the more general ones. For an
-    Agent, the result is its list of Tools.
-
     ## Reusable Personas Bubble Up
 
     A Persona is available in the Use Case that owns it and in
@@ -106,6 +93,17 @@ the Use Cases above it_
 
     A Use Case cannot plug a Persona into another branch, because it
     does not inherit the Personas defined there.
+
+    ## Put Together at Run Time
+
+    The hierarchy of a Use Case is not stored. It is put together at
+    run time from two facts: which Use Case owns a Persona, and which
+    more general Persona it belongs under. A change high in the tree
+    is therefore visible in every Use Case below it at once.
+
+    The Stories complete the picture. Which Stories someone can play
+    follows from their Personas and all the more general ones. For an
+    Agent, the result is its list of Tools.
 
 === "Ontology"
 

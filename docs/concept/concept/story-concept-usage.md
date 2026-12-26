@@ -24,44 +24,49 @@ or dependent)_
 
 <!--summary-end-->
 
-=== "Business & Management Audience"
+=== "Overview"
 
     ## What is a Story Data Element Usage?
-    A **Story Data Element Usage** explains how a
-    [Story](../story/index.md) interacts with a
-    [Data Element](index.md).
-    Different Stories can reuse the same Data Element while their
-    implementations use different technical manifestations.
 
-    It's not enough to say that a story "uses" a data element; we need
-    to know if the data element is something the user *provides*
-    (Input), something the system *returns* (Output), or something used
-    behind the scenes to filter or calculate data (Dependent).
+    A **Story Data Element Usage** explains how a
+    [Story](../story/index.md) interacts with a [Data
+    Element](index.md). Different Stories can reuse the same Data
+    Element while their implementations use different technical
+    manifestations.
+
+    It's not enough to say that a story "uses" a data element; we
+    need to know how it does so.
+
+    ## Data Element Usage Types
+
+    The relationship between a Story and a Data Element is modeled
+    via a relationship-object to capture the specific nature of the
+    usage:
+
+    - **Input Data Element**: Something the user *provides*. A
+      required or optional input parameter for the story (e.g., a
+      filter criteria or a value to be saved).
+    - **Output Data Element**: Something the system *returns*. It
+      defines the data returned by the story (often a complex object
+      or "shape").
+    - **Dependent Data Element**: Something used behind the scenes to
+      filter or calculate data. It is referenced in the
+      implementation (e.g., used in a `WHERE` clause or a join) but
+      not directly exposed as input or output.
 
     ## Why it Matters
-    - **Data Requirements**: Clearly identifies what data points are needed to fulfill a business requirement.
+
+    - **Data Requirements**: Clearly identifies what data points are
+      needed to fulfill a business requirement.
     - **Impact Analysis**: If a data element changes, we know exactly
       which stories (and therefore which business capabilities) are
       affected.
     - **Consistency**: Ensures that the same data element is used
       consistently across different stories and use cases.
-
-=== "Data & Tech Audience"
-
-    ## Data Element Usage Types
-    The relationship between a Story and a Data Element is modeled via a
-    relationship-object to capture the specific nature of the usage:
-
-    - **Input Data Element**: A required or optional input parameter for
-      the story (e.g., a filter criteria or a value to be saved).
-    - **Output Data Element**: Defines the data returned by the story
-      (often a complex object or "shape").
-    - **Dependent Data Element**: A data element referenced in the
-      implementation (e.g., used in a `WHERE` clause or a join) but not
-      directly exposed as input or output.
-
-    ## Traceability
-    By modeling these relationships explicitly, the EKG can automatically generate data lineage and requirement maps, showing exactly how business logic translates into data consumption and production.
+    - **Traceability**: By modeling these relationships explicitly,
+      the EKG can automatically generate data lineage and requirement
+      maps, showing exactly how business logic translates into data
+      consumption and production.
 
 === "Ontology"
 

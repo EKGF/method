@@ -23,18 +23,20 @@ requirement_
 
 <!--summary-end-->
 
-=== "Business & Management Audience"
+=== "Overview"
 
     ## What Is an Outcome?
 
     A **business outcome** is the specific result or benefit that an
-    organization expects to achieve from a particular [Use
-    Case](../use-case/index.md). It is the reason why the use case exists
-    and what it aims to accomplish.
+    organization expects to achieve from a particular
+    [Use Case](../use-case/index.md). It is the reason why the use
+    case exists and what it aims to accomplish. Each use case has one
+    or more outcomes.
 
     Outcomes answer the fundamental question: **"Why are we doing
     this?"** They provide the business justification for investing
-    time, resources, and effort into a use case.
+    time, resources, and effort into a use case, and keep the
+    technical implementation aligned with the business needs.
 
     ## Why Outcomes Matter
 
@@ -68,54 +70,7 @@ requirement_
     - **Be valuable** — Deliver meaningful benefit to the
       organization
 
-    ## Examples
-
-    Examples of business outcomes include:
-
-    - **Risk Mitigation** — "Find and address risks before they
-      become problems"
-    - **Operational Efficiency** — "Reduce processing time by 50%"
-    - **Regulatory Compliance** — "Meet all reporting requirements"
-    - **Customer Trust** — "Show that we handle data with care"
-    - **Customer Satisfaction** — "Improve customer experience"
-
-    Notice how outcomes appear in [Stories](../story/index.md) as the "why"
-    part: "...so that I can achieve Risk Mitigation" or "...so that
-    I can achieve Customer Trust." That part is always an Outcome of
-    the Use Case of the Story, or of a Use Case above it.
-
-    ## Measuring Outcomes
-
-    Measuring and tracking business outcomes is essential for:
-
-    - **Evaluating effectiveness** — Understanding whether the use
-      case is achieving its intended results
-    - **Demonstrating value** — Showing how use cases contribute to
-      organizational success
-    - **Informing decisions** — Providing data for prioritization
-      and resource allocation
-    - **Continuous improvement** — Identifying opportunities to
-      enhance outcomes
-
-    Outcomes should be defined with measurable criteria from the
-    start, enabling ongoing evaluation throughout the use case's
-    lifecycle.
-
-=== "Data & Tech Audience"
-
-    ## What Is an Outcome in the Use Case Tree Method?
-
-    An **Outcome** represents the business value or benefit that a
-    [Use Case](../use-case/index.md) is designed to deliver. It is the "why"
-    part of the [Story](../story/index.md) structure: "As a
-    [Persona](../persona/index.md), I want to [label of the Story], so
-    that I can achieve [Outcome]."
-
-    Outcomes provide the business justification and success criteria
-    for use cases, enabling alignment between business needs and
-    technical implementation.
-
-    ## Outcome Structure
+    ## How to Phrase an Outcome
 
     Outcomes are expressed in business language and typically follow
     patterns like:
@@ -128,6 +83,39 @@ requirement_
 
     The key is that outcomes are expressed in terms the business
     understands and values, not in technical terms.
+
+    ## Examples
+
+    Examples of business outcomes include:
+
+    - **Risk Mitigation** — "Find and address risks before they
+      become problems"
+    - **Operational Efficiency** — "Reduce processing time by 50%"
+    - **Regulatory Compliance** — "Meet all reporting requirements"
+    - **Customer Trust** — "Show that we handle data with care"
+    - **Customer Satisfaction** — "Improve customer experience"
+
+    ## Relationship to Stories
+
+    Outcomes are the "why" part of every
+    [Story](../story/index.md): "As a
+    [Persona](../persona/index.md), I want to [label of the Story],
+    so that I can achieve [Outcome]." For example, "...so that I can
+    achieve Risk Mitigation" or "...so that I can achieve Customer
+    Trust."
+
+    Each Story specifies:
+
+    - **Who** — The Persona who needs the capability
+    - **What** — The capability or action needed
+    - **Why** — The Outcome (the business benefit or purpose), which
+      is always an Outcome of the Use Case of the Story, or of a Use
+      Case above it
+
+    This structure ensures that every requirement is tied to a clear
+    business outcome, preventing the implementation of features that
+    don't deliver value. In this way, Personas achieve Outcomes
+    through Stories.
 
     ## Outcome Stereotypes
 
@@ -142,19 +130,6 @@ requirement_
     For detailed information about outcome stereotypes, see the
     [Outcome Stereotype](outcome-stereotype.md) page.
 
-    ## Relationship to Stories
-
-    Outcomes are the "why" component of Stories. Each Story specifies:
-
-    - **Who** — The Persona who needs the capability
-    - **What** — The capability or action needed
-    - **Why** — The Outcome (the business benefit or purpose), which
-      belongs to the Use Case of the Story or to one above it
-
-    This structure ensures that every requirement is tied to a clear
-    business outcome, preventing the implementation of features that
-    don't deliver value.
-
     ## Alignment with Strategy
 
     Outcomes should align with the broader strategy and objectives of
@@ -167,39 +142,32 @@ requirement_
     - **Value is maximized** — The EKG delivers capabilities that
       matter to the business
 
-    ## Measuring and Tracking
+    ## Measuring Outcomes
 
-    Outcomes should be defined with measurable criteria, enabling:
+    Measuring and tracking business outcomes is essential for:
+
+    - **Evaluating effectiveness** — Understanding whether the use
+      case is achieving its intended results
+    - **Demonstrating value** — Showing with clear evidence how use
+      cases contribute to organizational success
+    - **Informing decisions** — Providing data for prioritization
+      and resource allocation
+    - **Continuous improvement** — Identifying opportunities to
+      enhance outcomes
+
+    Outcomes should be defined with measurable criteria from the
+    start, enabling ongoing evaluation throughout the use case's
+    lifecycle:
 
     - **Quantitative measurement** — Metrics that can be tracked
       and reported (e.g., "reduce processing time by 50%")
     - **Qualitative assessment** — Evaluation of quality or
       satisfaction (e.g., "improve customer experience")
-    - **Continuous monitoring** — Ongoing evaluation throughout the
-      use case lifecycle
-    - **Value demonstration** — Clear evidence of contribution to
-      organizational success
 
     The EKG can track outcomes by linking them to metrics, KPIs, and
     other measurement mechanisms, enabling automated reporting and
-    analysis.
-
-    ## Relationship to Other Concepts
-
-    Outcomes relate to other core concepts:
-
-    - **[Use Cases](../use-case/index.md)** — Each use case has one or more
-      outcomes that define its purpose
-    - **[Stories](../story/index.md)** — Stories specify outcomes as the
-      "why" component
-    - **[Personas](../persona/index.md)** — Outcomes are achieved by
-      Personas through Stories
-    - **Strategy** — Outcomes align with enterprise strategy and
-      objectives
-
-    This integration ensures that outcomes are not abstract goals but
-    concrete, measurable results that drive the EKG's value
-    proposition.
+    analysis. So outcomes are not abstract goals but concrete,
+    measurable results that drive the EKG's value proposition.
 
 === "Ontology"
 

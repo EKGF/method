@@ -23,19 +23,27 @@ case's requirements_
 
 <!--summary-end-->
 
-=== "Business & Management Audience"
+=== "Overview"
 
     ## What Is a Data Product?
 
     A **Data Product** is a semantic data asset that provides the
     required information for a [Use Case](use-case/index.md).
-    In later stages of the use case lifecycle, we can attach the use
-    case to those semantic data products that already exist and can
-    provide the required information.
+    It encapsulates data along with its meaning (semantics), defined
+    through [Ontologies](ontology.md), making it a reusable component
+    in the Enterprise Knowledge Graph.
 
-    Data Products are reusable components that encapsulate data,
-    along with its meaning (semantics), making it available for use
-    across multiple use cases.
+    Data Products in the Use Case Tree Method are **semantic** — they
+    include:
+
+    - **Data** — The actual data values
+    - **Semantics** — The meaning of the data, defined through
+      ontologies
+    - **Structure** — How the data is organized
+    - **Metadata** — Information about the data product itself
+
+    This semantic nature enables the EKG to understand what the data
+    means, not just what it contains.
 
     ## The Data Economy
 
@@ -46,15 +54,14 @@ case's requirements_
     - **Supply side** — Data Products define what data is available,
       how it's packaged, and how it can be accessed.
       They represent the "supply" in the data economy.
-    - **Demand side** — [Use Cases](use-case/index.md) define who needs
-      data, what they need it for, and why.
-      They represent the "demand" in the data economy.
+    - **Demand side** — [Use Cases](use-case/index.md) define who
+      needs data, what they need it for, and why. They represent the
+      "demand" in the data economy.
 
     People often understand Data Products (the supply side), but
-    struggle with "what's the demand?"
-    Who uses these data products, and for what reasons?
-    That's where Use Cases come in: a Use Case defines the demand
-    side, specifying what data is needed and why.
+    struggle with "what's the demand?" Who uses these data products,
+    and for what reasons? That's where Use Cases come in: a Use Case
+    defines the demand side, specifying what data is needed and why.
 
     This economic model helps organizations understand the flow of
     data, identify gaps between supply and demand, and ensure that
@@ -62,27 +69,32 @@ case's requirements_
 
     ## Why Data Products Matter
 
-    Data Products enable:
+    Data Products are designed for reuse across multiple use cases.
+    This enables:
 
     - **Reuse** — Data can be packaged once and reused across
-      multiple use cases
+      multiple use cases, rather than creating new data products
+    - **Composition** — Use cases can combine multiple data products
+      to meet their requirements
     - **Consistency** — The same data product ensures consistent
       meaning and structure across use cases
     - **Efficiency** — Avoids duplicating data preparation and
       transformation work
     - **Quality** — Data products are designed, tested, and
       maintained as reusable assets
+    - **Maintainability** — Changes to a data product benefit all
+      use cases that use it
 
-    !!! tip "Semantic relevance matters"
-
-        The choice of data products for a use case should be based
-        on their semantic relevance and suitability to the use case's
-        requirements, not just technical availability.
+    This reuse pattern aligns with the [composable
+    business](../objective/composable-business.md) approach, where
+    data products become reusable components in the Enterprise
+    Knowledge Graph.
 
     ## When Are Data Products Used?
 
-    Data Products are typically identified and attached to use cases
-    in later stages of the lifecycle, once:
+    In later stages of the use case lifecycle, we can attach the use
+    case to those semantic data products that already exist and can
+    provide the required information. This is typically done once:
 
     - The use case requirements are well understood
     - The data needs are clearly defined
@@ -90,29 +102,6 @@ case's requirements_
 
     This allows use cases to leverage existing, proven data products
     rather than creating new ones from scratch.
-
-=== "Data & Tech Audience"
-
-    ## What Is a Data Product in the Use Case Tree Method?
-
-    A **Data Product** is a semantic data asset that provides
-    required information for a [Use Case](use-case/index.md).
-    It encapsulates data along with its semantic meaning (defined
-    through [Ontologies](ontology.md)), making it a reusable
-    component in the Enterprise Knowledge Graph.
-
-    ## Semantic Data Products
-
-    Data Products in the Use Case Tree Method are **semantic** — they include:
-
-    - **Data** — The actual data values
-    - **Semantics** — The meaning of the data, defined through
-      ontologies
-    - **Structure** — How the data is organized
-    - **Metadata** — Information about the data product itself
-
-    This semantic nature enables the EKG to understand what the data
-    means, not just what it contains.
 
     ## Selection Criteria
 
@@ -128,26 +117,12 @@ case's requirements_
     - **Availability** — Is the data product accessible and
       performant?
 
-    !!! tip "Semantic matching"
+    !!! tip "Semantic relevance matters"
 
-        The most important criterion is semantic relevance — the
-        data product should align with the use case's concepts and
-        terminology, enabling semantic integration.
-
-    ## Lifecycle Integration
-
-    In later stages of the use case lifecycle, we can attach the use
-    case to those semantic data products that already exist and can
-    provide the required information.
-
-    This approach:
-
-    - **Promotes reuse** — Leverages existing data products rather
-      than creating new ones
-    - **Ensures consistency** — Multiple use cases can use the same
-      data product, ensuring consistent data
-    - **Reduces effort** — Avoids duplicating data preparation work
-    - **Maintains quality** — Uses proven, tested data products
+        The most important criterion is semantic relevance, not just
+        technical availability. The data product should align with
+        the use case's concepts and terminology, enabling semantic
+        integration.
 
     ## Relationship to Other Concepts
 
@@ -157,32 +132,14 @@ case's requirements_
       products to fulfill their requirements
     - **[Ontologies](ontology.md)** — Data products use ontologies
       to define the semantic meaning of their data
-    - **[Concepts](concept/index.md)** — Data products contain data about
-      concepts that are relevant to use cases
-    - **[Stories](story/index.md)** — Stories may require specific data
-      products to fulfill their needs
+    - **[Concepts](concept/index.md)** — Data products contain data
+      about concepts that are relevant to use cases
+    - **[Stories](story/index.md)** — Stories may require specific
+      data products to fulfill their needs
 
     This integration ensures that data products are not isolated
-    assets but part of a cohesive, semantic model of the enterprise.
-
-    ## Reuse and Composition
-
-    Data Products are designed for reuse across multiple use cases.
-    This enables:
-
-    - **Composition** — Use cases can combine multiple data products
-      to meet their requirements
-    - **Consistency** — The same data product ensures consistent
-      meaning across use cases
-    - **Efficiency** — Data preparation is done once and reused
-      many times
-    - **Maintainability** — Changes to a data product benefit all
-      use cases that use it
-
-    This reuse pattern aligns with the [composable
-    business](../objective/composable-business.md) approach, where
-    data products become reusable components in the Enterprise
-    Knowledge Graph.
+    assets but part of a cohesive, semantic model of the
+    enterprise.
 
 === "DPROD Ontology"
 

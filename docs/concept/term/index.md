@@ -23,22 +23,25 @@ language, code, data, metadata or schemas_
 
 <!--summary-end-->
 
-=== "Business & Management Audience"
+=== "Overview"
 
     ## What is a data element manifestation?
 
-    A **Data Element Manifestation** is a visible form of a
-    [Data Element](../concept/index.md).
-    Data Elements are about meaning. Manifestations are how that meaning
-    shows up.
+    A **Data Element Manifestation** is a visible form of a [Data
+    Element](../concept/index.md). Data Elements are about meaning.
+    Manifestations are how that meaning shows up.
 
     A Data Element can have many manifestations:
 
-    - business names, synonyms, and abbreviations
+    - business names: a preferred phrase, a synonym, or an
+      abbreviation
     - labels used in documentation or user interfaces
     - report column names and spreadsheet headers
-    - API field names and parameter names
-    - ontology terms and validation shapes
+    - API field names, path parameters, and query parameters
+    - a JavaScript, Python, SQL, SPARQL, or Cypher identifier
+    - ontology terms: an OWL class, OWL property, or OWL axiom
+    - validation shapes: a SHACL shape or property shape
+    - a SKOS concept or concept scheme
 
     The same Data Element can be reused across contexts. Its
     manifestations give that shared meaning observable forms in
@@ -56,30 +59,16 @@ language, code, data, metadata or schemas_
       ontologies, shapes, APIs, and source repositories.
 
     Treat both as manifestations because both need to be linked back
-    to the Data Element.
+    to the Data Element. This lets the Knowledge Graph connect human
+    language and technical artifacts without putting schema-specific
+    claims directly on the Data Element.
 
-=== "Data & Tech Audience"
+    ## Preferred manifestation
 
-    ## Expressions of a shared meaning
-
-    A manifestation expresses a Data Element in a particular form.
-    It can be:
-
-    - a preferred business phrase
-    - an abbreviation or synonym
-    - a JavaScript, Python, SQL, SPARQL, or Cypher identifier
-    - an API path parameter or query parameter
-    - an OWL class, OWL property, or OWL axiom
-    - a SHACL shape or property shape
-    - a SKOS concept or concept scheme
-
-    This lets the Knowledge Graph connect human language and technical
-    artifacts back to the same Data Element without putting
-    schema-specific claims directly on the Data Element.
-
-    A `ManifestationOccurrence` records evidence that a manifestation
-    appears at a particular source location. Several occurrences can
-    refer to the same manifestation.
+    Data Elements do not need to carry their own display labels.
+    Instead, a Data Element can point at a preferred Business Term.
+    Technical roles can also have preferred manifestations, such as
+    the preferred API parameter or preferred SPARQL placeholder.
 
     ## Discovering manifestations
 
@@ -92,17 +81,11 @@ language, code, data, metadata or schemas_
     - API specifications
     - CSV files and database schemas
 
-    Each detected occurrence can point at the manifestation it
-    observed, including repository, file path, line, column, commit,
-    and language or format.
-
-    ## Preferred manifestation
-
-    Data Elements do not need to carry their own display labels.
-    Instead, a Data Element can point at a preferred Business Term.
-    Technical roles
-    can also have preferred manifestations, such as the preferred API
-    parameter or preferred SPARQL placeholder.
+    A `ManifestationOccurrence` records evidence that a manifestation
+    appears at a particular source location. Several occurrences can
+    refer to the same manifestation. Each detected occurrence can
+    point at the manifestation it observed, including repository, file
+    path, line, column, commit, and language or format.
 
 === "Ontology"
 

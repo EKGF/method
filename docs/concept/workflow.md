@@ -23,14 +23,15 @@ Stories within a Use Case to achieve desired business Outcomes_
 
 <!--summary-end-->
 
-=== "Business & Management Audience"
+=== "Overview"
 
     ## What Is a Workflow?
 
     A **Workflow** defines the logical order of steps needed to
-    accomplish a business process within a [Use Case](use-case/index.md).
-    Every Use Case has one or more Workflows that describe how
-    business activities should be performed.
+    accomplish a business process within a [Use
+    Case](use-case/index.md). Each step corresponds to executing a
+    [Story](story/index.md). Every Use Case has one or more Workflows
+    that describe how business activities should be performed.
 
     Workflows provide a structured way to organize and sequence the
     work that needs to be done, ensuring that tasks are performed in
@@ -58,8 +59,17 @@ Stories within a Use Case to achieve desired business Outcomes_
 
     ## Workflow Structure
 
-    Workflows consist of a sequence of steps, where each step
-    corresponds to executing a [Story](story/index.md) in the use case.
+    Workflows consist of:
+
+    - **Steps** — Each step corresponds to executing a Story in the
+      use case
+    - **Sequence** — The logical order in which steps should be
+      executed
+    - **Dependencies** — Relationships between steps that determine
+      execution order
+    - **Concepts** — The domain concepts and manifestations used
+      throughout the workflow
+
     The steps are organized to achieve the desired business
     [Outcome](outcome/index.md).
 
@@ -67,6 +77,20 @@ Stories within a Use Case to achieve desired business Outcomes_
     the context-specific vocabulary identified during the requirements
     gathering phase: the same [Concepts](concept/index.md) that define
     the use case's domain.
+
+    ## Workflow Patterns
+
+    Common workflow patterns include:
+
+    - **Sequential** — Steps execute one after another in a fixed
+      order
+    - **Parallel** — Multiple steps execute simultaneously
+    - **Conditional** — Different steps execute based on conditions
+    - **Iterative** — Steps repeat until a condition is met
+    - **Event-driven** — Steps execute in response to events
+
+    These patterns can be combined to create complex workflows that
+    model real-world business processes.
 
     ## When Are Workflows Defined?
 
@@ -81,43 +105,9 @@ Stories within a Use Case to achieve desired business Outcomes_
     This allows workflows to be designed based on a solid
     understanding of what needs to be accomplished and how.
 
-=== "Data & Tech Audience"
-
-    ## What Is a Workflow in the Use Case Tree Method?
-
-    A **Workflow** is a logical sequence of steps that defines the
-    order of execution for [Stories](story/index.md) within a [Use
-    Case](use-case/index.md).
-    Every Use Case has one or more Workflows that describe how
-    business processes should be executed.
-
-    Workflows depend on the [Concepts](concept/index.md) captured during
-    the requirements gathering phase and are executed to achieve the
-    desired business [Outcome](outcome/index.md).
-
-    ## Workflow Components
-
-    Workflows consist of:
-
-    - **Steps** — Each step corresponds to executing a Story in the
-      use case
-    - **Sequence** — The logical order in which steps should be
-      executed
-    - **Dependencies** — Relationships between steps that determine
-      execution order
-    - **Concepts** — The domain concepts and manifestations used
-      throughout the workflow
-
-    The concepts and manifestations used in the workflow are based on
-    the context-specific vocabulary identified during the requirements
-    gathering phase: the same Concepts that define the use case's
-    domain.
-
     ## Relationship to Stories
 
-    Each step in a workflow corresponds to executing a Story in the
-    use case.
-    This means:
+    Because each step in a workflow executes a Story:
 
     - **Stories define what** — Each Story specifies what needs to
       be accomplished (the capability)
@@ -131,6 +121,7 @@ Stories within a Use Case to achieve desired business Outcomes_
     to achieve different outcomes.
 
     **Bidirectional relationship:**
+
     For each Story, we always know in which Workflows it participates
     as a Step.
     This bidirectional relationship enables:
@@ -141,6 +132,16 @@ Stories within a Use Case to achieve desired business Outcomes_
       a story changes
     - **Discovery** — Finding workflows that accomplish similar
       outcomes by examining their constituent stories
+
+    ## Relationship to Personas
+
+    Workflows specify which [Personas](persona/index.md) are involved
+    in each step.
+
+    Together with their links to Use Cases, Stories, Concepts and
+    Outcomes, this ensures that workflows are not isolated process
+    definitions but part of a cohesive, semantic model of the
+    enterprise.
 
     ## Workflow Execution
 
@@ -166,13 +167,14 @@ Stories within a Use Case to achieve desired business Outcomes_
     durations and complexity.
 
     **Short-duration workflows:**
+
     Some workflows can be done quickly in real-time and in-memory,
-    where one [Story's](story/index.md) output can be directly used as the
-    next Story's input.
-    These workflows execute entirely within a single session and
-    complete in seconds or minutes.
+    where one [Story's](story/index.md) output can be directly used as
+    the next Story's input. These workflows execute entirely within a
+    single session and complete in seconds or minutes.
 
     **Long-duration workflows:**
+
     Some workflows may take hours, weeks, or even months to complete.
     These workflows require persistent state management because:
 
@@ -206,7 +208,7 @@ Stories within a Use Case to achieve desired business Outcomes_
     **first-class citizen objects**.
     This means that workflows, their steps, and their states can be
     inspected, queried, and reasoned about like any other object in
-    the     Enterprise Knowledge Graph.
+    the Enterprise Knowledge Graph.
 
     **Workflow lifecycle:**
 
@@ -231,21 +233,21 @@ Stories within a Use Case to achieve desired business Outcomes_
       concepts (Use Cases, Stories, Concepts, Personas)
 
     **Implementation:**
-    Conceptually, workflows are similar to
-    [AWS Step Functions](https://aws.amazon.com/step-functions/),
-    which could be one of the technologies used to implement these
-    workflows.
-    However, the key difference is that in the Use Case Tree Method, workflows
-    are not just execution engines but semantic objects that are part
-    of the knowledge graph itself, enabling deeper integration and
-    reasoning capabilities.
+
+    Conceptually, workflows are similar to [AWS Step
+    Functions](https://aws.amazon.com/step-functions/), which could be
+    one of the technologies used to implement these workflows.
+    However, the key difference is that in the Use Case Tree Method,
+    workflows are not just execution engines but semantic objects that
+    are part of the knowledge graph itself, enabling deeper
+    integration and reasoning capabilities.
 
     !!! info "Provenance"
 
-        When your EKG Service Layer fully supports the Use Case Tree Method and
-        you have a Story Service that can execute Stories, then
-        ideally you want it to automatically maintain the provenance
-        chain of activities.
+        When your EKG Service Layer fully supports the Use Case Tree
+        Method and you have a Story Service that can execute Stories,
+        then ideally you want it to automatically maintain the
+        provenance chain of activities.
 
         Like the [PROV-O](https://www.w3.org/TR/prov-o/) (Provenance
         Ontology) describes, provenance has three main classes:
@@ -286,39 +288,6 @@ Stories within a Use Case to achieve desired business Outcomes_
           EKG semantic metadata (Story, Workflow, Persona, etc.)
         - **Cross-system correlation** — Linking business activities
           with technical execution across distributed systems
-
-    ## Workflow Patterns
-
-    Common workflow patterns include:
-
-    - **Sequential** — Steps execute one after another in a fixed
-      order
-    - **Parallel** — Multiple steps execute simultaneously
-    - **Conditional** — Different steps execute based on conditions
-    - **Iterative** — Steps repeat until a condition is met
-    - **Event-driven** — Steps execute in response to events
-
-    These patterns can be combined to create complex workflows that
-    model real-world business processes.
-
-    ## Relationship to Other Concepts
-
-    Workflows relate to other core concepts:
-
-    - **[Use Cases](use-case/index.md)** — Every use case has one or more
-      workflows
-    - **[Stories](story/index.md)** — Each workflow step corresponds to
-      executing a story
-    - **[Concepts](concept/index.md)** — Workflows use concepts from the
-      use case's vocabulary
-    - **[Outcomes](outcome/index.md)** — Workflows are executed to achieve
-      desired business outcomes
-    - **[Personas](persona/index.md)** — Workflows specify which personas
-      are involved in each step
-
-    This integration ensures that workflows are not isolated process
-    definitions but part of a cohesive, semantic model of the
-    enterprise.
 
 === "Ontology"
 

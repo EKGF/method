@@ -19,21 +19,24 @@ contribution mapping_
 
 <!--summary-end-->
 
-=== "Business & Management Audience"
+=== "Overview"
 
     ## What is an Outcome Relationship?
-    An **Outcome Relationship** defines the link between a [Use
-    Case](../use-case/index.md) and a desired [Outcome](index.md).
+
+    An **Outcome Relationship** defines the link between a
+    [Use Case](../use-case/index.md) and a desired
+    [Outcome](index.md).
 
     It's more than just a link; it captures *how* a use case
     contributes to an outcome. For example, a sub-use case might
     inherit an outcome from its parent and specify its own specific
     contribution to that goal.
 
-    The contribution of a Story is an
-    [Outcome Contribution](outcome-contribution.md).
+    The contribution of a Story is an [Outcome
+    Contribution](outcome-contribution.md).
 
     ## Why it Matters
+
     - **Traceability**: Shows exactly which use cases are responsible
       for delivering which business results.
     - **Inheritance**: Allows goals defined at a high level
@@ -41,9 +44,8 @@ contribution mapping_
     - **Impact Analysis**: Helps understand which business goals are
       at risk if a particular use case is delayed.
 
-=== "Data & Tech Audience"
-
     ## Inheritance and Contribution
+
     The Outcome Relationship is a first-class object in the Knowledge
     Graph that enables:
 

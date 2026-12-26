@@ -21,7 +21,7 @@ documentation, user interfaces, policies, and governance_
 
 <!--summary-end-->
 
-=== "Business & Management Audience"
+=== "Overview"
 
     ## What is a business term?
 
@@ -29,11 +29,12 @@ documentation, user interfaces, policies, and governance_
     Manifestation](index.md). It is how people speak about a [Data
     Element](../concept/index.md).
 
-    Multiple Business Terms can point to one Data Element wherever their
-    meanings agree. For example, "Customer identifier" and "Customer ID"
-    can name the same Data Element across sales, service and billing. A
-    change of language or use case does not require a new Data Element.
-    Matching words alone do not establish that their meanings agree.
+    Multiple Business Terms can point to one Data Element wherever
+    their meanings agree. For example, "Customer identifier" and
+    "Customer ID" can name the same Data Element across sales, service
+    and billing. A change of language or use case does not require a
+    new Data Element. Matching words alone do not establish that their
+    meanings agree.
 
     ## Key characteristics
 
@@ -43,8 +44,8 @@ documentation, user interfaces, policies, and governance_
       different contexts.
     - **Governable**: business owners can decide whether two terms
       really mean the same Data Element.
-    - **Mergeable**: Data Elements can be merged later when owners agree
-      that they mean the same thing.
+    - **Mergeable**: Data Elements can be merged later when owners
+      agree that they mean the same thing.
 
     ## Examples
 
@@ -52,8 +53,6 @@ documentation, user interfaces, policies, and governance_
     - "Counterparty"
     - "Risk Position"
     - "Beneficial Owner"
-
-=== "Data & Tech Audience"
 
     ## Business terms as manifestations
 
