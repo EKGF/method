@@ -20,9 +20,9 @@ Use Case beneath it, is held to_
 
 <!--summary-end-->
 
-=== "Business & Management Audience"
+=== "Overview"
 
-    ## What is an Application Profile?
+    ## What Is an Application Profile?
 
     An **Application Profile** says what good data looks like for one
     purpose: which terms to use, and which facts must be there. For
@@ -31,7 +31,7 @@ Use Case beneath it, is held to_
 
     You link a profile to a [Use Case](index.md). It then applies to
     that Use Case and to every Use Case beneath it in the
-    [Use Case Tree](../use-case-tree.md).
+    [Use Case Tree](../use-case-tree.md), at any depth.
 
     ## Example
 
@@ -46,50 +46,39 @@ Use Case beneath it, is held to_
     Nobody has to tell the Loan Approval team about the Data Catalog
     Profile. It applies because Loan Approval is a part of Banking.
 
-    ## Why it Matters
+    ## Why Use Application Profiles?
 
-    - **State a rule once**: A rule for all of Banking is in one place,
-      not in every Use Case.
-    - **Nothing is forgotten**: A new Use Case follows the profiles of
-      its place in the tree from the first day.
-    - **Clear ownership**: You can see which Use Case asks for a rule.
+    1. **One place for a rule** — A rule for all of Banking is stated
+       once, not in every Use Case.
+
+    2. **Nothing is forgotten** — A new Use Case, or one that moves in
+       the tree, has the profiles of its place at once.
+
+    3. **Clear ownership** — You can see which Use Case asks for a rule.
 
     ## Where to State a Profile
 
-    - **State it on the highest Use Case that it is true for**, and do
-      not repeat it beneath.
-    - **Choose a business area**, such as Banking. A company is not a
-      Use Case.
+    - **State it on the highest Use Case that it is true for.** That is
+      often a business area, such as Banking. A company is not a Use
+      Case.
     - **Do not try to replace a profile from above.** Profiles add up.
       If a rule does not fit every Use Case beneath, state the profile
       lower in the tree.
+    - **Reuse passes nothing on.** A Use Case that is also used in
+      another part of the tree keeps the profiles of its own place.
 
-=== "Data & Tech Audience"
+    ## Profile, Standard or Check?
 
-    ## How Inheritance Works
-
-    The profiles of a Use Case are those that it states and those that
-    any Use Case above it states, at any depth.
-
-    - Only `partOf` passes profiles on. A Use Case that is `usedIn`
-      another keeps the profiles of its own place in the tree.
-    - The inherited profiles are not stored. A query finds them, so a
-      Use Case that moves in the tree has the right profiles at once.
-    - A profile says what the data is held to. It does not prove that
-      the data passes. Check that with the rules of the profile, for
-      example in SHACL.
-
-    ## Profiles and Standards
-
-    | Link | Says | Inherited |
-    | --- | --- | --- |
-    | Application Profile | The data of the Use Case is held to this profile | Yes |
-    | Conforms to | The Use Case itself conforms to a standard | No |
-
-    A profile is often based on a standard. For example, a Data Catalog
-    Profile adds rules to
-    [DCAT](https://www.w3.org/TR/vocab-dcat-3/). The profile itself
-    names that standard, so the Use Case does not have to.
+    - **A profile is often based on a standard.** For example, a Data
+      Catalog Profile adds rules to
+      [DCAT](https://www.w3.org/TR/vocab-dcat-3/). The profile itself
+      names that standard, so the Use Case does not have to.
+    - **A Use Case can also conform to a standard itself.** That says
+      something about the Use Case, not about its data, and the Use
+      Cases beneath it do not inherit it.
+    - **A profile does not prove that the data is good.** It says what
+      the data is held to. Check the data with the rules of the profile,
+      for example in SHACL.
 
 === "Ontology"
 
@@ -109,6 +98,7 @@ Use Case beneath it, is held to_
     | `prof:Profile` | the class of the profile |
     | `prof:isProfileOf` | what the profile is based on |
     | `prof:hasResource` | the files of the profile, such as its SHACL shapes |
+    | `use-case:partOf` | from a Use Case to the one above it; only this link passes profiles on, `use-case:usedIn` does not |
     | `dcterms:conformsTo` | a standard that the Use Case itself conforms to; not inherited |
 
     ## Example
@@ -141,8 +131,8 @@ Use Case beneath it, is held to_
         use-case:partOf ex:Lending .
     ```
 
-    This query finds the profiles of every Use Case, and the Use Case
-    that states each one:
+    The inherited profiles are not stored. This query finds the profiles
+    of every Use Case, and the Use Case that states each one:
 
     ```sparql
     PREFIX artgov: <https://ekgf.org/ontology/artifact-governance#>

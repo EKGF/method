@@ -229,10 +229,8 @@ business outcomes within the Use Case Tree_
       [Ontology](../ontology.md) for more details.
 
     - **Application profiles** — The rules and vocabularies that the
-      data of the use case is held to.
-      A use case inherits the profiles of every use case above it.
-      See [Application Profile](application-profile.md) for more
-      details.
+      data of the use case, and of all use cases beneath it, is held to.
+      See [Application Profile](application-profile.md) for more details.
 
     - **Workflows** — The process flows and orchestration that
       coordinate multiple stories and data flows.
@@ -784,8 +782,6 @@ business outcomes within the Use Case Tree_
         - A Use Case can state **zero or more
           [Application Profiles](application-profile.md)**, and
           inherits those of every Use Case above it.
-        - Several Use Cases can state the same profile. A Use Case
-          does not own it.
 
     - **Data Element vocabularies (optional, mixed)**
         - A Use Case can have **zero or more relationships** to Data
