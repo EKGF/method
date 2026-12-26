@@ -138,6 +138,11 @@ Stories within a Use Case to achieve desired business Outcomes_
     Workflows specify which [Personas](persona/index.md) are involved
     in each step.
 
+    A Persona that is only asked for an approval may play no Story. It
+    then still has a
+    [Use Case Involvement](persona/use-case-involvement.md) that says
+    why it is involved.
+
     Together with their links to Use Cases, Stories, Concepts and
     Outcomes, this ensures that workflows are not isolated process
     definitions but part of a cohesive, semantic model of the
