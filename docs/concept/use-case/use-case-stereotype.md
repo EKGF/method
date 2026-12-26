@@ -11,408 +11,434 @@ date: 2024-12-30
 
 # Use Case Stereotype
 
-## Overview
+<!--summary-start-->
 
-A **Use Case Stereotype** is an organization-defined categorization of
-a [Use Case](index.md) that makes it recognizable in the local
-language without changing the underlying model. While the Use Case
-Tree Method treats everything as a "Use Case", stereotypes allow
-organizations to use their own familiar terminology (like "Business
-Capability", "Data Domain", "Application", etc.) while maintaining the
-structural consistency of the method.
+_An organization-defined categorization of a use case that makes it
+recognizable in the local language_
 
-By default, the stereotype is simply "Use Case". However, many
-organizations use different type names for scopes that are effectively
-the same concept in the Use Case Tree Method.
+<!--summary-end-->
 
-## Purpose
+=== "Overview"
 
-Use Case Stereotypes serve several important purposes:
+    ## What Is a Use Case Stereotype?
 
-1. **Local Language Recognition** — Organizations can use terminology
-   that resonates with their culture and existing frameworks (e.g.,
-   "Business Capability Area", "Data Domain", "Technical Component")
+    A **Use Case Stereotype** is an organization-defined
+    categorization of a [Use Case](index.md) that makes it
+    recognizable in the local language without changing the underlying
+    model. While the Use Case Tree Method treats everything as a "Use
+    Case", stereotypes allow organizations to use their own familiar
+    terminology (like "Business Capability", "Data Domain",
+    "Application", etc.) while maintaining the structural consistency
+    of the method.
 
-2. **Structural Guidance** — Stereotypes can define rules about how
-   use cases relate to each other, including constraints like "allowed
-   parent stereotypes" and "allowed child stereotypes", which
-   stereotypes can be a root, and which can have Stories
+    By default, the stereotype is simply "Use Case". However, many
+    organizations use different type names for scopes that are
+    effectively the same concept in the Use Case Tree Method.
 
-3. **Domain Boundaries** — Stereotypes help clarify the scope and
-   level of abstraction for different parts of the Use Case Tree
+    ## Purpose
 
-4. **Governance** — Stereotypes provide a mechanism for enforcing
-   organizational standards and patterns in the Use Case Tree
-   structure
+    Use Case Stereotypes serve several important purposes:
 
-## Key Characteristics
+    1. **Local Language Recognition** — Organizations can use
+       terminology that resonates with their culture and existing
+       frameworks (e.g., "Business Capability Area", "Data Domain",
+       "Technical Component")
 
-### Organization-Defined
+    2. **Structural Guidance** — Stereotypes can define rules about
+       how use cases relate to each other, including constraints like
+       "allowed parent stereotypes" and "allowed child stereotypes",
+       which stereotypes can be a root, and which can have Stories
 
-Unlike [Outcome Stereotypes](../outcome/outcome-stereotype.md) which
-have common industry patterns (Goals, KPIs, etc.), Use Case
-Stereotypes are **entirely organization-defined**. Each organization
-creates the stereotypes that make sense for their context,
-terminology, and governance needs.
+    3. **Domain Boundaries** — Stereotypes help clarify the scope and
+       level of abstraction for different parts of the Use Case Tree
 
-### Arbitrary Number
+    4. **Governance** — Stereotypes provide a mechanism for enforcing
+       organizational standards and patterns in the Use Case Tree
+       structure
 
-Organizations can define **any number** of stereotypes. There's no
-prescribed set—create as many or as few as needed to support your
-organizational structure and communication needs.
+    ## Key Characteristics
 
-### Relationship Constraints
+    ### Organization-Defined
 
-Stereotypes can define constraints about how use cases with different
-stereotypes can relate to each other:
+    Unlike [Outcome Stereotypes](../outcome/outcome-stereotype.md)
+    which have common industry patterns (Goals, KPIs, etc.), Use Case
+    Stereotypes are **entirely organization-defined**. Each
+    organization creates the stereotypes that make sense for their
+    context, terminology, and governance needs.
 
-- **Allowed parent stereotypes** — What type of use case can be the
-  parent of this type?
-- **Allowed child stereotypes** — What types of use cases can be
-  children of this type?
-- **Root** — Can this type be a root, which is a use case without a
-  parent? If you name the stereotypes that can be a root, every other
-  use case without a parent is an error. This finds use cases that
-  were never given a place in the tree.
-- **Stories** — Can this type have
-  [Stories](../story/index.md)? By default it can. Opt out for types
-  that only group other use cases.
+    ### Arbitrary Number
 
-These constraints help maintain consistency and prevent structural
-errors in the Use Case Tree.
+    Organizations can define **any number** of stereotypes. There's no
+    prescribed set—create as many or as few as needed to support your
+    organizational structure and communication needs.
 
-## Common Stereotype Examples
+    ### Relationship Constraints
 
-While each organization defines its own stereotypes, here are some
-common patterns:
+    Stereotypes can define constraints about how use cases with
+    different stereotypes can relate to each other:
 
-### Business Capability Hierarchy
+    - **Allowed parent stereotypes** — What type of use case can be
+      the parent of this type?
+    - **Allowed child stereotypes** — What types of use cases can be
+      children of this type?
+    - **Root** — Can this type be a root, which is a use case without
+      a parent? If you name the stereotypes that can be a root, every
+      other use case without a parent is an error. This finds use
+      cases that were never given a place in the tree.
+    - **Stories** — Can this type have [Stories](../story/index.md)?
+      By default it can. Opt out for types that only group other use
+      cases.
 
-Many organizations use stereotypes to represent levels in their
-business capability model:
+    These constraints help maintain consistency and prevent structural
+    errors in the Use Case Tree.
 
-#### Business Capability Area
+    ## Common Stereotype Examples
 
-The highest level of business capability organization.
+    While each organization defines its own stereotypes, here are some
+    common patterns:
 
-**Constraints:**
+    ### Business Capability Hierarchy
 
-- **Allowed children:** Business Capability Domain only
-- **Allowed parents:** None (typically a root use case)
+    Many organizations use stereotypes to represent levels in their
+    business capability model:
 
-**Example:**
+    #### Business Capability Area
 
-> "Customer Management", "Product Development", "Supply Chain"
+    The highest level of business capability organization.
 
-#### Business Capability Domain
+    **Constraints:**
 
-A domain within a capability area.
+    - **Allowed children:** Business Capability Domain only
+    - **Allowed parents:** None (typically a root use case)
 
-**Constraints:**
+    **Example:**
 
-- **Allowed parent:** Business Capability Area
-- **Allowed children:** Business Capability
+    > "Customer Management", "Product Development", "Supply Chain"
 
-**Example:**
+    #### Business Capability Domain
 
-> "Customer Onboarding", "Customer Support", "Customer Analytics"
-> (within Customer Management area)
+    A domain within a capability area.
 
-#### Business Capability
+    **Constraints:**
 
-A specific business capability that delivers business outcomes.
+    - **Allowed parent:** Business Capability Area
+    - **Allowed children:** Business Capability
 
-**Constraints:**
+    **Example:**
 
-- **Allowed parent:** Business Capability Domain
-- **Allowed children:** Any (can contain more specific capabilities,
-  services, components, etc.)
+    > "Customer Onboarding", "Customer Support", "Customer Analytics"
+    > (within Customer Management area)
 
-**Example:**
+    #### Business Capability
 
-> "Process Customer Application", "Verify Customer Identity", "Open
-> Customer Account"
+    A specific business capability that delivers business outcomes.
 
-### Data Architecture Stereotypes
+    **Constraints:**
 
-#### Data Domain
+    - **Allowed parent:** Business Capability Domain
+    - **Allowed children:** Any (can contain more specific
+      capabilities, services, components, etc.)
 
-A bounded area of data responsibility and governance.
+    **Example:**
 
-**Example:**
+    > "Process Customer Application", "Verify Customer Identity", "Open
+    > Customer Account"
 
-> "Customer Data Domain", "Product Data Domain", "Financial Data
-> Domain"
+    ### Data Architecture Stereotypes
 
-#### Data Product
+    #### Data Domain
 
-A specific data product within a data domain (could also be modeled as
-a regular Use Case with a stereotype).
+    A bounded area of data responsibility and governance.
 
-**Example:**
+    **Example:**
 
-> "Customer 360 View", "Product Catalog", "Transaction History"
+    > "Customer Data Domain", "Product Data Domain", "Financial Data
+    > Domain"
 
-#### Data Transformation
+    #### Data Product
 
-A use case that turns one or more input datasets into one or more
-output datasets, also known as extract, transform and load (ETL). It
-usually runs in batch, in a pipeline.
+    A specific data product within a data domain (could also be
+    modeled as a regular Use Case with a stereotype).
 
-Most of its Stories have the
-[stereotype Transformation](../story/story-stereotype.md#transformation).
-Together they form a directed acyclic graph (DAG) that sets the order
-in which they run.
+    **Example:**
 
-**Example:**
+    > "Customer 360 View", "Product Catalog", "Transaction History"
 
-> "Convert Supplier Records", "Load Product Catalog", "Merge
-> Customer Sources"
+    #### Data Transformation
 
-### Technical Architecture Stereotypes
+    A use case that turns one or more input datasets into one or more
+    output datasets, also known as extract, transform and load (ETL).
+    It usually runs in batch, in a pipeline.
 
-#### Technical Capability
+    Most of its Stories have the [stereotype
+    Transformation](../story/story-stereotype.md#transformation).
+    Together they form a directed acyclic graph (DAG) that sets the
+    order in which they run.
 
-A technical capability that supports business capabilities.
+    **Example:**
 
-**Example:**
+    > "Convert Supplier Records", "Load Product Catalog", "Merge
+    > Customer Sources"
 
-> "Identity & Access Management", "API Gateway", "Event Streaming"
+    ### Technical Architecture Stereotypes
 
-#### Architecture Component
+    #### Technical Capability
 
-A structural component in the enterprise architecture.
+    A technical capability that supports business capabilities.
 
-**Example:**
+    **Example:**
 
-> "Authentication Service", "Authorization Service", "Audit Service"
+    > "Identity & Access Management", "API Gateway", "Event Streaming"
 
-#### Module
+    #### Architecture Component
 
-A deployable module or package of functionality.
+    A structural component in the enterprise architecture.
 
-**Example:**
+    **Example:**
 
-> "Customer UI Module", "Payment Processing Module", "Reporting
-> Module"
+    > "Authentication Service", "Authorization Service", "Audit Service"
 
-#### API Service
+    #### Module
 
-A service exposed via API.
+    A deployable module or package of functionality.
 
-**Example:**
+    **Example:**
 
-> "Customer API", "Product API", "Order API"
+    > "Customer UI Module", "Payment Processing Module", "Reporting
+    > Module"
 
-#### Application
+    #### API Service
 
-A complete application or system.
+    A service exposed via API.
 
-**Example:**
+    **Example:**
 
-> "Customer Portal", "Mobile Banking App", "Admin Dashboard"
+    > "Customer API", "Product API", "Order API"
 
-## Defining Your Stereotypes
+    #### Application
 
-When defining Use Case Stereotypes for your organization, consider:
+    A complete application or system.
 
-### 1. Align with Existing Frameworks
+    **Example:**
 
-If your organization already uses frameworks like:
+    > "Customer Portal", "Mobile Banking App", "Admin Dashboard"
 
-- **Business Capability Models** — Use stereotypes that match your
-  capability hierarchy levels
-- **Data Mesh** — Use stereotypes like "Data Domain", "Data Product"
-- **Enterprise Architecture Frameworks** (TOGAF, Zachman, etc.) — Use
-  stereotypes that align with your architecture views
-- **Microservices Architecture** — Use stereotypes like "Service",
-  "API", "Component"
+    ## Defining Your Stereotypes
 
-### 2. Define Clear Hierarchies
+    When defining Use Case Stereotypes for your organization,
+    consider:
 
-Establish clear rules about:
+    ### 1. Align with Existing Frameworks
 
-- Which stereotypes can be parents of which other stereotypes
-- Which stereotypes can be children of which other stereotypes
-- Which stereotypes must be at the root level
-- Which stereotypes must be leaf nodes
+    If your organization already uses frameworks like:
 
-### 3. Keep It Simple Initially
+    - **Business Capability Models** — Use stereotypes that match your
+      capability hierarchy levels
+    - **Data Mesh** — Use stereotypes like "Data Domain", "Data
+      Product"
+    - **Enterprise Architecture Frameworks** (TOGAF, Zachman, etc.) —
+      Use stereotypes that align with your architecture views
+    - **Microservices Architecture** — Use stereotypes like "Service",
+      "API", "Component"
 
-Start with a small set of stereotypes:
+    ### 2. Define Clear Hierarchies
 
-- Don't try to define every possible stereotype upfront
-- Begin with 3-5 key stereotypes that address your most important
-  organizational needs
-- Add more stereotypes as patterns emerge and needs become clear
-- Refine constraints based on actual usage patterns
+    Establish clear rules about:
 
-### 4. Document the Purpose
+    - Which stereotypes can be parents of which other stereotypes
+    - Which stereotypes can be children of which other stereotypes
+    - Which stereotypes must be at the root level
+    - Which stereotypes must be leaf nodes
 
-For each stereotype, document:
+    ### 3. Keep It Simple Initially
 
-- **Purpose** — Why does this stereotype exist?
-- **Scope** — What level of abstraction does it represent?
-- **Constraints** — What parent/child relationships are allowed?
-- **Examples** — What are typical use cases with this stereotype?
-- **Guidance** — When should teams use this stereotype?
+    Start with a small set of stereotypes:
 
-## Relationship to Use Case Tree Structure
+    - Don't try to define every possible stereotype upfront
+    - Begin with 3-5 key stereotypes that address your most important
+      organizational needs
+    - Add more stereotypes as patterns emerge and needs become clear
+    - Refine constraints based on actual usage patterns
 
-Use Case Stereotypes work within the fundamental structure of the Use
-Case Tree:
+    ### 4. Document the Purpose
 
-### partOf (Ownership)
+    For each stereotype, document:
 
-Stereotypes don't change the ownership relationship. A child use case
-is still **owned** by its parent, regardless of their stereotypes. The
-stereotypes simply add validation rules about what types of ownership
-relationships are valid.
+    - **Purpose** — Why does this stereotype exist?
+    - **Scope** — What level of abstraction does it represent?
+    - **Constraints** — What parent/child relationships are allowed?
+    - **Examples** — What are typical use cases with this stereotype?
+    - **Guidance** — When should teams use this stereotype?
 
-**Example:**
+    ## Relationship to Use Case Tree Structure
 
-> A "Business Capability" (child) can only be part of a "Business
-> Capability Domain" (parent). This constraint is enforced by the
-> stereotypes, but the underlying relationship is still `partOf`.
+    Use Case Stereotypes work within the fundamental structure of the
+    Use Case Tree:
 
-### usedIn (Reuse)
+    ### partOf (Ownership)
 
-You can agree on rules for reuse relationships as well. The EKGF
-ontologies have no property for these, so state them yourself. For
-example, you might specify that a "Data Domain" can be used in any use
-case, but a "Business Capability" can only be used in other "Business
-Capability" use cases.
+    Stereotypes don't change the ownership relationship. A child use
+    case is still **owned** by its parent, regardless of their
+    stereotypes. The stereotypes simply add validation rules about
+    what types of ownership relationships are valid.
 
-### Tree Flexibility
+    **Example:**
 
-Even with stereotype constraints, the Use Case Tree remains flexible:
+    > A "Business Capability" (child) can only be part of a "Business
+    > Capability Domain" (parent). This constraint is enforced by the
+    > stereotypes, but the underlying relationship is still `partOf`.
 
-- Constraints guide structure but don't overly restrict it
-- You can evolve stereotypes as your organization learns
-- You can relax constraints when needed for valid use cases
-- The underlying "everything is a Use Case" model remains intact
+    ### usedIn (Reuse)
 
-## Stereotypes vs. Other Categorizations
+    You can agree on rules for reuse relationships as well. The EKGF
+    ontologies have no property for these, so state them yourself. For
+    example, you might specify that a "Data Domain" can be used in any
+    use case, but a "Business Capability" can only be used in other
+    "Business Capability" use cases.
 
-### Use Case Stereotype vs. Outcome Stereotype
+    ### Tree Flexibility
 
-- **[Outcome Stereotypes](../outcome/outcome-stereotype.md)** —
-  Categorize the "why" (Goals, KPIs, Success Criteria)
-- **Use Case Stereotypes** — Categorize the "what" (Capabilities,
-  Domains, Components)
+    Even with stereotype constraints, the Use Case Tree remains
+    flexible:
 
-Both types of stereotypes can be used together. A "Business Capability
-Area" (Use Case Stereotype) might have "Goals" and "KPIs" (Outcome
-Stereotypes) associated with it.
+    - Constraints guide structure but don't overly restrict it
+    - You can evolve stereotypes as your organization learns
+    - You can relax constraints when needed for valid use cases
+    - The underlying "everything is a Use Case" model remains intact
 
-### Use Case Stereotype vs. Story Stereotype
+    ## Stereotypes vs. Other Categorizations
 
-A [Story Stereotype](../story/story-stereotype.md) categorizes a
-single Story by its primary purpose, such as Query or Validation Rule.
-A Use Case Stereotype categorizes the Use Case that owns the Story.
+    ### Use Case Stereotype vs. Outcome Stereotype
 
-### Use Case Stereotype vs. Persona Type
+    - **[Outcome Stereotypes](../outcome/outcome-stereotype.md)** —
+      Categorize the "why" (Goals, KPIs, Success Criteria)
+    - **Use Case Stereotypes** — Categorize the "what" (Capabilities,
+      Domains, Components)
 
-A [Persona Hierarchy](../persona/persona-hierarchy.md) categorizes "who"
-interacts with use cases. Use Case Stereotypes categorize the use
-cases themselves. These are complementary categorizations:
+    Both types of stereotypes can be used together. A "Business
+    Capability Area" (Use Case Stereotype) might have "Goals" and
+    "KPIs" (Outcome Stereotypes) associated with it.
 
-- A "Customer Portal" (Use Case Stereotype: Application) might be used
-  by "End User" (Persona Type: Human)
-- A "Data Domain" (Use Case Stereotype) might be accessed by "System"
-  (Persona Type: Non-Human)
+    ### Use Case Stereotype vs. Story Stereotype
 
-## Best Practices
+    A [Story Stereotype](../story/story-stereotype.md) categorizes a
+    single Story by its primary purpose, such as Query or Validation
+    Rule. A Use Case Stereotype categorizes the Use Case that owns the
+    Story.
 
-1. **Start with business language** — Use terminology that business
-   stakeholders already understand and use
+    ### Use Case Stereotype vs. Persona Type
 
-2. **Align with existing models** — If you have a business capability
-   model or enterprise architecture framework, align stereotypes with
-   those structures
+    A [Persona Hierarchy](../persona/persona-hierarchy.md) categorizes
+    "who" interacts with use cases. Use Case Stereotypes categorize
+    the use cases themselves. These are complementary categorizations:
 
-3. **Define constraints thoughtfully** — Constraints should guide good
-   structure, not create bureaucratic overhead
+    - A "Customer Portal" (Use Case Stereotype: Application) might be
+      used by "End User" (Persona Type: Human)
+    - A "Data Domain" (Use Case Stereotype) might be accessed by
+      "System" (Persona Type: Non-Human)
 
-4. **Document and communicate** — Make sure everyone understands what
-   each stereotype means and when to use it
+    ## Best Practices
 
-5. **Evolve based on usage** — Monitor how teams use stereotypes and
-   refine them based on actual patterns and needs
+    1. **Start with business language** — Use terminology that
+       business stakeholders already understand and use
 
-6. **Don't over-engineer** — Remember that stereotypes are just labels
-   that add semantic meaning. The underlying Use Case concept remains
-   the same.
+    2. **Align with existing models** — If you have a business
+       capability model or enterprise architecture framework, align
+       stereotypes with those structures
 
-7. **Enforce programmatically** — If you define constraints, implement
-   them in your tooling to prevent invalid structures
+    3. **Define constraints thoughtfully** — Constraints should guide
+       good structure, not create bureaucratic overhead
 
-## Implementation Considerations
+    4. **Document and communicate** — Make sure everyone understands
+       what each stereotype means and when to use it
 
-### Validation
+    5. **Evolve based on usage** — Monitor how teams use stereotypes
+       and refine them based on actual patterns and needs
 
-State the constraints as data, so that every tool applies the same
-rules. The EKGF
-[Use Case Ontology](https://github.com/EKGF/ekg-ontologies/blob/main/ekgf-use-case.ttl)
-and
-[Story Ontology](https://github.com/EKGF/ekg-ontologies/blob/main/ekgf-story.ttl)
-define a property for each constraint, and SHACL shapes that check it:
+    6. **Don't over-engineer** — Remember that stereotypes are just
+       labels that add semantic meaning. The underlying Use Case
+       concept remains the same.
 
-| Property of the stereotype | Meaning |
-| --- | --- |
-| `use-case:allowedChildStereoType` | What can be a direct child |
-| `use-case:allowedParentStereoType` | What can be the parent |
-| `use-case:canBeRoot` | Whether it can be a root |
-| `story:canHaveStories` | Whether it can have Stories |
+    7. **Enforce programmatically** — If you define constraints,
+       implement them in your tooling to prevent invalid structures
 
-For example:
+    ## Implementation Considerations
 
-```turtle
-@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix use-case: <https://ekgf.org/ontology/use-case#> .
-@prefix story: <https://ekgf.org/ontology/story#> .
-@prefix ex: <https://example.org/> .
+    ### Validation
 
-ex:Enterprise a use-case:UseCaseStereoType ;
-    rdfs:label "Enterprise"@en ;
-    use-case:canBeRoot true .
+    State the constraints as data, so that every tool applies the same
+    rules. The [Ontology tab](#ontology) shows how.
 
-ex:CapabilityArea a use-case:UseCaseStereoType ;
-    rdfs:label "Capability Area"@en ;
-    use-case:allowedChildStereoType ex:CapabilityDomain ;
-    story:canHaveStories false .
+    ### Migration
 
-ex:CapabilityDomain a use-case:UseCaseStereoType ;
-    rdfs:label "Capability Domain"@en ;
-    use-case:allowedParentStereoType ex:CapabilityArea .
-```
+    When introducing or changing stereotypes:
 
-A stereotype without a constraint is free: it can have any child, any
-parent and Stories. Roots work differently. As soon as one stereotype
-has `use-case:canBeRoot true`, every other use case without a parent
-is rejected, including one without a stereotype.
+    - **Grandfather existing structure** — Don't break existing use
+      cases
+    - **Provide migration guidance** — Help teams update to new
+      stereotypes
+    - **Support transitions** — Allow time for gradual adoption
+    - **Version your rules** — Track changes to stereotype definitions
+      over time
 
-### Migration
+    ### Tooling Support
 
-When introducing or changing stereotypes:
+    Ensure your Use Case Tree management tools support:
 
-- **Grandfather existing structure** — Don't break existing use cases
-- **Provide migration guidance** — Help teams update to new
-  stereotypes
-- **Support transitions** — Allow time for gradual adoption
-- **Version your rules** — Track changes to stereotype definitions
-  over time
+    - **Stereotype selection** — Easy UI for choosing stereotypes
+    - **Constraint validation** — Real-time feedback on valid/invalid
+      relationships
+    - **Stereotype filtering** — Ability to view the tree filtered by
+      stereotype
+    - **Reporting** — Analytics on stereotype usage and distribution
 
-### Tooling Support
+=== "Ontology"
 
-Ensure your Use Case Tree management tools support:
+    <span id="ontology"></span>
+    ## Facts
 
-- **Stereotype selection** — Easy UI for choosing stereotypes
-- **Constraint validation** — Real-time feedback on valid/invalid
-  relationships
-- **Stereotype filtering** — Ability to view the tree filtered by
-  stereotype
-- **Reporting** — Analytics on stereotype usage and distribution
+    A Use Case refers to its stereotype with
+    `use-case:hasStereoType`. It has at most one. A stereotype is an
+    individual of the class `use-case:UseCaseStereoType`.
+
+    ### Constraints
+
+    The EKGF
+    [Use Case Ontology](https://github.com/EKGF/ekg-ontologies/blob/main/ekgf-use-case.ttl)
+    and
+    [Story Ontology](https://github.com/EKGF/ekg-ontologies/blob/main/ekgf-story.ttl)
+    define a property for each constraint, and SHACL shapes that check it:
+
+    | Property of the stereotype | Meaning |
+    | --- | --- |
+    | `use-case:allowedChildStereoType` | What can be a direct child |
+    | `use-case:allowedParentStereoType` | What can be the parent |
+    | `use-case:canBeRoot` | Whether it can be a root |
+    | `story:canHaveStories` | Whether it can have Stories |
+
+    For example:
+
+    ```turtle
+    @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+    @prefix use-case: <https://ekgf.org/ontology/use-case#> .
+    @prefix story: <https://ekgf.org/ontology/story#> .
+    @prefix ex: <https://example.org/> .
+
+    ex:CapabilityArea a use-case:UseCaseStereoType ;
+        rdfs:label "Capability Area"@en ;
+        use-case:canBeRoot true ;
+        use-case:allowedChildStereoType ex:CapabilityDomain ;
+        story:canHaveStories false .
+
+    ex:CapabilityDomain a use-case:UseCaseStereoType ;
+        rdfs:label "Capability Domain"@en ;
+        use-case:allowedParentStereoType ex:CapabilityArea .
+    ```
+
+    A stereotype without a constraint is free: it can have any child, any
+    parent and Stories. Roots work differently. As soon as one stereotype
+    has `use-case:canBeRoot true`, every other use case without a parent
+    is rejected, including one without a stereotype.
 
 ## See Also
 

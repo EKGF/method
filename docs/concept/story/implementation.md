@@ -23,7 +23,7 @@ in the Enterprise Knowledge Graph_
 
 <!--summary-end-->
 
-=== "Business & Management Audience"
+=== "Overview"
 
     ## What is a Story Implementation?
 
@@ -37,6 +37,16 @@ in the Enterprise Knowledge Graph_
     Think of it this way: the Story is the business
     requirement, and the Story Implementation is the
     solution that fulfills it.
+
+    This concrete, executable component can take several forms.
+    Every Story Implementation has an **implementation type** that
+    specifies which one. Common implementation types include:
+
+    - **Query** — A query or set of queries in any query
+      language (SPARQL, SQL, Cypher, GQL, etc.)
+    - **API** — An API endpoint or service
+    - **Pipeline** — An ETL pipeline or data transformation
+    - **UI** — A user interface component
 
     ## Why separate Story from Implementation?
 
@@ -56,8 +66,6 @@ in the Enterprise Knowledge Graph_
       are immediately visible, highlighting unmet business
       requirements
 
-    ## How does this affect business stakeholders?
-
     As a business stakeholder, you typically do not need to
     worry about Story Implementations directly.
     However, knowing they exist helps you understand:
@@ -67,30 +75,10 @@ in the Enterprise Knowledge Graph_
     - How changes to requirements might affect existing
       implementations
 
-=== "Data & Tech Audience"
+    ## One Story, multiple implementations
 
-    ## What is a Story Implementation?
-
-    A **Story Implementation** is the technical artifact
-    that realizes a [Story](index.md).
-    Where a Story is a logical, business-level description
-    of a unit of work, the Story Implementation is the
-    concrete, executable component that delivers on that
-    requirement.
-
-    Every Story Implementation has an **implementation type**
-    that specifies what form it takes.
-    Common implementation types include:
-
-    - **Query** — A query or set of queries in any query
-      language (SPARQL, SQL, Cypher, GQL, etc.)
-    - **API** — An API endpoint or service
-    - **Pipeline** — An ETL pipeline or data transformation
-    - **UI** — A user interface component
-
-    ## Relationship to Story
-
-    A single Story can have **multiple** Story
+    Each Story Implementation belongs to exactly **one**
+    Story, but a single Story can have **multiple** Story
     Implementations.
     This is common in scenarios such as:
 
@@ -102,9 +90,6 @@ in the Enterprise Knowledge Graph_
     - **Performance optimization** — A specialized
       implementation for high-volume scenarios alongside a
       general-purpose one
-
-    Each Story Implementation belongs to exactly **one**
-    Story.
 
     ## Lifecycle
 
@@ -123,19 +108,16 @@ in the Enterprise Knowledge Graph_
 
     Because the EKG knows about both Stories and their
     Implementations, it can continuously verify that each
-    Implementation still correctly delivers the
-    requirements defined by its Story.
-    When code, ontologies, or data pipelines change, the
-    EKG can detect whether existing Implementations are
-    still functioning as expected.
+    Implementation still correctly delivers the requirements defined
+    by its Story. When code, ontologies, or data pipelines change, the
+    EKG can detect whether existing Implementations are still
+    functioning as expected.
 
     ## Relationship to Other Concepts
 
-    Story Implementations connect to several other concepts
-    in the model:
+    Story Implementations connect to other concepts in the
+    model:
 
-    - **[Story](index.md)** — Each Implementation realizes
-      exactly one Story
     - **[Workflow](../workflow.md)** — Implementations are
       invoked as part of workflow execution
     - **[Concepts](../concept/index.md)** — Implementations

@@ -20,12 +20,12 @@ _What one Story adds to a broad Outcome, in its own words after
 
 <!--summary-end-->
 
-=== "Business & Management Audience"
+=== "Overview"
 
     ## What is an Outcome Contribution?
 
-    An [Outcome](index.md) such as Operational Efficiency is broad, and
-    many [Stories](../story/index.md) share it. An **Outcome
+    An [Outcome](index.md) such as Operational Efficiency is broad,
+    and many [Stories](../story/index.md) share it. An **Outcome
     Contribution** says what one Story adds to it:
 
     > _As a KYC Analyst, I want to see a customer in one view, so that
@@ -50,10 +50,8 @@ _What one Story adds to a broad Outcome, in its own words after
     - **Do not repeat the Story.** "So that we can see the customer"
       adds nothing.
 
-    The phrase is optional. Without it, the Story ends with the Outcome
-    itself: "so that I can achieve Operational Efficiency".
-
-=== "Data & Tech Audience"
+    The phrase is optional. Without it, the Story ends with the
+    Outcome itself: "so that I can achieve Operational Efficiency".
 
     ## A Story and Its Contributions
 

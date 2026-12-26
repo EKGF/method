@@ -24,7 +24,7 @@ queries, ontologies, shapes, taxonomies, APIs, or source repositories_
 
 <!--summary-end-->
 
-=== "Business & Management Audience"
+=== "Overview"
 
     ## What is a technical manifestation?
 
@@ -35,21 +35,17 @@ queries, ontologies, shapes, taxonomies, APIs, or source repositories_
 
     Business Terms focus on how people talk. Technical Manifestations
     focus on how systems speak. Linking both to the same Data Element
-    gives
-    traceability from business language to concrete implementation
-    details.
+    gives traceability from business language to concrete
+    implementation details.
 
     ## Why it matters
 
     - **Automated discovery**: repositories can be scanned for where
       Data Elements appear.
     - **Impact analysis**: a Data Element change can be traced to
-      affected
-      code, queries, columns, shapes, and ontology terms.
+      affected code, queries, columns, shapes, and ontology terms.
     - **Transparency**: business meaning is linked to the exact
       technical surfaces that implement it.
-
-=== "Data & Tech Audience"
 
     ## Technical manifestations in code and data
 
@@ -75,12 +71,13 @@ queries, ontologies, shapes, taxonomies, APIs, or source repositories_
 
     OWL and SHACL bindings are Technical Manifestations too. A Data
     Element should not directly say that it represents
-    `hospital:Patient`. Instead, it links to an `OWLClassManifestation`
-    whose `manifestationResource` is `hospital:Patient`.
+    `hospital:Patient`. Instead, it links to an
+    `OWLClassManifestation` whose `manifestationResource` is
+    `hospital:Patient`.
 
     This separates the shared meaning from its representations and
-    lets one Data Element have multiple ontology, shape, taxonomy, query
-    and code manifestations across use cases and systems.
+    lets one Data Element have multiple ontology, shape, taxonomy,
+    query and code manifestations across use cases and systems.
 
 === "Ontology"
 

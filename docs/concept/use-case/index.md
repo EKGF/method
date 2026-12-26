@@ -21,7 +21,7 @@ business outcomes within the Use Case Tree_
 
 <!--summary-end-->
 
-=== "Business & Management Audience"
+=== "Overview"
 
     ## What Is a Use Case?
 
@@ -30,33 +30,40 @@ business outcomes within the Use Case Tree_
     resulting in a specific business outcome.
 
     Use cases start as ideas that can come from anyone in the
-    organization at any time.
-    These ideas are captured in the
-    [**Use Case Tree**](../use-case-tree.md) — a data structure that
+    organization at any time. These ideas are captured in the [**Use
+    Case Tree**](../use-case-tree.md) — a data structure that
     organizes business capabilities into a hierarchical structure,
-    starting on a whiteboard and showing how components of the business
-    break down into smaller components.
+    starting on a whiteboard and showing how components of the
+    business break down into smaller components.
+
+    Each use case is a node in that tree, acting as a semantic package
+    that can be discovered, versioned, and reused across the
+    enterprise. If you know use cases from UML, see
+    [how they differ](#uml-use-cases).
 
     ## Open Contribution Model
 
     Anyone should be able to contribute ideas that may or may not end
-    up as fully implemented use cases in the organization's
-    [Use Case Tree](../use-case-tree.md), whether they are viable or not.
-    If an idea for a use case is rejected, the rationale should be
-    shared with everyone so that everyone can learn and avoid wasting
-    time on that idea again.
+    up as fully implemented use cases in the organization's [Use Case
+    Tree](../use-case-tree.md), whether they are viable or not. If an
+    idea for a use case is rejected, the rationale should be shared
+    with everyone so that everyone can learn and avoid wasting time on
+    that idea again.
 
     !!! important "Let people contribute"
 
-        A Use Case is a **shared, living artifact** across the full end-to-end lifecycle
-        (Plan → Build → Run → evolve).
-        Everyone involved — knowledge workers, specialist users, data architects,
-        technical architects, ontologists, end users, business executives — literally anyone —
-        should be able to **read it**, **talk about the same Use Case (the same version)**,
-        and **contribute what they know** as the work progresses.
+        A Use Case is a **shared, living artifact** across the full
+        end-to-end lifecycle (Plan → Build → Run → evolve). Everyone
+        involved — knowledge workers, specialist users, data
+        architects, technical architects, ontologists, end users,
+        business executives — literally anyone — should be able to
+        **read it**, **talk about the same Use Case (the same
+        version)**, and **contribute what they know** as the work
+        progresses.
 
-        Everything you do in and around a Use Case should be discoverable back in the
-        **Knowledge Graph**, and be directly or indirectly related to that Use Case.
+        Everything you do in and around a Use Case should be
+        discoverable back in the **Knowledge Graph**, and be directly
+        or indirectly related to that Use Case.
 
     ### Strategic Context
 
@@ -73,16 +80,16 @@ business outcomes within the Use Case Tree_
 
     - **Capability assessment**: How do we
       [Assess](../../process/plan/assess.md) all our organization's
-      capabilities, as specified in the
-      [Maturity Model for the Enterprise Knowledge Graph (EKG Maturity)](https://ekgf.org/maturity/),
-      related to our own EKG and how they match with our ambitions to
-      implement our strategic use cases?
+      capabilities, as specified in the [Maturity Model for the
+      Enterprise Knowledge Graph (EKG
+      Maturity)](https://ekgf.org/maturity/), related to our own EKG
+      and how they match with our ambitions to implement our strategic
+      use cases?
 
     - **Technical debt**: How does our "technical debt" fit in?
       (Identify the functionality of our technical debt as use cases
-      in the tree as well.)
-      How are we going to "rationalize" our current siloed landscape
-      (and technical debt)?
+      in the tree as well.) How are we going to "rationalize" our
+      current siloed landscape (and technical debt)?
 
     - **Priorities and roadmap**: What are the short- and long-term
       priorities? What are the milestones and the roadmap? (See
@@ -91,92 +98,14 @@ business outcomes within the Use Case Tree_
     - **Transparency**: Which ideas (for use cases) have been
       proposed, considered, approved, or rejected, and why?
 
-=== "Data & Tech Audience"
+    ## Key Components
 
-    <span id="data-tech-audience"></span>
-    ## What Is a Use Case in the Use Case Tree Method?
-
-    A **Use Case** in the Use Case Tree Method specifies a distinct set of
-    business requirements — ideally captured as an "executable model"
-    — resulting in a specific business outcome.
-    Each use case is a node in the
-    [**Use Case Tree**](../use-case-tree.md), acting as a semantic
-    package that can be discovered, versioned, and reused across the
-    enterprise.
-
-    ## Relationship to UML Use Cases
-
-    The term "use case" has a specific meaning for technical audiences
-    who typically assume it means what the Object Management Group (OMG)
-    defines in their Unified Modeling Language (UML) and its
-    ["use case diagrams"](https://en.wikipedia.org/wiki/Use_case_diagram).
-
-    Although there are many similarities and overlap — which is why we
-    are repurposing the term — it is not exactly the same in our Use
-    Case Tree Method:
-
-    ### Key Differences
-
-    - **Broader abstraction**: Use cases in the Use Case Tree Method are often
-      used as a much broader and more abstract container concept
-      compared to a UML Use Case.
-      They can be organized in a "tree structure" where, at the
-      highest levels, a use case can represent a capability domain or
-      a "strategic use case" — basically anything that fits well with
-      the business.
-
-    - **Reusable components**: At the lowest levels in this tree, we
-      end up with use cases that are much more like turn-key
-      components for the EKG — 100% reusable, delivering
-      "no-code"-functionality[^2].
-
-    [^2]: [No-code](https://en.wikipedia.org/wiki/No-code_development_platform) or
-          [Low-code](https://en.wikipedia.org/wiki/Low-code_development_platform)
-          development allows non-programmers to create applications without
-          hard-wiring business logic with a programming language
-
-    - **Executable models**: Unlike UML use cases, which are primarily
-      descriptive, EKG use cases can be captured as executable models
-      that run directly in the Enterprise Knowledge Graph platform.
-
-    - **Semantic packaging**: Each use case acts as a semantic package
-      containing ontologies, stories, data products, workflows, and
-      other reusable components — similar to how software packages
-      contain code, dependencies, and metadata.
-
-    ## Technical Implementation
-
-    From a technical perspective, a Use Case in the Use Case Tree Method:
-
-    - **Organizes related components**: Groups together personas,
-      concepts, stories, workflows, datasets, and ontologies that
-      belong to the same business capability
-
-    - **Enables reuse**: Provides a mechanism for discovering and
-      reusing business logic, data models, and workflows across
-      different contexts
-
-    - **Supports versioning**: Can be versioned and evolved over time
-      while maintaining backward compatibility
-
-    - **Facilitates testing**: Provides the structure for defining test
-      scenarios and ensuring 100% test coverage based on real business
-      requirements
-
-    - **Enables composition**: Can be composed with other use cases to
-      create larger business capabilities, supporting the goal of
-      [Composable Business](../../objective/composable-business.md)
-
-=== "Key Components"
-
-    ## Overview
-
-    A Use Case in the Use Case Tree Method is composed of multiple components
-    that evolve throughout its lifecycle.
+    A Use Case in the Use Case Tree Method is composed of multiple
+    components that evolve throughout its lifecycle.
     These components work together to create a complete, executable
     model of business requirements.
 
-    ## Essential Elements
+    ### Essential Elements
 
     Every Use Case starts with these fundamental components, defined
     during the [Plan Phase](../../process/plan/index.md):
@@ -191,11 +120,10 @@ business outcomes within the Use Case Tree_
       the use case.
       See [Outcome](../outcome/index.md) for more details.
 
-    - **Personas** — The [personas](../persona/index.md) of all the people and
-      systems involved in the domain or scope represented by the Use
-      Case.
-      Personas define who (or what) interacts with the use case and
-      their needs.
+    - **Personas** — The [personas](../persona/index.md) of all the
+      people and systems involved in the domain or scope represented
+      by the Use Case. Personas define who (or what) interacts with
+      the use case and their needs.
 
     - **Concepts and manifestations** — The concepts and their
       business or technical manifestations as used in the context of
@@ -210,10 +138,11 @@ business outcomes within the Use Case Tree_
         initially — "mile wide, inch deep" — and refined as the use
         case progresses through its lifecycle.
 
-    ## Additional Elements (Later in Lifecycle)
+    ### Additional Elements (Later in Lifecycle)
 
-    As the Use Case moves into the [Build Phase](../../process/build/index.md),
-    additional components are added:
+    As the Use Case moves into the [Build
+    Phase](../../process/build/index.md), additional components are
+    added:
 
     - **Stories** — The functional requirements and business logic
       that implement the use case.
@@ -234,7 +163,7 @@ business outcomes within the Use Case Tree_
       deliver the business outcome.
       See [Workflow](../workflow.md) for more details.
 
-    ## Specialist Contributions
+    ### Specialist Contributions
 
     Throughout the lifecycle, specialists from various disciplines
     in the organization contribute additional details:
@@ -254,7 +183,7 @@ business outcomes within the Use Case Tree_
     - **Architects** — Detailed information about dependencies,
       integrations, and technical relationships
 
-    ## Component Relationships
+    ### Component Relationships
 
     These components are not independent — they form an integrated
     whole:
@@ -267,14 +196,38 @@ business outcomes within the Use Case Tree_
       business processes
     - **Concepts** link to **Ontologies** that provide the semantic
       foundation
-    - **Use Cases** relate to each other via **partOf** (ownership hierarchy)
-      and **usedIn** (dependency/reuse)
+    - **Use Cases** relate to each other via **partOf** (ownership
+      hierarchy) and **usedIn** (dependency/reuse)
     - All components are versioned, tested, and governed together as
       part of the Use Case
 
     This integrated approach ensures that every component is
     traceable, reusable, and aligned with the business outcomes the
     use case is designed to deliver.
+
+    ## What a Use Case Enables
+
+    From a technical perspective, a Use Case in the Use Case Tree
+    Method:
+
+    - **Organizes related components**: Groups together personas,
+      concepts, stories, workflows, datasets, and ontologies that
+      belong to the same business capability
+
+    - **Enables reuse**: Provides a mechanism for discovering and
+      reusing business logic, data models, and workflows across
+      different contexts
+
+    - **Supports versioning**: Can be versioned and evolved over time
+      while maintaining backward compatibility
+
+    - **Facilitates testing**: Provides the structure for defining
+      test scenarios and ensuring 100% test coverage based on real
+      business requirements
+
+    - **Enables composition**: Can be composed with other use cases to
+      create larger business capabilities, supporting the goal of
+      [Composable Business](../../objective/composable-business.md)
 
 === "Process"
 
@@ -556,20 +509,42 @@ business outcomes within the Use Case Tree_
 
     ### UML Use Cases
 
-    As discussed in the [Data & Tech Audience](#data-tech-audience)
-    tab, Use Cases in the Use Case Tree Method share terminology with UML Use
-    Cases but operate at a different level of abstraction.
+    The term "use case" has a specific meaning for technical audiences
+    who typically assume it means what the Object Management Group
+    (OMG) defines in their Unified Modeling Language (UML) and its
+    ["use case diagrams"](https://en.wikipedia.org/wiki/Use_case_diagram).
 
-    **Key Distinctions:**
+    Although there are many similarities and overlap — which is why
+    we are repurposing the term — it is not exactly the same in our
+    Use Case Tree Method:
 
-    - **Abstraction level** — EKG Use Cases can represent entire
-      capability domains, not just individual interactions
-    - **Executability** — EKG Use Cases can be implemented as
-      executable models
-    - **Semantic packaging** — EKG Use Cases contain ontologies, data
-      products, and workflows, not just interaction descriptions
-    - **Tree organization** — EKG Use Cases are organized in a
-      hierarchical tree structure for governance and reuse
+    - **Broader abstraction**: Use cases in the Use Case Tree Method are often
+      used as a much broader and more abstract container concept
+      compared to a UML Use Case.
+      They are organized in a "tree structure", for governance and
+      reuse. At the highest levels, a use case is not just an
+      individual interaction: it can represent an entire capability
+      domain or a "strategic use case" — basically anything that fits
+      well with the business.
+
+    - **Reusable components**: At the lowest levels in this tree, we
+      end up with use cases that are much more like turn-key
+      components for the EKG — 100% reusable, delivering
+      "no-code"-functionality[^2].
+
+    - **Executable models**: Unlike UML use cases, which are primarily
+      descriptive, EKG use cases can be captured as executable models
+      that run directly in the Enterprise Knowledge Graph platform.
+
+    - **Semantic packaging**: Each use case acts as a semantic package
+      containing ontologies, stories, data products, workflows, and
+      other reusable components — similar to how software packages
+      contain code, dependencies, and metadata.
+
+    [^2]: [No-code](https://en.wikipedia.org/wiki/No-code_development_platform) or
+          [Low-code](https://en.wikipedia.org/wiki/Low-code_development_platform)
+          development allows non-programmers to create applications without
+          hard-wiring business logic with a programming language
 
     ### Microservices
 

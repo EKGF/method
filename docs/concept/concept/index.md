@@ -25,32 +25,32 @@ or technical manifestations_
 
 <!--summary-end-->
 
-=== "Business & Management Audience"
+=== "Overview"
 
     ## What Is a Data Element?
 
-    For every given [Use Case](../use-case/index.md), we want to start with
-    capturing the data elements and manifestations that the user or
-    "the business" uses or wants to use.
+    For every given [Use Case](../use-case/index.md), we want to start
+    with capturing the data elements and manifestations that the user
+    or "the business" uses or wants to use.
 
     A **Data Element** identifies a shared meaning. Reuse that Data
-    Element wherever the
-    same meaning applies, across use cases, languages and systems.
-    It can describe a single piece of data, such as a customer
-    identifier, or a compound construct, such as a whole customer
-    record.
+    Element wherever the same meaning applies, across use cases,
+    languages and systems. It can describe a single piece of data,
+    such as a customer identifier, or a compound construct, such as a
+    whole customer record.
 
-    Users and code encounter it through
-    [Data Element Manifestations](../term/index.md): business names,
-    synonyms, abbreviations, API parameters, query variables,
-    ontology terms, shapes and taxonomy entries. For example,
-    "Customer identifier", `?customerId` in SPARQL and `customer_id`
-    in Python can express the same Data Element.
+    Users and code encounter it through [Data Element
+    Manifestations](../term/index.md): business names, synonyms,
+    abbreviations, API parameters, query variables, ontology terms,
+    shapes and taxonomy entries. For example, "Customer identifier",
+    `?customerId` in SPARQL and `customer_id` in Python can express
+    the same Data Element.
 
     A Data Element is not inherently tied to one context. Separate
-    Data Elements can be created where needed, but reuse is the intended
-    practice. Independently created Data Elements may later be merged
-    when their owners establish that they mean the same thing.
+    Data Elements can be created where needed, but reuse is the
+    intended practice. Independently created Data Elements may later
+    be merged when their owners establish that they mean the same
+    thing.
 
     ## Why Data Elements Matter
 
@@ -58,49 +58,144 @@ or technical manifestations_
 
     - **Business language is preserved** — We capture terms as the
       business uses them, not as some external standard defines them
-    - **Semantic meaning is enabled** — Data Elements link to technical
-      manifestations that point at ontologies, shapes, taxonomies,
-      code, and data
+    - **Semantic meaning is enabled** — Data Elements link to
+      technical manifestations that point at ontologies, shapes,
+      taxonomies, code, and data
     - **Consistency is maintained** — The same data element can be
-      reused
-      across multiple use cases
+      reused across multiple use cases
     - **Interoperability is achieved** — Data Elements can map to
       multiple ontologies, enabling integration across systems
+
+    ## Data Element Vocabulary
+
+    Data Elements are organized into **[Data Element
+    Vocabularies](concept-vocabulary.md)**---collections of related
+    data elements that share a common context or domain. Each Use Case
+    can have its own vocabulary of data elements.
+
+    Most data elements and manifestations will be pre-defined in all
+    kinds of vocabularies. For brand-new use cases in a new domain,
+    data elements and their manifestations may have to be created.
+
+    For more information about how vocabularies are organized and
+    managed, see [Data Element Vocabulary](concept-vocabulary.md).
+
+    ## Reuse and Inheritance
+
+    Data Elements follow the same reuse patterns as other elements in
+    the Use Case Tree Method:
+
+    - **Reuse first** — Use an existing Data Element wherever its
+      meaning fits, even when a different name or technical form is
+      needed
+    - **Inheritance** — Lower-level use cases inherit data elements
+      from parent use cases in the [Use Case
+      Tree](../use-case-tree.md)
+    - **Borrowing** — Use cases can reference data elements from
+      related use cases
+    - **New definitions** — Create a separate Data Element when
+      needed; a new context alone does not require one
+    - **Reconciliation** — Owners can merge independently created
+      Data Elements when they establish that their meanings are the
+      same
+
+    This ensures that data elements are not duplicated unnecessarily
+    and that the EKG maintains semantic consistency across the
+    enterprise.
+
+    ## Shared meaning across manifestations
+
+    Data Elements connect Business Terms and Technical Manifestations
+    across programs, apps, systems, statements, ontologies and data.
+
+    !!! tip "Reuse across contexts"
+
+        In the distributed EKG architecture, Stories can share a
+        Data Element while using different technical manifestations.
+        Exploratory and production use cases can reuse the same
+        meaning at different stages of implementation.
+
+        See [Distributed EKG
+        Architecture](../../article/distributed-ekg.md) for more on
+        this approach.
+
+    **Example:**
+
+    A customer-identifier Data Element can appear in different forms:
+
+    - On forms as "Customer identifier" or "Customer ID"
+    - In Python code as `customer_id`
+    - In SPARQL statements as `?customerId`
+    - In database schemas as `customer_id`
+    - In API parameters as `customerId`
+
+    These manifestations can link to the same Data Element wherever
+    that meaning is reused. Matching names alone do not establish that
+    two manifestations express the same meaning.
+
+    A Data Element for the whole Customer construct can likewise have
+    an OWL class and a SHACL shape as technical manifestations. Those
+    manifestations link to the class or shape through
+    `manifestationResource`.
+
+    ## Manifestation types
+
+    Data Elements do not need a class/property/shape subtype
+    hierarchy. Their manifestations carry that detail:
+
+    - **Business Terms** represent names, synonyms, and abbreviations.
+    - **Technical Manifestations** represent API parameters, code
+      identifiers, query variables, tables, and columns.
+    - **OWL Manifestations** represent classes, properties,
+      individuals, and axioms.
+    - **SHACL Manifestations** represent node shapes and property
+      shapes.
+    - **SKOS Manifestations** represent concepts and concept schemes.
+
+    ## The Data Element Lifecycle
+
+    ### Initial Capture
+
+    At the initial stages of a use case, the focus should be on
+    capturing the language of the users in their domain, which may
+    not necessarily involve discussing ontologies.
+    The main goal is to gather requirements and understand the
+    problem context, as well as the terms and data elements used by
+    the users.
 
     !!! tip "Start with business language"
 
         Don't worry about ontologies in the early stages.
         Focus on capturing what the business calls things and what
-        those things mean in their context.
+        those things mean in their context, not what some ontology
+        says they should be called.
+        The business owns its use cases and should recognize them
+        throughout their lifecycle.
 
-    ## Data Element Vocabulary
+    ### Mapping to ontologies and shapes
 
-    Data Elements are organized into **[Data Element
-    Vocabularies](concept-vocabulary.md)**---collections of related data
-    elements that share a common context or domain.
+    Later in the use case's lifecycle, once the problem is well
+    understood, the relevant ontologies, shapes, and taxonomies can be
+    mapped to manifestations of the data elements captured earlier.
+    This allows for better integration of the use case with the
+    overall EKG ecosystem.
 
-    Most data elements and manifestations will be pre-defined in all
-    kinds of vocabularies. For brand-new use cases in a new domain, data
-    elements and their manifestations may have to be created.
+    !!! note "Implementation Detail"
+        The Data Element links to an OWL or SHACL manifestation; the
+        manifestation points at the ontology resource or shape.
+        Several use cases can reuse the same Data Element while
+        selecting the manifestations appropriate to their
+        implementations.
 
-    Each Use Case can have its own vocabulary of data elements, but it
-    can also inherit or borrow data elements from higher-level or
-    related use
-    cases in the [Use Case Tree](../use-case-tree.md).
-    This enables reuse and consistency across the enterprise.
-
-    For more information about how vocabularies are organized and
-    managed, see [Data Element Vocabulary](concept-vocabulary.md).
-
-    ## Evolution and Refinement
+    ### Refinement and Evolution
 
     As the use case evolves and the understanding of the domain
     becomes clearer, it may be necessary to:
 
-    - **Adjust data elements** — Better reflect the reality of the
-      domain
-    - **Map to ontologies** — Link data elements to more appropriate
-      ontology terms, shapes, taxonomies, or other technical
+    - **Adjust captured data elements** — Better reflect the reality
+      of the domain
+    - **Map to appropriate ontologies** — Link to more appropriate
+      ontology resources, shapes, taxonomies, or other technical
       manifestations to ensure consistency and interoperability
       across the enterprise
 
@@ -108,12 +203,45 @@ or technical manifestations_
     captured data elements and manifestations accurately reflect the
     reality of the domain and the needs of the stakeholders.
 
-=== "Data & Tech Audience"
+    ## Relationship to Ontologies
 
-    ## What Is a Data Element in the Use Case Tree Method?
+    Data Elements serve as a bridge between:
 
-    The formal class is `ekg-data-element:DataElement` in the [EKGF Data
-    Element
+    - **Local business terminology** — The language used within a
+      specific use case or domain
+    - **Technical manifestations** — How data elements appear in code,
+      databases, APIs, forms, and other systems
+    - **Standard ontologies** — Formal semantic models that enable
+      interoperability and reasoning
+
+    This multi-faceted nature allows the EKG to:
+
+    - Address "the business" with their language
+    - Integrate with technical systems using their terminology
+    - Keep backend EKG models generic and linked to appropriate
+      ontologies
+    - Model semantic conundrums (e.g., different terms for the same
+      data element, same term for different data elements)
+
+    ## Relationship to Other Concepts
+
+    Data Elements are fundamental building blocks that relate to:
+
+    - **[Use Cases](../use-case/index.md)** — Each use case has a
+      vocabulary of data elements
+    - **[Personas](../persona/index.md)** — Personas interact with
+      Stories using the business manifestations of their Data
+      Elements
+    - **[Stories](../story/index.md)** — Stories reference domain
+      data elements that need to be understood and modeled
+    - **[Ontologies](../ontology.md)** — Data Elements link through
+      manifestations to ontology classes, properties, axioms, and
+      shapes
+
+    ## The Formal Definition
+
+    The formal class is `ekg-data-element:DataElement` in the [EKGF
+    Data Element
     Ontology](https://github.com/EKGF/ekg-ontologies/blob/main/ekgf-data-element.ttl).
 
     The Data Element identifies the shared meaning. Its manifestations
@@ -150,154 +278,6 @@ or technical manifestations_
     A Data Element has no `skos:Concept` superclass. SKOS resources
     can be linked through `SKOSConceptManifestation` or
     `SKOSConceptSchemeManifestation` resources.
-
-    ## The Data Element Lifecycle
-
-    ### Initial Capture
-
-    At the initial stages of a use case, the focus should be on
-    capturing the language of the users in their domain, which may not
-    necessarily involve discussing ontologies.
-    The main goal is to gather requirements and understand the
-    problem context, as well as the terms and data elements used by the
-    users.
-
-    !!! tip "Business-first approach"
-
-        Start with what the business calls things, not what some
-        ontology says they should be called.
-        The business owns its use cases and should recognize them
-        throughout their lifecycle.
-
-    ### Mapping to ontologies and shapes
-
-    Later in the use case's lifecycle, once the problem is well
-    understood, the relevant ontologies, shapes, and taxonomies can be
-    mapped to manifestations of the data elements captured earlier.
-    This allows for better integration of the use case with the
-    overall EKG ecosystem.
-
-    !!! note "Implementation Detail"
-        The Data Element links to an OWL or SHACL manifestation; the
-        manifestation points at the ontology resource or shape. Several
-        use cases can reuse the same Data Element while selecting
-        the manifestations appropriate to their implementations.
-
-    ### Refinement and Evolution
-
-    As the use case evolves and the understanding of the domain
-    becomes clearer, it may be necessary to:
-
-    - **Adjust captured data elements** — Better reflect the reality of
-      the domain
-    - **Map to appropriate ontologies** — Link to more appropriate
-      ontology resources, shapes, taxonomies, or other technical
-      manifestations to ensure consistency and interoperability
-      across the enterprise
-
-    ## Manifestation types
-
-    Data Elements do not need a class/property/shape subtype hierarchy.
-    Their manifestations carry that detail:
-
-    - **Business Terms** represent names, synonyms, and abbreviations.
-    - **Technical Manifestations** represent API parameters, code
-      identifiers, query variables, tables, and columns.
-    - **OWL Manifestations** represent classes, properties,
-      individuals, and axioms.
-    - **SHACL Manifestations** represent node shapes and property
-      shapes.
-    - **SKOS Manifestations** represent concepts and concept schemes.
-
-    ## Shared meaning across manifestations
-
-    Data Elements connect Business Terms and Technical Manifestations
-    across programs, apps, systems, statements, ontologies and data.
-
-    !!! tip "Reuse across contexts"
-
-        In the distributed EKG architecture, Stories can share a
-        Data Element while using different technical manifestations.
-        Exploratory and production use cases can reuse the same
-        meaning at different stages of implementation.
-
-        See [Distributed EKG Architecture](../../article/distributed-ekg.md)
-        for more on this approach.
-
-    **Example:**
-
-    A customer-identifier Data Element can appear in different forms:
-
-    - On forms as "Customer identifier" or "Customer ID"
-    - In Python code as `customer_id`
-    - In SPARQL statements as `?customerId`
-    - In database schemas as `customer_id`
-    - In API parameters as `customerId`
-
-    These manifestations can link to the same Data Element wherever that
-    meaning is reused. Matching names alone do not establish that
-    two manifestations express the same meaning.
-
-    A Data Element for the whole Customer construct can likewise have an
-    OWL class and a SHACL shape as technical manifestations. Those
-    manifestations link to the class or shape through
-    `manifestationResource`.
-
-    ## Relationship to Ontologies
-
-    Data Elements serve as a bridge between:
-
-    - **Local business terminology** — The language used within a
-      specific use case or domain
-    - **Technical manifestations** — How data elements appear in code,
-      databases, APIs, forms, and other systems
-    - **Standard ontologies** — Formal semantic models that enable
-      interoperability and reasoning
-
-    This multi-faceted nature allows the EKG to:
-
-    - Address "the business" with their language
-    - Integrate with technical systems using their terminology
-    - Keep backend EKG models generic and linked to appropriate
-      ontologies
-    - Model semantic conundrums (e.g., different terms for the same
-      data element, same term for different data elements)
-
-    ## Reuse and Inheritance
-
-    Data Elements follow the same reuse patterns as other elements in
-    the
-    Use Case Tree Method:
-
-    - **Reuse first** — Use an existing Data Element wherever its
-      meaning fits, even when a different name or technical form is
-      needed
-    - **Inheritance** — Lower-level use cases inherit data elements from
-      parent use cases in the Use Case Tree
-    - **Borrowing** — Use cases can reference data elements from related
-      use cases
-    - **New definitions** — Create a separate Data Element when needed;
-      a new context alone does not require one
-    - **Reconciliation** — Owners can merge independently created
-      Data Elements when they establish that their meanings are the same
-
-    This ensures that data elements are not duplicated unnecessarily and
-    that the EKG maintains semantic consistency across the enterprise.
-
-    ## Relationship to Other Concepts
-
-    Data Elements are fundamental building blocks that relate to:
-
-    - **[Use Cases](../use-case/index.md)** — Each use case has a vocabulary
-      of data elements
-    - **[Personas](../persona/index.md)** — Personas interact with
-      Stories using the business manifestations of their Data Elements
-    - **[Stories](../story/index.md)** — Stories reference domain data
-      elements
-      that need to be understood and modeled
-    - **[Ontologies](../ontology.md)** — Data Elements link through
-      manifestations to ontology classes, properties, axioms, and
-      shapes
 
 === "Ontology"
 

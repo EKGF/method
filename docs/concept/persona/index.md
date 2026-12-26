@@ -22,18 +22,17 @@ or entities — involved in a Use Case, defined using business language_
 
 <!--summary-end-->
 
-=== "Business & Management Audience"
+=== "Overview"
 
     ## What Is a Persona?
 
-    For any given [Use Case](../use-case/index.md), we need to identify all
-    the different types of players involved.
-    In the initial stages of a use case's lifecycle, it matters less
-    whether these players are called Stakeholders, Actors, Roles, User
-    Types, or Systems.
-    What matters is understanding what terms the actual users — the
-    real customers of the use case — use for them in their daily
-    practice.
+    For any given [Use Case](../use-case/index.md), we need to
+    identify all the different types of players involved. In the
+    initial stages of a use case's lifecycle, it matters less whether
+    these players are called Stakeholders, Actors, Roles, User Types,
+    or Systems. What matters is understanding what terms the actual
+    users — the real customers of the use case — use for them in their
+    daily practice.
 
     We call them **Personas**.
 
@@ -67,21 +66,83 @@ or entities — involved in a Use Case, defined using business language_
     - **Liquidator** — Manages entity dissolution
     - ...
 
+    ## Beyond Active Users
+
+    Personas are not just the "users" (or systems) of the use case
+    but also any other party in the related data models (or EKG
+    models/ontologies).
+
+    For instance, your user can have the Persona "Legal Entity
+    Maintainer," but since the legal entity can have a Director as
+    well, the Director is also a Persona, even when that Director
+    might never be an active user of the system.
+
+    This broader definition ensures that all entities involved in
+    the domain are properly represented, whether they actively
+    interact with the system or are simply part of the data model.
+
+    ## Relationship to Stories
+
+    [Stories](../story/index.md) define what a Persona needs to
+    accomplish. Each Story specifies:
+
+    - **Who** — The Persona (e.g., "As an Auditor...")
+    - **What** — The action (e.g., "...I want to list the current
+      board members of a legal entity...")
+    - **Why** — The business outcome (e.g., "...so that I can
+      achieve Regulatory Compliance")
+
+    This structure links Personas to business requirements in a
+    clear, testable way.
+
+    A Persona can also be an Agent, such as an AI agent that scores
+    loan applications. The Agent sees its [Stories as the Tools it can
+    use](../story/index.md#stories-as-tools-for-agents).
+
     ## Reuse Across Use Cases
 
-    Many Personas are involved in multiple use cases.
-    A use case can define its own Personas and inherits those of the
-    use cases above it. Together they form one
-    [**persona hierarchy**](persona-hierarchy.md), with
-    "machine-readable meaning" that enables algorithms to understand
-    the actual context and act upon it.
+    Many Personas are involved in multiple use cases. Each
+    [Use Case](../use-case/index.md) can define its own Personas and
+    inherits those of every use case above it in the
+    [Use Case Tree](../use-case-tree.md) (UCT):
+
+    - **Own Personas** — Defined in the use case, specific to its
+      domain
+    - **Inherited Personas** — Defined higher in the tree, once for
+      all use cases below
+    - **Merged at run time** — A use case can plug its own Personas
+      into any part of the tree it inherits
+
+    Together they form one [**persona
+    hierarchy**](persona-hierarchy.md), with "machine-readable
+    meaning" that enables algorithms to understand the actual context
+    and act upon it.
 
     This reuse ensures consistency across the enterprise and enables
     the [composable business](../../objective/composable-business.md)
     approach, where Personas become reusable components in the
     Enterprise Knowledge Graph.
 
-=== "Data & Tech Audience"
+    ## Persona Inheritance
+
+    Personas support inheritance through the `isSubPersonaOf`
+    relationship.
+    This organizes Personas in hierarchies, where more specific
+    Personas inherit characteristics from more general ones.
+
+    **Example:**
+
+    - `Signator Power Pursuant to Commercial Register` is a
+      sub-persona of `Signator`
+    - A user associated with the sub-persona automatically inherits
+      the parent Persona's characteristics
+
+    **How it works:**
+
+    This inheritance works bottom-up: if a user is associated with
+    `<persona-A>`, and `<persona-A>` is a sub-persona of
+    `<persona-B>`, then the user is also associated with
+    `<persona-B>`.
 
     ## Where the word comes from
 
@@ -111,10 +172,10 @@ or entities — involved in a Use Case, defined using business language_
     combined with the term **Role** — an actor assumes a role to
     perform a task.
 
-    The Use Case Tree Method does not make that distinction, primarily to keep
-    things simple when capturing requirements — primarily as
-    [Stories](../story/index.md) — but also because the term Persona combines
-    both concepts into one unified model.
+    The Use Case Tree Method does not make that distinction, primarily
+    to keep things simple when capturing requirements — primarily as
+    [Stories](../story/index.md) — but also because the term Persona
+    combines both concepts into one unified model.
 
     ### Assuming a role versus having a Persona
 
@@ -141,10 +202,11 @@ or entities — involved in a Use Case, defined using business language_
     put a hat on first. Membership is checked; nothing is assumed, in
     either sense of the word.
 
-    This is why [Real-Time Persona Computation](#real-time-persona-computation)
-    below speaks of computing *the set* of Personas a user has. A set
-    is the natural shape here; under an Actor/Role reading it would
-    have to be a single current value.
+    This is why [Real-Time Persona
+    Computation](#real-time-persona-computation) below speaks of
+    computing *the set* of Personas a user has. A set is the natural
+    shape here; under an Actor/Role reading it would have to be a
+    single current value.
 
     ### Why we diverge
 
@@ -157,11 +219,11 @@ or entities — involved in a Use Case, defined using business language_
     The practical gains are small and real: requirements capture has
     one term instead of two; a Story's authorization requirement is a
     predicate over what the caller *has*, needing no session in which
-    a role was assumed; and a person who is simultaneously an approver,
-    an auditor and an employee is described as they actually are,
-    rather than as three context switches.
+    a role was assumed; and a person who is simultaneously an
+    approver, an auditor and an employee is described as they actually
+    are, rather than as three context switches.
 
-    ## Key Technical Characteristics
+    ## Personas in a Running System
 
     ### Automated Role Assignment
 
@@ -199,87 +261,11 @@ or entities — involved in a Use Case, defined using business language_
 
     ### Ontology-Based Definition
 
-    A **Persona** has a machine-readable definition of its own. It is
-    a type of player, not a [Concept](../concept/index.md): a Concept
-    is a data element. A Concept such as "Reviewer Name" can still
-    describe something about a Persona.
-
-    This enables:
-
-    - **Inheritance relationships** — Personas can be organized in
-      hierarchies (e.g., "Signator Power Pursuant to Commercial
-      Register" is a sub-persona of "Signator")
-    - **Semantic meaning** — Personas have machine-readable
-      definitions that enable automated reasoning
-    - **Reuse** — Personas defined once can be used across multiple
-      use cases
-
-    ### Own and Inherited Personas
-
-    Each [Use Case](../use-case/index.md) can define its own Personas
-    and inherits those of every use case above it in the
-    [Use Case Tree](../use-case-tree.md) (UCT).
-
-    - **Own Personas** — Defined in the use case, specific to its
-      domain
-    - **Inherited Personas** — Defined higher in the tree, once for
-      all use cases below
-    - **Merged at run time** — A use case can plug its own Personas
-      into any part of the tree it inherits
-
-    See [Persona Hierarchy](persona-hierarchy.md) for how this works.
-
-    ### Beyond Active Users
-
-    Personas are not just the "users" (or systems) of the use case
-    but also any other party in the related data models (or EKG
-    models/ontologies).
-
-    For instance, your user can have the Persona "Legal Entity
-    Maintainer," but since the legal entity can have a Director as
-    well, the Director is also a Persona, even when that Director
-    might never be an active user of the system.
-
-    This broader definition ensures that all entities involved in
-    the domain are properly represented, whether they actively
-    interact with the system or are simply part of the data model.
-
-    ## Relationship to Stories
-
-    [Stories](../story/index.md) define what a Persona needs to accomplish.
-    Each Story specifies:
-
-    - **Who** — The Persona (e.g., "As an Auditor...")
-    - **What** — The action (e.g., "...I want to list the current
-      board members of a legal entity...")
-    - **Why** — The business outcome (e.g., "...so that I can
-      achieve Regulatory Compliance")
-
-    This structure links Personas to business requirements in a
-    clear, testable way.
-
-    A Persona can also be an Agent, such as an AI agent that scores
-    loan applications. The Agent sees its
-    [Stories as the Tools it can use](../story/index.md#stories-as-tools-for-agents).
-
-    ## Persona Inheritance
-
-    Personas support inheritance through the `isSubPersonaOf`
-    relationship.
-    This enables hierarchical organization where more specific
-    Personas inherit characteristics from more general ones.
-
-    **Example:**
-    - `Signator Power Pursuant to Commercial Register` is a
-      sub-persona of `Signator`
-    - A user associated with the sub-persona automatically inherits
-      the parent Persona's characteristics
-
-    **How it works:**
-    This inheritance works bottom-up: if a user is associated with
-    `<persona-A>`, and `<persona-A>` is a sub-persona of
-    `<persona-B>`, then the user is also associated with
-    `<persona-B>`.
+    A **Persona** has a machine-readable definition of its own, which
+    enables automated reasoning. It is a type of player, not a
+    [Concept](../concept/index.md): a Concept is a data element. A
+    Concept such as "Reviewer Name" can still describe something
+    about a Persona.
 
 === "Ontology"
 

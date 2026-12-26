@@ -26,13 +26,13 @@ input values, and the expected result_
 
 <!--summary-end-->
 
-=== "Business & Management Audience"
+=== "Overview"
 
     ## Stories are testable
 
     Stories are not just documentation — they are
     **testable, executable specifications**.
-    Each story has one or more test scenarios that verify
+    Each story has one or more **test scenarios** that verify
     the story delivers what it promises.
 
     This is what separates the Use Case Tree Method from
@@ -58,31 +58,42 @@ input values, and the expected result_
 
     ## Why this matters
 
-    Because every story has test scenarios, the EKG can
-    continuously verify that all stories still deliver
-    what was promised.
+    This is what makes stories **living specifications**
+    rather than throwaway tasks.
+    Every story is continuously tested across its entire
+    lifecycle.
     When anything changes — code, ontologies, data
     pipelines, policies — the EKG can immediately detect
-    whether all stories still work.
+    whether all stories still deliver what was promised.
 
     This is how you achieve **functional health** of
     the EKG: the system knows whether it is delivering
     on its promises, at all times.
 
+    Because the EKG knows about both [Stories](index.md) and their
+    [Implementations](implementation.md), it can run test scenarios
+    against each implementation and report on which stories are
+    passing, failing, or untested.
+
+    ## Test coverage
+
+    The goal is **100% story coverage**: every story
+    should have at least one test scenario.
     Stories without test scenarios are immediately
-    visible as gaps, making it clear where coverage
-    needs to improve.
-    The goal is 100% story coverage.
+    visible as gaps in the system's coverage report,
+    making it clear where coverage needs to improve.
+
+    This visibility is deliberate — it turns testing
+    from an afterthought into a first-class concern
+    that is tracked alongside the stories themselves.
 
     See [Continuous testing](continuous-testing.md) for
-    more on how the EKG monitors its own health.
-
-=== "Data & Tech Audience"
+    how test scenarios fit into the EKG's ongoing
+    health monitoring.
 
     ## Given-When-Then
 
-    Each story has one or more **test scenarios** that
-    follow the
+    The three steps of a test scenario follow the
     [BDD](https://en.wikipedia.org/wiki/Behavior-driven_development)-style
     Given-When-Then pattern:
 
@@ -117,38 +128,6 @@ input values, and the expected result_
     Multiple scenarios cover different situations: a
     party with no exposures, a party with multiple
     contract types, missing data, and so on.
-
-    ## Living specifications
-
-    This is what makes stories **living specifications**
-    rather than throwaway tasks.
-    Every story is continuously tested across its entire
-    lifecycle.
-    When anything changes — code, ontologies, data
-    pipelines, policies — the EKG can immediately detect
-    whether all stories still deliver.
-
-    Because the EKG knows about both
-    [Stories](index.md) and their
-    [Implementations](implementation.md), it can run
-    test scenarios against each implementation and
-    report on which stories are passing, failing, or
-    untested.
-
-    ## Test coverage
-
-    The goal is **100% story coverage**: every story
-    should have at least one test scenario.
-    Stories without test scenarios are immediately
-    visible as gaps in the system's coverage report.
-
-    This visibility is deliberate — it turns testing
-    from an afterthought into a first-class concern
-    that is tracked alongside the stories themselves.
-
-    See [Continuous testing](continuous-testing.md) for
-    how test scenarios fit into the EKG's ongoing
-    health monitoring.
 
 === "Ontology"
 

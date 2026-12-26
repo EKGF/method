@@ -23,18 +23,17 @@ of a Use Case and the Outcome it contributes to_
 
 <!--summary-end-->
 
-=== "Business & Management Audience"
+=== "Overview"
 
-    A **Story** — in the context of a
-    [Use Case](../use-case/index.md) in the
-    [Use Case Tree](../use-case-tree.md) — defines a business
-    requirement.
-    It captures what someone needs to accomplish, expressed in
-    their own language.
+    A **Story** defines a business requirement: it captures what
+    someone needs to accomplish, expressed in their own language. It
+    is part of a [Use Case](../use-case/index.md) in the
+    [Use Case Tree](../use-case-tree.md).
+    [What is a story?](what-is-a-story.md) explains where Stories
+    come from.
 
     That "someone" is a [Persona](../persona/index.md): a person, a
-    system or an Agent. An Agent sees its Stories as the Tools it can
-    use.
+    system or an Agent.
 
     ## Story Stereotypes
 
@@ -43,15 +42,6 @@ of a Use Case and the Outcome it contributes to_
     **Transformation**, a **Validation Rule**, or a purpose that
     your organization defines itself. It is optional, and it says
     nothing about how the Story is implemented.
-
-=== "Data & Tech Audience"
-
-    "User Stories" start out as plain English sentences that,
-    as the name suggests, come from the user.
-    In other words, "the Business" or "the Customer" — the
-    end user of a system or application — is responsible for
-    explaining to the people who need to deliver that system
-    what the system is supposed to do.
 
     ## Stories as Tools for Agents
 
@@ -68,9 +58,9 @@ of a Use Case and the Outcome it contributes to_
 
     So there is no separate list of Tools to design and maintain. An
     Agent gets the Stories of its own Persona and of every more
-    general one in the
-    [Persona Hierarchy](../persona/persona-hierarchy.md), and no
-    others. People and Agents work with the same Stories.
+    general one in the [Persona
+    Hierarchy](../persona/persona-hierarchy.md), and no others. People
+    and Agents work with the same Stories.
 
 === "Ontology"
 

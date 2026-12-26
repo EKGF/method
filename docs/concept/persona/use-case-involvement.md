@@ -21,7 +21,7 @@ about that combination_
 
 <!--summary-end-->
 
-=== "Business & Management Audience"
+=== "Overview"
 
     ## What is a Use Case Involvement?
 
@@ -41,8 +41,6 @@ about that combination_
       same when access arrangements change.
     - **Completeness**: Shows which Personas still need an access
       decision.
-
-=== "Data & Tech Audience"
 
     ## Three Ways to Relate a Persona to a Use Case
 

@@ -26,7 +26,7 @@ consistency across use cases_
 
 <!--summary-end-->
 
-=== "Business & Management Audience"
+=== "Overview"
 
     ## What Is a Data Element Vocabulary?
 
@@ -43,19 +43,17 @@ consistency across use cases_
 
     ## How data elements work with manifestations
 
-    An important characteristic of our Data Element Vocabularies is how
-    data elements relate to the actual words and technical forms people
-    and
-    systems use:
+    An important characteristic of our Data Element Vocabularies is
+    how data elements relate to the actual words and technical forms
+    people and systems use:
 
-    - A **Data Element** identifies a reusable meaning, independently of
-      the names and technical forms used to express it
-    - This data element can have **multiple manifestations** associated
-      with it, such as business words, abbreviations, API parameters,
-      query variables, ontology classes and shapes
+    - A **Data Element** identifies a reusable meaning, independently
+      of the names and technical forms used to express it
+    - This data element can have **multiple manifestations**
+      associated with it, such as business words, abbreviations, API
+      parameters, query variables, ontology classes and shapes
     - This is a **one-to-many relationship**: one data element,
-      potentially
-      many manifestations
+      potentially many manifestations
 
     ### Why multiple manifestations?
 
@@ -83,8 +81,7 @@ consistency across use cases_
 
     Check the meaning before reusing a Data Element. A new use case or
     vocabulary does not by itself require a new Data Element. A Data
-    Element
-    can also belong to more than one vocabulary.
+    Element can also belong to more than one vocabulary.
 
     !!! note "Reuse meaning across contexts"
 
@@ -94,13 +91,20 @@ consistency across use cases_
         thing. Matching manifestation values alone do not establish
         that identity.
 
+    ### Where manifestations are recorded
+
+    [Data Element Manifestations](../term/index.md) are attached to
+    data elements, which are part of vocabularies. Manifestations
+    provide the labels, names, variables, schema resources and shapes
+    used in different contexts. `ManifestationOccurrence` records
+    where a manifestation appears in a source.
+
     ## Why Use Data Element Vocabularies?
 
     Data Element Vocabularies serve several important purposes:
 
     1. **Organization** — Keeps related data elements together in
-       meaningful
-       groupings
+       meaningful groupings
 
     2. **Reuse** — Allows multiple use cases to share the same
        vocabulary without duplicating data elements
@@ -119,9 +123,10 @@ consistency across use cases_
 
     ## Ownership and Inheritance
 
-    Every Data Element Vocabulary is **owned by exactly one Use Case**.
-    However, vocabularies are automatically **inherited** by all
-    descendant Use Cases in the
+    Every Data Element Vocabulary is **owned by exactly one**
+    [Use Case](../use-case/index.md), and a Use Case can own zero or
+    more of them. However, vocabularies are automatically
+    **inherited** by all descendant Use Cases in the
     [Use Case Tree](../use-case-tree.md):
 
     - **Own vocabularies** — Vocabularies owned by the
@@ -136,19 +141,37 @@ consistency across use cases_
 
     This means broadly applicable vocabularies should be
     defined at higher levels of the Use Case Tree, where
-    they benefit the most Use Cases.
+    they benefit the most Use Cases, without duplication.
 
     **Example:**
 
-    > The top-level "Customer Management" Use Case owns a
-    > "Customer Vocabulary."
-    > All child Use Cases --- "Onboarding," "Service,"
-    > "Billing" --- automatically inherit this vocabulary
-    > and can reference its Data Elements in their Stories.
-    > The "KYC Verification" Use Case (a child of
-    > Onboarding) also defines its own "KYC Vocabulary"
-    > with specialized Data Elements like "Beneficial Owner"
-    > and "Sanctions List."
+    ```
+    Use Case Tree
+    └── Customer Management          ← owns "Customer Vocabulary"
+        ├── Onboarding               ← inherits "Customer Vocabulary"
+        │   └── KYC Verification     ← inherits "Customer Vocabulary"
+        │       ← owns "KYC Vocabulary"
+        ├── Service                  ← inherits "Customer Vocabulary"
+        └── Billing                  ← inherits "Customer Vocabulary"
+    ```
+
+    The top-level "Customer Management" Use Case owns a "Customer
+    Vocabulary." All Use Cases below it automatically inherit this
+    vocabulary and can reference its Data Elements in their Stories.
+
+    The "KYC Verification" Use Case also defines its own "KYC
+    Vocabulary" with specialized Data Elements like "Beneficial
+    Owner" and "Sanctions List." It can pick Data Elements from both.
+
+    ## Relationship to Stories
+
+    [Stories](../story/index.md) use Data Elements from vocabularies
+    through [Story Data Element Usages](story-concept-usage.md): as
+    **InputConcept**, **OutputConcept**, or **DependentConcept**. The
+    available Data Elements come from the vocabularies that the
+    Story's own Use Case owns or inherits.
+
+    A Story may reference Data Elements from multiple vocabularies.
 
     ## When to Create a New Vocabulary
 
@@ -169,8 +192,8 @@ consistency across use cases_
 
     - **Standard data elements** — The data elements you need are
       already defined
-    - **Consistency matters** — You want to ensure alignment with other
-      use cases
+    - **Consistency matters** — You want to ensure alignment with
+      other use cases
     - **Proven vocabulary** — An established vocabulary meets your
       needs
     - **Integration** — You need to integrate with systems using that
@@ -189,8 +212,6 @@ consistency across use cases_
     4. **Share** — Publish the vocabulary for other use cases to
        reference
     5. **Maintain** — Establish governance for the shared vocabulary
-
-=== "Vocabulary Management"
 
     ## Governance
 
@@ -273,15 +294,14 @@ consistency across use cases_
     **Solution:** Establish change management processes that balance
     stability with evolution
 
-=== "Relationships"
-
-    ## Relationship to Data Elements
+    ## Vocabularies in the EKGF Ontology
 
     [Data Elements](index.md) are the members of a Data Element
     Vocabulary.
     In the EKGF Data Element Ontology:
 
-    - A Data Element Vocabulary is an `ekg-data-element:DataElementSet`
+    - A Data Element Vocabulary is an
+      `ekg-data-element:DataElementSet`
     - A Data Element is an `ekg-data-element:DataElement`
     - `ekg-data-element:inDataElementSet` links a Data Element to a
       vocabulary
@@ -289,74 +309,6 @@ consistency across use cases_
     Membership organizes shared meanings without making each
     Data Element local to a vocabulary. SKOS concepts and schemes can
     be linked through technical manifestations.
-
-    ## Relationship to Use Cases
-
-    Each Data Element Vocabulary is **owned by exactly one**
-    [Use Case](../use-case/index.md).
-    A Use Case can own zero or more Data Element Vocabularies.
-
-    ### Inheritance through the Use Case Tree
-
-    Data Element Vocabularies are **inherited** down the
-    [Use Case Tree](../use-case-tree.md).
-    When a Story in a child Use Case needs to reference
-    Data Elements, it can draw from:
-
-    - **Own vocabularies** — Data Element Vocabularies owned by
-      the Story's own Use Case (read-write)
-    - **Ancestor vocabularies** — Data Element Vocabularies
-      owned by any ancestor Use Case in the tree
-      (read-only)
-
-    This inheritance mechanism means that broadly
-    applicable vocabularies can be defined at higher
-    levels of the Use Case Tree and reused by all
-    descendant Use Cases without duplication.
-
-    ### Practical example
-
-    ```
-    Enterprise Use Case Tree
-    └── Customer Management          ← owns "Customer Vocabulary"
-        ├── Customer Onboarding      ← inherits "Customer Vocabulary"
-        │   └── KYC Verification     ← inherits "Customer Vocabulary"
-        │       ← owns "KYC Vocabulary"
-        └── Customer Service         ← inherits "Customer Vocabulary"
-    ```
-
-    In this example, "KYC Verification" can pick Data Elements
-    from both its own "KYC Vocabulary" and the inherited
-    "Customer Vocabulary" from its ancestor.
-
-    ## Relationship to Stories
-
-    [Stories](../story/index.md) use Data Elements from vocabularies
-    through
-    [Story Data Element Usages](story-concept-usage.md).
-    When associating Data Elements to a Story as **InputConcept**,
-    **OutputConcept**, or **DependentConcept**, the available
-    Data Elements come from:
-
-    - Data Element Vocabularies **owned by** the Story's own
-      Use Case
-    - Data Element Vocabularies **inherited from** any ancestor
-      Use Case in the tree (read-only)
-
-    A Story may reference Data Elements from multiple
-    vocabularies.
-
-    ## Relationship to manifestations
-
-    [Data Element Manifestations](../term/index.md) are attached to
-    data elements, which are part of vocabularies:
-
-    - A Data Element Vocabulary contains multiple Data Elements
-    - Each Data Element can have zero or more manifestations
-    - Manifestations provide the labels, names, variables, schema
-      resources and shapes used in different contexts
-    - `ManifestationOccurrence` records where a manifestation
-      appears in a source
 
 === "Ontology"
 

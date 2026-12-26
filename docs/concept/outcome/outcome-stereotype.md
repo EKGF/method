@@ -29,7 +29,7 @@ Goals, Objectives, KPIs, and Success Criteria_
 
 <!--summary-end-->
 
-=== "Business & Management Audience"
+=== "Overview"
 
     ## What Is an Outcome Stereotype?
 
@@ -84,30 +84,13 @@ Goals, Objectives, KPIs, and Success Criteria_
        and methodologies (e.g., OKRs, KPIs, Agile acceptance
        criteria).
 
-    ## Measuring Different Stereotypes
-
-    Different outcome stereotypes may be measured and tracked in
-    different ways:
-
-    - **Goals** — Long-term, strategic, often qualitative
-    - **Objectives** — Time-bound, specific, quantifiable
-    - **KPIs** — Ongoing measurements, tracked over time
-    - **Success Criteria** — Binary pass/fail for specific deliverables
-    - **Key Results** — Quantifiable milestones toward goals
-    - **Definition of Done** — Checklist of completion criteria
-
-    Understanding which stereotype applies helps stakeholders know how
-    to evaluate and measure success.
-
-=== "Common Stereotypes"
-
-    ## Overview
+    ## Common Stereotypes
 
     The Use Case Tree Method recognizes several common outcome
     stereotypes. While organizations can adapt these to their needs,
     these patterns are widely used across industries.
 
-    ## Goal
+    ### Goal
 
     A high-level, strategic outcome that provides direction and
     purpose. Goals are typically broad and aspirational, guiding the
@@ -132,7 +115,7 @@ Goals, Objectives, KPIs, and Success Criteria_
     - Aligning organizational priorities
     - Communicating with executive leadership
 
-    ## Objective
+    ### Objective
 
     A specific, measurable outcome that is more focused than a goal.
     Objectives are concrete and time-bound, making progress toward
@@ -157,7 +140,7 @@ Goals, Objectives, KPIs, and Success Criteria_
     - Aligning with OKR frameworks
     - Defining measurable milestones
 
-    ## Key Result
+    ### Key Result
 
     A quantifiable outcome that supports a goal or objective. Key
     Results are the measurable indicators that show whether you're
@@ -181,7 +164,7 @@ Goals, Objectives, KPIs, and Success Criteria_
     - Tracking milestone achievement
     - Aligning team efforts
 
-    ## KPI (Key Performance Indicator)
+    ### KPI (Key Performance Indicator)
 
     A measurable outcome used to evaluate the success of an
     organization, project, or activity in meeting objectives. KPIs are
@@ -205,7 +188,7 @@ Goals, Objectives, KPIs, and Success Criteria_
     - Tracking business health metrics
     - Executive scorecards
 
-    ## Success Criteria
+    ### Success Criteria
 
     Measurable conditions that indicate success for a particular
     initiative, project, or use case. Success criteria define what
@@ -230,11 +213,12 @@ Goals, Objectives, KPIs, and Success Criteria_
     - Evaluating use case completion
     - Quality assurance benchmarks
 
-    ## Definition of Done
+    ### Definition of Done
 
     A completion criterion for a [Use Case](../use-case/index.md) or
-    [Story](../story/index.md). The Definition of Done specifies when a use
-    case or story is considered complete and ready for acceptance.
+    [Story](../story/index.md). The Definition of Done specifies when
+    a use case or story is considered complete and ready for
+    acceptance.
 
     **Characteristics:**
 
@@ -255,7 +239,86 @@ Goals, Objectives, KPIs, and Success Criteria_
     - Acceptance testing
     - Quality gates
 
-=== "Best Practices"
+    ## Measuring Different Stereotypes
+
+    Different outcome stereotypes may be measured and tracked in
+    different ways:
+
+    - **Goals** — Long-term, strategic, often qualitative
+    - **Objectives** — Time-bound, specific, quantifiable
+    - **KPIs** — Ongoing measurements, tracked over time
+    - **Success Criteria** — Binary pass/fail for specific
+      deliverables
+    - **Key Results** — Quantifiable milestones toward goals
+    - **Definition of Done** — Checklist of completion criteria
+
+    Understanding which stereotype applies helps stakeholders know how
+    to evaluate and measure success.
+
+    ## Relationship to Use Cases
+
+    [Use Cases](../use-case/index.md) are linked to Outcomes through
+    their desired results. Different outcome stereotypes may be
+    appropriate at different levels:
+
+    - **Goals** may guide entire programs or product lines
+    - **Objectives** may drive specific use case implementations
+    - **Success Criteria** and **Definitions of Done** may define use
+      case completion
+    - **KPIs** may measure ongoing performance of operational use
+      cases
+
+    ### Hierarchy Example
+
+    ```
+    Strategic Use Case: Customer Experience Transformation
+    └── Goal: "Become industry leader in customer satisfaction"
+        └── Use Case: Customer 360 View
+            ├── Objective: "Provide complete customer view to all agents"
+            ├── Key Result: "90% of agents use Customer 360 daily"
+            └── KPI: "Customer satisfaction score > 4.5/5.0"
+                └── Story: Implement customer search
+                    └── Definition of Done: "Agent can search by any customer attribute"
+    ```
+
+    ## Relationship to Stories
+
+    [Stories](../story/index.md) deliver outcomes through specific
+    scenarios. The outcome stereotype helps clarify what success looks
+    like for the story:
+
+    - **Definition of Done** — When is this story complete?
+    - **Success Criteria** — How do we measure story success?
+    - **Key Results** — What measurable impact should this story have?
+
+    Stories always include an outcome in their structure: "As a
+    [persona], I want to [action], so that I can achieve [outcome]."
+    That outcome belongs to the Use Case of the Story, or to a Use
+    Case above it. The stereotype clarifies the nature of that
+    outcome.
+
+    ## Relationship to Use Case Stereotypes
+
+    [Use Case Stereotypes](../use-case/use-case-stereotype.md)
+    categorize the "what" (capabilities, domains, components), while
+    Outcome Stereotypes categorize the "why" (goals, KPIs, success
+    criteria).
+
+    These work together:
+
+    - A "Business Capability Area" (Use Case Stereotype) might have
+      "Goals" and "Objectives" (Outcome Stereotypes) associated with
+      it
+    - A "Data Domain" (Use Case Stereotype) might be measured by
+      "KPIs" (Outcome Stereotype)
+    - An "Application" (Use Case Stereotype) might have "Success
+      Criteria" and "Definitions of Done" (Outcome Stereotypes)
+
+    ## Relationship to Story Stereotypes
+
+    [Story Stereotypes](../story/story-stereotype.md) categorize what
+    a story is for, such as a query or a validation rule. Outcome
+    Stereotypes categorize the outcome that the story contributes to.
 
     ## Best Practices
 
@@ -348,73 +411,6 @@ Goals, Objectives, KPIs, and Success Criteria_
     **Bad:** 20+ overlapping, confusing stereotypes
 
     Keep your stereotype palette focused and meaningful.
-
-=== "Relationships"
-
-    ## Relationship to Use Cases
-
-    [Use Cases](../use-case/index.md) are linked to Outcomes through
-    their desired results. Different outcome stereotypes may be
-    appropriate at different levels:
-
-    - **Goals** may guide entire programs or product lines
-    - **Objectives** may drive specific use case implementations
-    - **Success Criteria** and **Definitions of Done** may define use
-      case completion
-    - **KPIs** may measure ongoing performance of operational use
-      cases
-
-    ### Hierarchy Example
-
-    ```
-    Strategic Use Case: Customer Experience Transformation
-    └── Goal: "Become industry leader in customer satisfaction"
-        └── Use Case: Customer 360 View
-            ├── Objective: "Provide complete customer view to all agents"
-            ├── Key Result: "90% of agents use Customer 360 daily"
-            └── KPI: "Customer satisfaction score > 4.5/5.0"
-                └── Story: Implement customer search
-                    └── Definition of Done: "Agent can search by any customer attribute"
-    ```
-
-    ## Relationship to Stories
-
-    [Stories](../story/index.md) deliver outcomes through specific
-    scenarios. The outcome stereotype helps clarify what success looks
-    like for the story:
-
-    - **Definition of Done** — When is this story complete?
-    - **Success Criteria** — How do we measure story success?
-    - **Key Results** — What measurable impact should this story have?
-
-    Stories always include an outcome in their structure: "As a
-    [persona], I want to [action], so that I can achieve [outcome]."
-    That outcome belongs to the Use Case of the Story, or to a Use Case
-    above it. The stereotype
-    clarifies the nature of that outcome.
-
-    ## Relationship to Use Case Stereotypes
-
-    [Use Case Stereotypes](../use-case/use-case-stereotype.md)
-    categorize the "what" (capabilities, domains, components), while
-    Outcome Stereotypes categorize the "why" (goals, KPIs, success
-    criteria).
-
-    These work together:
-
-    - A "Business Capability Area" (Use Case Stereotype) might have
-      "Goals" and "Objectives" (Outcome Stereotypes) associated with
-      it
-    - A "Data Domain" (Use Case Stereotype) might be measured by
-      "KPIs" (Outcome Stereotype)
-    - An "Application" (Use Case Stereotype) might have "Success
-      Criteria" and "Definitions of Done" (Outcome Stereotypes)
-
-    ## Relationship to Story Stereotypes
-
-    [Story Stereotypes](../story/story-stereotype.md) categorize what
-    a story is for, such as a query or a validation rule. Outcome
-    Stereotypes categorize the outcome that the story contributes to.
 
 === "Ontology"
 
