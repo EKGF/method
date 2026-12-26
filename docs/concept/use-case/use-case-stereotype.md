@@ -160,7 +160,7 @@ output datasets, also known as extract, transform and load (ETL). It
 usually runs in batch, in a pipeline.
 
 Most of its Stories have the
-[stereotype Transformation Rule](../story/story-stereotype.md#transformation-rule).
+[stereotype Transformation](../story/story-stereotype.md#transformation).
 Together they form a directed acyclic graph (DAG) that sets the order
 in which they run.
 

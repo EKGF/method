@@ -2,14 +2,14 @@
 title: Story Stereotype
 description: >-
   An optional classification of a story by its primary purpose: Query,
-  Update, Transformation Rule, Validation Rule, or one that your
+  Update, Transformation, Validation Rule, or one that your
   organization defines itself.
 keywords:
   - story stereotype
   - user story
   - query
   - update
-  - transformation rule
+  - transformation
   - validation rule
   - EKG method
   - enterprise knowledge graph
@@ -24,7 +24,7 @@ schema_type: "Article"
 <!--summary-start-->
 
 _An optional classification of a story by its primary purpose, such as
-Query, Update, Transformation Rule or Validation Rule_
+Query, Update, Transformation or Validation Rule_
 
 <!--summary-end-->
 
@@ -81,7 +81,7 @@ Query, Update, Transformation Rule or Validation Rule_
     > _As a Member, I want to change my postal address, so that I can
     > achieve Customer Satisfaction_
 
-    ### Transformation Rule
+    ### Transformation
 
     The Story is one step in the transformation of a dataset. It changes an
     input graph into an output graph.
@@ -143,13 +143,14 @@ Query, Update, Transformation Rule or Validation Rule_
 
     - A **Validation Rule** can be implemented with a query, an API or
       SHACL constraints.
-    - A **Transformation Rule** is often implemented as a SPARQL
+    - A **Transformation** is often implemented as a SPARQL
       `INSERT`/`DELETE` statement, but it can also use another language or
       a rule engine.
 
     So the word "Query" does not choose a query language, and the word
-    "Rule" does not choose a rule engine. A Story can also have several
-    implementations, or none yet, and keep the same stereotype.
+    "Rule" in "Validation Rule" does not choose a rule engine. A Story
+    can also have several implementations, or none yet, and keep the
+    same stereotype.
 
     It works the same way in the other direction: do not derive the
     stereotype from the technology that happens to be used.
@@ -169,7 +170,7 @@ Query, Update, Transformation Rule or Validation Rule_
     | --- | --- |
     | Query | `story:StoryStereoTypeQuery` |
     | Update | `story:StoryStereoTypeUpdate` |
-    | Transformation Rule | `story:StoryStereoTypeTransformationRule` |
+    | Transformation | `story:StoryStereoTypeTransformation` |
     | Validation Rule | `story:StoryStereoTypeValidationRule` |
 
     This example has one Story with a built-in stereotype, and one with a
