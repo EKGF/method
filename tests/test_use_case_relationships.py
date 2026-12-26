@@ -159,3 +159,22 @@ def test_persona_involvement_has_a_page_and_a_diagram() -> None:
     assert (DIAGRAMS / f"uctm-{name}.puml").exists()
     project = (ROOT / ".grapharch/project.ttl").read_text()
     assert project.count(f"<urn:method:diagram:uctm-{name}>") == 2
+
+
+def test_involvement_is_the_main_link_between_persona_and_use_case() -> None:
+    for page in (
+        "concept/persona/index.md",
+        "concept/persona/use-case-involvement.md",
+        "concept/story/relationships.md",
+    ):
+        assert "main link between" in words(page), page
+    text = words("concept/persona/use-case-involvement.md")
+    for phrase in (
+        "Stakeholders in the Background",
+        "asked for an approval",
+        "Ownership Is a Different Matter",
+        "Each environment can have its own dataset",
+        "The data is accepted",
+        "each organization decides when they must be resolved".capitalize(),
+    ):
+        assert phrase in text, phrase

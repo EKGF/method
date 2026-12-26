@@ -4,11 +4,16 @@ top to bottom direction
 hide members
 
 class "Persona" as Persona [[/concept/persona/#ontology]]
+class "Story" as Story [[/concept/story/#ontology]]
 class "UseCase" as UseCase [[/concept/use-case/#ontology]]
 class "UseCaseInvolvement" as UseCaseInvolvement [[/concept/persona/use-case-involvement/#ontology]]
 
-' Links
+' The main link between a persona and a use case
 UseCaseInvolvement "0..*" --> "1" Persona : persona:involvedPersona
 UseCaseInvolvement "0..*" --> "1" UseCase : persona:useCase
+
+' The normal reason for an involvement
+Persona "1" <-- "0..*" Story : story:playedBy
+UseCase "1" *-- "0..*" Story : story:partOfUseCase
 
 @enduml

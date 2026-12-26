@@ -15,7 +15,7 @@ Story "0..*" --* "1" UseCase : story:partOfUseCase
 ' A use case owns personas, and inherits those of its ancestors
 Persona "0..*" --* "0..1" UseCase : persona:partOfUseCase
 
-' Identified involvement in a use case (relationship-object)
+' Involvement is the main link between a persona and a use case
 UseCaseInvolvement "0..*" --> "1" Persona : persona:involvedPersona
 UseCaseInvolvement "0..*" --> "1" UseCase : persona:useCase
 

@@ -81,6 +81,11 @@ or entities — involved in a Use Case, defined using business language_
     the domain are properly represented, whether they actively
     interact with the system or are simply part of the data model.
 
+    Some of them do have a role in the background, such as someone who
+    is asked for an approval in a workflow. Record that with a
+    [Use Case Involvement](use-case-involvement.md), also when they
+    play no Story.
+
     ## Relationship to Stories
 
     [Stories](../story/index.md) define what a Persona needs to
@@ -93,7 +98,10 @@ or entities — involved in a Use Case, defined using business language_
       achieve Regulatory Compliance")
 
     This structure links Personas to business requirements in a
-    clear, testable way.
+    clear, testable way. Playing a Story is also the normal reason for
+    a Persona to have a [Use Case
+    Involvement](use-case-involvement.md), the main link between a
+    Persona and a Use Case.
 
     A Persona can also be an Agent, such as an AI agent that scores
     loan applications. The Agent sees its [Stories as the Tools it can
@@ -310,13 +318,14 @@ or entities — involved in a Use Case, defined using business language_
 
     - **Involvement in Use Cases**
         - A Persona can be involved in **zero or more** Use Cases.
-        - The usual link is a Story: a Persona is involved in every
+        - Record each one as a
+          **[Use Case Involvement](use-case-involvement.md)**. It is
+          the main link between a Persona and a Use Case, and the
+          place that security roles refer to.
+        - The normal reason is a Story: a Persona is involved in every
           Use Case whose Stories it plays.
-        - Link them directly only when the Persona plays no Story.
-        - Add a
-          **[Use Case Involvement](use-case-involvement.md)** when
-          something must be recorded about this Persona in this Use
-          Case, such as a security role.
+        - A stakeholder in the background plays no Story. Say in a
+          comment on the involvement why it is involved.
 
     - **Participation in Stories**
         - Stories reference Personas in the “Who” part, via
