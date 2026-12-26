@@ -97,6 +97,17 @@ recognizable in the local language_
     While each organization defines its own stereotypes, here are some
     common patterns:
 
+    ### Enterprise
+
+    The root use case of a tree that covers a whole enterprise. A
+    company is not a use case: this is the root use case of the company,
+    not the company itself. It often carries the name of the company,
+    but that is not a rule.
+
+    **Constraints:**
+
+    - **Allowed parents:** None, it is always a root use case
+
     ### Business Capability Hierarchy
 
     Many organizations use stereotypes to represent levels in their
@@ -109,7 +120,7 @@ recognizable in the local language_
     **Constraints:**
 
     - **Allowed children:** Business Capability Domain only
-    - **Allowed parents:** None (typically a root use case)
+    - **Allowed parents:** Enterprise, or none if it is a root use case
 
     **Example:**
 
