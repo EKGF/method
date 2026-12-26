@@ -40,7 +40,7 @@ of a Use Case and the Outcome it contributes to_
 
     A Story can have a [Story Stereotype](story-stereotype.md) that
     says what it is mainly for: a **Query**, an **Update**, a
-    **Transformation Rule**, a **Validation Rule**, or a purpose that
+    **Transformation**, a **Validation Rule**, or a purpose that
     your organization defines itself. It is optional, and it says
     nothing about how the Story is implemented.
 
