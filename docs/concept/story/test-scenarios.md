@@ -96,7 +96,7 @@ input values, and the expected result_
       two forms depending on the story type:
         - For **query stories**: output data matching
           the defined output concepts
-        - For **update stories / transform rules**: an
+        - For **update stories / transformations**: an
           expected output graph representing the new
           state
 
@@ -201,7 +201,7 @@ input values, and the expected result_
     - **Then (expected result)**
         - A Scenario must reference a **State** that
           describes what is expected:
-            - for update stories and transform rules, the
+            - for update stories and transformations, the
               expected output graph
             - for query stories, the expected output values
               for the defined output concepts
