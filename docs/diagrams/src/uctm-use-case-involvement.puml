@@ -13,7 +13,7 @@ UseCaseInvolvement "0..*" --> "1" Persona : persona:involvedPersona
 UseCaseInvolvement "0..*" --> "1" UseCase : persona:useCase
 
 ' The normal reason for an involvement
-Story "0..*" --> "1" Persona : story:playedBy
-Story "0..*" --* "1" UseCase : story:partOfUseCase
+Persona "1" <-- "0..*" Story : story:playedBy
+UseCase "1" *-- "0..*" Story : story:partOfUseCase
 
 @enduml
