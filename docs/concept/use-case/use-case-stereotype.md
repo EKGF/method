@@ -153,6 +153,22 @@ a regular Use Case with a stereotype).
 
 > "Customer 360 View", "Product Catalog", "Transaction History"
 
+#### Data Transformation
+
+A use case that turns one or more input datasets into one or more
+output datasets, also known as extract, transform and load (ETL). It
+usually runs in batch, in a pipeline.
+
+Most of its Stories have the
+[stereotype Transformation Rule](../story/story-stereotype.md#transformation-rule).
+Together they form a directed acyclic graph (DAG) that sets the order
+in which they run.
+
+**Example:**
+
+> "Convert Supplier Records", "Load Product Catalog", "Merge
+> Customer Sources"
+
 ### Technical Architecture Stereotypes
 
 #### Technical Capability
