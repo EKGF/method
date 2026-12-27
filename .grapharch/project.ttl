@@ -33,3 +33,6 @@
 <urn:method:abbreviations> a ga:CollectorUse ; ga:collectorType ga:AbbreviationFileCollector; ga:source "abbreviations.txt" .
 
 <urn:method:profile> ga:umbrella <https://ekgf.org/ontology/grapharch/theme/ekgf#umbrella> .
+
+# The records of where a picture comes from are not data for readers.
+<urn:method> ga:excludeSourcePattern "**/*.source.json" .
