@@ -1,7 +1,7 @@
 # Method diagrams
 
 GraphArch renders the PlantUML sources in `docs/diagrams/src/`. Each
-collector in `.grapharch/project.ttl` specifies the light and dark
+collector in `.grapharch/grapharch.ttl` specifies the light and dark
 themes and the two generated SVG paths.
 
 Embed interactive SVG diagrams using the `<object>` element with the

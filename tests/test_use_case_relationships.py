@@ -157,5 +157,5 @@ def test_persona_involvement_has_a_page_and_a_diagram() -> None:
     assert f"{name}.md" in (DOCS / "concept/persona/.pages.yaml").read_text()
     assert "must have an IRI" in words(f"concept/persona/{name}.md")
     assert (DIAGRAMS / f"uctm-{name}.puml").exists()
-    project = (ROOT / ".grapharch/project.ttl").read_text()
+    project = (ROOT / ".grapharch/grapharch.ttl").read_text()
     assert project.count(f"<urn:method:diagram:uctm-{name}>") == 2

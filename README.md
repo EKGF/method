@@ -6,4 +6,5 @@ plan, build, and run an Enterprise Knowledge Graph.
 Install [GraphArch](https://github.com/EKGF/grapharch) and PlantUML, then
 run `make docs-build`. The site and PDF are built in
 `output/grapharch/method/`. Publication settings are in
-`.grapharch/project.ttl`. See [DIAGRAMS.md](DIAGRAMS.md) for diagram sources.
+`.grapharch/grapharch.ttl`. See [DIAGRAMS.md](DIAGRAMS.md) for diagram
+sources.
