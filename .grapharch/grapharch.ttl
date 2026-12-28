@@ -1,5 +1,6 @@
 @prefix ga: <https://ekgf.org/ontology/grapharch#> .
 @prefix dct: <http://purl.org/dc/terms/> .
+@prefix artgov: <https://ekgf.org/ontology/artifact-governance#> .
 <urn:method> a ga:Project; ga:repository <https://github.com/EKGF/method>; dct:title "Use Case Tree Method"; ga:contentSource "docs"; ga:includeRoot "."; ga:excludeSourcePath "diagrams/out", "fragment"; ga:target <urn:method:site>; ga:collector <urn:method:nav>, <urn:method:diagram:perpetual-learning-machine>, <urn:method:diagram:uctm-business-term>, <urn:method:diagram:uctm-concept-vocabulary>, <urn:method:diagram:uctm-concept>, <urn:method:diagram:uctm-ontology>, <urn:method:diagram:uctm-outcome-relationship>, <urn:method:diagram:uctm-outcome-stereotype>, <urn:method:diagram:uctm-outcome>, <urn:method:diagram:uctm-partial-class-diagram>, <urn:method:diagram:uctm-persona-hierarchy>, <urn:method:diagram:uctm-persona>, <urn:method:diagram:uctm-process-plan>, <urn:method:diagram:uctm-story-concept-usage>, <urn:method:diagram:uctm-story-stereotype>, <urn:method:diagram:uctm-story-test-scenario>, <urn:method:diagram:uctm-story>, <urn:method:diagram:uctm-technical-term>, <urn:method:diagram:uctm-term>, <urn:method:diagram:uctm-use-case-life-cycle>, <urn:method:diagram:uctm-use-case>, <urn:method:diagram:uctm-use-case-involvement>, <urn:method:diagram:uctm-workflow> .
 <urn:method:nav> a ga:CollectorUse ; ga:collectorType ga:DocumentationNavigationCollector; ga:source "docs"; ga:navigationProfile <urn:method:profile> .
 <urn:method:diagram:perpetual-learning-machine> a ga:CollectorUse ; ga:collectorType ga:PlantUmlFileCollector; ga:source "docs/diagrams/src/perpetual-learning-machine.puml"; ga:destination "docs/diagrams/out/perpetual-learning-machine.svg" ; ga:darkDestination "docs/diagrams/out/perpetual-learning-machine_dark.svg" ; ga:lightThemeInclude "docs/diagrams/include/themes/light.puml" ; ga:darkThemeInclude "docs/diagrams/include/themes/dark.puml" .
@@ -36,3 +37,7 @@
 
 # The records of where a picture comes from are not data for readers.
 <urn:method> ga:excludeSourcePattern "**/*.source.json" .
+
+# Family "Method", described in https://github.com/EKGF/.github/blob/main/.grapharch/families.ttl
+<https://github.com/EKGF/method> a artgov:Repository ;
+    artgov:inFamily <urn:uuid:dbac5496-b145-41ca-8162-6e95a912ec6f> .

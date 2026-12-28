@@ -6,7 +6,7 @@ from rdflib import Graph, Namespace, URIRef
 
 
 def test_grapharch_does_not_publish_include_only_fragments() -> None:
-    graph = Graph().parse(Path(".grapharch/project.ttl"), format="turtle")
+    graph = Graph().parse(Path(".grapharch/grapharch.ttl"), format="turtle")
     ga = Namespace("https://ekgf.org/ontology/grapharch#")
     excluded = {str(path) for path in graph.objects(URIRef("urn:method"), ga.excludeSourcePath)}
     assert "fragment" in excluded
