@@ -738,15 +738,18 @@ business outcomes within the Use Case Tree_
           are deleted as well.
 
     - **Persona involvement (optional, relationship-object)**
-        - A Use Case can involve **zero or more Personas**.
-        - Use a
-          **[Use Case Involvement](../persona/use-case-involvement.md)**
-          to record something about one Persona in this Use Case, such
-          as a security role in a deployment.
+        - A Use Case can involve **zero or more Personas**, each with
+          a
+          **[Use Case Involvement](../persona/use-case-involvement.md)**.
+        - The normal reason is that the Persona plays a Story of this
+          Use Case. A stakeholder in the background, such as someone
+          who gives an approval, has an involvement without a Story.
+        - Security roles in a deployment refer to the involvement.
 
     - **Personas (optional, owned and inherited)**
         - A Use Case can own **zero or more Personas**, and inherits
-          the Personas of every Use Case above it.
+          the Personas of every Use Case above it. Owning a Persona
+          does not say that it is involved.
         - It can plug its own Personas into any part of the
           [Persona Hierarchy](../persona/persona-hierarchy.md) it
           inherits.

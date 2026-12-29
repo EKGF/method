@@ -64,6 +64,19 @@ its own Outcomes, its own vocabulary and its own place in the
 [Use Case Tree](../use-case-tree.md). The next Use Case that
 needs it only has to refer to it.
 
+## Relationship to personas
+
+A Story is played by one [Persona](../persona/index.md). That
+Persona is therefore involved in the Use Case of the Story.
+Record this as a
+[Use Case Involvement](../persona/use-case-involvement.md), the
+main link between a Persona and a Use Case.
+
+A more specific Persona can play the Story too, but is not
+involved for that reason alone. A stakeholder in the background,
+such as someone who is asked for an approval in a Workflow, has
+an involvement without a Story.
+
 ## Relationship to other concepts
 
 Stories link to other data structures in the Knowledge

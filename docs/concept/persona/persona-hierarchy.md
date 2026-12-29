@@ -29,6 +29,8 @@ the Use Cases above it_
     [Stories](../story/index.md). The Stories say what the Persona is
     for. If the Persona is an Agent, it sees these [Stories as the
     Tools it can use](../story/index.md#stories-as-tools-for-agents).
+    That it takes part is recorded as a [Use Case
+    Involvement](use-case-involvement.md).
 
     A Persona Hierarchy orders the Personas of a Use Case from general
     to specific. Think of it as the "cast of characters" for that Use
@@ -53,6 +55,10 @@ the Use Cases above it_
     A Senior Reviewer can therefore also review an application and
     report a conflict of interest. A Reviewer cannot approve a large
     loan.
+
+    Being able to play a Story does not mean that the Persona does. A
+    Senior Reviewer is therefore not involved in Lending just because
+    a Reviewer is.
 
     ## Where Personas Come From
 
@@ -122,11 +128,13 @@ the Use Cases above it_
 
     - **Played by a Persona**: Each [Story](../story/index.md) names
       one Persona, via `story:playedBy`. Because the Story is part of
-      a Use Case, the Persona is involved in that Use Case.
+      a Use Case, the Persona is involved in that Use Case. Record
+      it as a [Use Case Involvement](use-case-involvement.md).
     - **At least this Persona**: Every sub-persona can play the Story
       too.
-    - **Available Persona**: The Persona of a Story must be owned or
-      inherited by the Use Case of that Story.
+    - **Available Persona**: The Persona of a Story should be owned or
+      inherited by the Use Case of that Story. An exception is
+      accepted, and a data quality check reports it.
 
     This query finds the Stories that `ex:seniorReviewer` can play:
 
@@ -147,6 +155,7 @@ the Use Cases above it_
     - **Owned by a Use Case**: A Persona is owned by at most one
       [Use Case](../use-case/index.md), via `persona:partOfUseCase`.
       If the Use Case is deleted, its Personas are deleted too.
+      Ownership does not say that the Persona is involved.
     - **No container**: The owner already groups its Personas, so
       there is no separate object for the collection.
 
